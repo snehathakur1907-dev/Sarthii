@@ -1,0 +1,68 @@
+# Operating system, editors and local tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Flutter and Dart generated output
+**/.dart_tool/
+**/.pub/
+**/.pub-cache/
+**/.flutter-plugins-dependencies
+**/build/
+**/coverage/
+**/.widget_preview/
+
+# Android machine settings and credentials
+**/android/local.properties
+**/android/.gradle/
+**/android/captures/
+**/android/key.properties
+*.keystore
+*.jks
+*.p12
+*.p8
+
+# Generated iOS configuration and caches
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/.last_build_id
+**/DerivedData/
+**/xcuserdata/
+
+# Node.js dependencies and generated output
+**/node_modules/
+**/dist/
+**/.nyc_output/
+npm-debug.log*
+.npm/
+
+# Local database scripts with real passwords
+**/*.local.sql
+
+# Local credentials (keep .env.example files)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+!**/.env.*.example
+
+# Logs, scratch files and local archives
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.zip
+*.tar
+*.tar.gz
+*.tgz
