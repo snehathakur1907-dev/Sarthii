@@ -1,0 +1,2743 @@
+{
+  "@@locale": "en",
+  "sarthiBrand": "SARTHI",
+  "@sarthiBrand": {
+    "description": "The fixed Sarthi brand wordmark."
+  },
+  "travelGuideTagline": "Your Travel Guide",
+  "@travelGuideTagline": {
+    "description": "Tagline on the temporary foundation view."
+  },
+  "applicationFoundation": "Application foundation",
+  "@applicationFoundation": {
+    "description": "Temporary foundation verification label."
+  },
+  "logoSemantics": "Sarthi logo: route line with two pins",
+  "@logoSemantics": {
+    "description": "Screen-reader description of the original Sarthi logo."
+  },
+  "nextAction": "Next",
+  "@nextAction": {
+    "description": "Opens the temporary navigation check by path."
+  },
+  "namedRouteAction": "By name",
+  "@namedRouteAction": {
+    "description": "Opens the temporary navigation check by route name."
+  },
+  "routeIconLabel": "Route",
+  "@routeIconLabel": {
+    "description": "Accessibility label for the named-route action icon."
+  },
+  "navigationCheckTitle": "Navigation check",
+  "@navigationCheckTitle": {
+    "description": "Title and icon label on the temporary navigation view."
+  },
+  "routesConnected": "Routes are connected.",
+  "@routesConnected": {
+    "description": "Temporary navigation verification message."
+  },
+  "pageUnavailable": "Page unavailable",
+  "@pageUnavailable": {
+    "description": "Title and icon label for an unknown route."
+  },
+  "returnToFoundation": "Return to the Sarthi foundation.",
+  "@returnToFoundation": {
+    "description": "Unknown-route recovery instruction."
+  },
+  "homeAction": "Home",
+  "@homeAction": {
+    "description": "Returns from an unknown route to the foundation view."
+  },
+  "backAction": "Back",
+  "@backAction": {
+    "description": "Returns from the navigation check to the previous view."
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Heading for the temporary language verification control."
+  },
+  "englishOption": "English",
+  "@englishOption": {
+    "description": "English language option, shown by its own name."
+  },
+  "nepaliOption": "नेपाली",
+  "@nepaliOption": {
+    "description": "Nepali language option, shown by its own name."
+  },
+  "selectedLanguage": "Selected language: {language}",
+  "@selectedLanguage": {
+    "description": "Indicates the currently selected language.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "languageSaveFailed": "Language could not be saved. Choose it again to retry.",
+  "@languageSaveFailed": {
+    "description": "Shown when saving a language choice fails."
+  },
+  "headerWordmark": "Sarthi",
+  "@headerWordmark": {
+    "description": "Header wordmark; stays \"Sarthi\" in both languages."
+  },
+  "languageSwitchLabel": "EN / नेपाली",
+  "@languageSwitchLabel": {
+    "description": "Visible text of the header language pill."
+  },
+  "languageSwitchSemantics": "Change language",
+  "@languageSwitchSemantics": {
+    "description": "Screen-reader label of the header language pill."
+  },
+  "listenAction": "Listen",
+  "@listenAction": {
+    "description": "Reads the current instruction aloud."
+  },
+  "helpAction": "HELP",
+  "@helpAction": {
+    "description": "Opens help from a caretaker."
+  },
+  "showPassword": "Show password",
+  "@showPassword": {
+    "description": "Reveals the typed password."
+  },
+  "hidePassword": "Hide password",
+  "@hidePassword": {
+    "description": "Hides the typed password again."
+  },
+  "artworkPlace": "Map pin",
+  "@artworkPlace": {
+    "description": "Description of the map pin artwork."
+  },
+  "artworkBus": "Blue microbus",
+  "@artworkBus": {
+    "description": "Description of the microbus artwork."
+  },
+  "artworkDone": "Gold star",
+  "@artworkDone": {
+    "description": "Description of the star artwork."
+  },
+  "artworkHelp": "Warning sign",
+  "@artworkHelp": {
+    "description": "Description of the warning artwork."
+  },
+  "artworkHome": "Home",
+  "@artworkHome": {
+    "description": "Description of the home picture."
+  },
+  "artworkCentre": "Centre",
+  "@artworkCentre": {
+    "description": "Description of the centre picture."
+  },
+  "artworkMarket": "Market",
+  "@artworkMarket": {
+    "description": "Description of the market picture."
+  },
+  "artworkWalk": "Walking person",
+  "@artworkWalk": {
+    "description": "Description of the walking picture."
+  },
+  "artworkTraveller": "Traveller",
+  "@artworkTraveller": {
+    "description": "Description of the traveller picture."
+  },
+  "artworkCaretaker": "Caretaker",
+  "@artworkCaretaker": {
+    "description": "Description of the caretaker picture."
+  },
+  "artworkPhone": "Phone",
+  "@artworkPhone": {
+    "description": "Description of the phone picture."
+  },
+  "galleryOpenAction": "Component gallery",
+  "@galleryOpenAction": {
+    "description": "Debug-only button that opens the component gallery."
+  },
+  "galleryTitle": "Component gallery",
+  "@galleryTitle": {
+    "description": "Title of the debug-only component gallery."
+  },
+  "galleryButtons": "Buttons",
+  "@galleryButtons": {
+    "description": "Gallery section heading."
+  },
+  "galleryFields": "Fields",
+  "@galleryFields": {
+    "description": "Gallery section heading."
+  },
+  "galleryIllustrations": "Pictures",
+  "@galleryIllustrations": {
+    "description": "Gallery section heading."
+  },
+  "gallerySteps": "Step labels",
+  "@gallerySteps": {
+    "description": "Gallery section heading."
+  },
+  "galleryPeople": "Linked people",
+  "@galleryPeople": {
+    "description": "Gallery section heading."
+  },
+  "galleryPrimarySample": "Start trip",
+  "@galleryPrimarySample": {
+    "description": "Sample primary button label."
+  },
+  "galleryRouteSample": "Easy route",
+  "@galleryRouteSample": {
+    "description": "Sample route button label."
+  },
+  "galleryRouteDetail": "Sample route detail",
+  "@galleryRouteDetail": {
+    "description": "Sample route button detail text."
+  },
+  "galleryFieldLabel": "Email or mobile",
+  "@galleryFieldLabel": {
+    "description": "Sample field label."
+  },
+  "galleryPasswordLabel": "Password",
+  "@galleryPasswordLabel": {
+    "description": "Sample password field label."
+  },
+  "galleryErrorSample": "Please check this and try again.",
+  "@galleryErrorSample": {
+    "description": "Sample friendly field error."
+  },
+  "gallerySampleName": "Sample person",
+  "@gallerySampleName": {
+    "description": "Sample linked-person name."
+  },
+  "gallerySampleStatus": "Linked (sample data)",
+  "@gallerySampleStatus": {
+    "description": "Sample linked-person status."
+  },
+  "galleryNoAction": "No action yet",
+  "@galleryNoAction": {
+    "description": "Gallery status before any tap."
+  },
+  "galleryTemporaryNote": "Grey icons are temporary until the original artwork is approved.",
+  "@galleryTemporaryNote": {
+    "description": "Explains temporary icons in the gallery."
+  },
+  "stepIndicator": "STEP {current} OF {total}",
+  "@stepIndicator": {
+    "description": "Journey step label; numbers are pre-formatted for the locale.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "stepIndicatorSemantics": "Step {current} of {total}",
+  "@stepIndicatorSemantics": {
+    "description": "Screen-reader text of the journey step label.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryLastAction": "Last action: {action}",
+  "@galleryLastAction": {
+    "description": "Gallery status after a component is tapped.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "roleTravellerCard": "Traveller",
+  "@roleTravellerCard": {
+    "description": "Role-choice card for the person travelling (S02)."
+  },
+  "roleCaretakerCard": "Caretaker",
+  "@roleCaretakerCard": {
+    "description": "Role-choice card for a caretaker (S02)."
+  },
+  "newPlaceCard": "New place",
+  "@newPlaceCard": {
+    "description": "Destination card that starts a new-place request (D01)."
+  },
+  "galleryRoles": "Role cards",
+  "@galleryRoles": {
+    "description": "Gallery section heading."
+  },
+  "galleryDestinations": "Destination cards",
+  "@galleryDestinations": {
+    "description": "Gallery section heading."
+  },
+  "gallerySampleHome": "Home",
+  "@gallerySampleHome": {
+    "description": "Sample saved-place name in the gallery."
+  },
+  "gallerySampleCentre": "Work / Centre",
+  "@gallerySampleCentre": {
+    "description": "Sample saved-place name in the gallery."
+  },
+  "gallerySampleMarket": "Market",
+  "@gallerySampleMarket": {
+    "description": "Sample saved-place name in the gallery."
+  },
+  "welcomeStartAction": "Start",
+  "@welcomeStartAction": {
+    "description": "Opens the role choice from the welcome screen (S01)."
+  },
+  "roleChoiceTitle": "Who are you?",
+  "@roleChoiceTitle": {
+    "description": "Title of the role choice (S02)."
+  },
+  "iAmTravellingAction": "I am travelling",
+  "@iAmTravellingAction": {
+    "description": "Chooses the traveller account (S02)."
+  },
+  "iAmCaretakerAction": "I am a caretaker",
+  "@iAmCaretakerAction": {
+    "description": "Chooses the caretaker account (S02)."
+  },
+  "travellerSignInTitle": "Traveller sign in",
+  "@travellerSignInTitle": {
+    "description": "Title of T01."
+  },
+  "caretakerSignInTitle": "Caretaker sign in",
+  "@caretakerSignInTitle": {
+    "description": "Title of C01."
+  },
+  "signInIntro": "Enter your details to continue.",
+  "@signInIntro": {
+    "description": "Supporting text on T01/C01."
+  },
+  "identifierLabel": "Email or mobile number",
+  "@identifierLabel": {
+    "description": "Account identifier field label."
+  },
+  "identifierHint": "Enter email or mobile",
+  "@identifierHint": {
+    "description": "Account identifier field hint."
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Password field label."
+  },
+  "loginAction": "Login to Sarthi",
+  "@loginAction": {
+    "description": "Submits the sign-in form."
+  },
+  "backToRoleAction": "Back to role selection",
+  "@backToRoleAction": {
+    "description": "Returns from sign-in to S02."
+  },
+  "identifierMissing": "Please enter your email or mobile number.",
+  "@identifierMissing": {
+    "description": "Validation message."
+  },
+  "identifierInvalid": "Please check your email or mobile number.",
+  "@identifierInvalid": {
+    "description": "Validation message."
+  },
+  "passwordMissing": "Please enter your password.",
+  "@passwordMissing": {
+    "description": "Validation message."
+  },
+  "signInUnavailable": "Sign in is not working right now. Please try again later.",
+  "@signInUnavailable": {
+    "description": "Shown when sign-in cannot be attempted."
+  },
+  "signInRateLimited": "There have been too many sign-in tries. Please wait a while, then try again.",
+  "signInUseTraveller": "These details belong to a traveller account. Go back and choose Traveller.",
+  "signInUseCaretaker": "These details belong to a caretaker account. Go back and choose Caretaker.",
+  "openWelcomeAction": "Welcome screen",
+  "@openWelcomeAction": {
+    "description": "Debug-only button that opens the welcome screen."
+  },
+  "forgotPasswordAction": "Forgot password?",
+  "@forgotPasswordAction": {
+    "description": "Opens password recovery from sign in (FD26)."
+  },
+  "createAccountAction": "Create account",
+  "@createAccountAction": {
+    "description": "Opens registration from sign in, and confirms it on T05."
+  },
+  "signInFailedTitle": "Try your password again",
+  "@signInFailedTitle": {
+    "description": "Title of T03."
+  },
+  "signInFailedMessage": "That email, mobile number or password did not match.",
+  "@signInFailedMessage": {
+    "description": "Message on T03."
+  },
+  "tryAgainAction": "Try again",
+  "@tryAgainAction": {
+    "description": "Returns from T03 to sign in."
+  },
+  "registerTravellerTitle": "Create your account",
+  "@registerTravellerTitle": {
+    "description": "Title of T04."
+  },
+  "registerCaretakerTitle": "Caretaker account",
+  "@registerCaretakerTitle": {
+    "description": "Title of C02 (FD22)."
+  },
+  "registerIntro": "Enter your name, email or mobile, and a password.",
+  "@registerIntro": {
+    "description": "Supporting text on T04/C02."
+  },
+  "nameLabel": "Name",
+  "@nameLabel": {
+    "description": "Name field label."
+  },
+  "passwordRule": "Use a memorable passphrase with at least {count} characters. A few unrelated words can be easier to remember.",
+  "@passwordRule": {
+    "description": "Hint under a new password field.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "continueAction": "Continue",
+  "@continueAction": {
+    "description": "Moves to the next step."
+  },
+  "nameMissing": "Please enter your name.",
+  "@nameMissing": {
+    "description": "Validation message."
+  },
+  "passwordTooShort": "Please use at least {count} characters.",
+  "@passwordTooShort": {
+    "description": "Validation message for a short new password.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordTooLong": "This password is too long. Use a passphrase that is no more than 72 bytes.",
+  "passwordCompromised": "This password is widely known and is not safe. Please choose a different passphrase.",
+  "reviewTitle": "Check your details",
+  "@reviewTitle": {
+    "description": "Title of T05."
+  },
+  "reviewName": "Name: {name}",
+  "@reviewName": {
+    "description": "Name line on T05.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewIdentifier": "Email or mobile: {value}",
+  "@reviewIdentifier": {
+    "description": "Identifier line on T05.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPassword": "Password: ••••••••",
+  "@reviewPassword": {
+    "description": "Password line on T05; the password is never shown."
+  },
+  "editDetailsAction": "Edit details",
+  "@editDetailsAction": {
+    "description": "Returns from T05 to the form."
+  },
+  "registerDuplicate": "An account with this email or mobile number already exists. Try signing in.",
+  "@registerDuplicate": {
+    "description": "Registration duplicate message."
+  },
+  "registerUnavailable": "Your account could not be created right now. Please try again later.",
+  "@registerUnavailable": {
+    "description": "Registration unavailable message."
+  },
+  "registeredTitle": "Your account is ready",
+  "@registeredTitle": {
+    "description": "Registration confirmation title."
+  },
+  "registeredMessage": "You can now sign in with your email or mobile number and password.",
+  "@registeredMessage": {
+    "description": "Registration confirmation message."
+  },
+  "signInAction": "Sign in",
+  "@signInAction": {
+    "description": "Goes to sign in after a confirmation."
+  },
+  "resetTitle": "Reset your password",
+  "@resetTitle": {
+    "description": "Title of T06."
+  },
+  "resetIntro": "Enter the email or mobile number for your account.",
+  "@resetIntro": {
+    "description": "Supporting text on T06."
+  },
+  "sendCodeAction": "Send reset code",
+  "@sendCodeAction": {
+    "description": "Requests a reset code on T06."
+  },
+  "resetUnavailable": "Password reset is not available right now. No code was sent. Please try again later.",
+  "@resetUnavailable": {
+    "description": "Shown when recovery cannot be done."
+  },
+  "codeTitlePhone": "Check your phone",
+  "@codeTitlePhone": {
+    "description": "Title of T07 for a mobile number."
+  },
+  "codeTitleEmail": "Check your email",
+  "@codeTitleEmail": {
+    "description": "Title of T07 for an email address."
+  },
+  "codeIntro": "Enter the code from your message.",
+  "@codeIntro": {
+    "description": "Supporting text on T07."
+  },
+  "codeLabel": "Code",
+  "@codeLabel": {
+    "description": "Reset code field label."
+  },
+  "codeMissing": "Please enter the code.",
+  "@codeMissing": {
+    "description": "Validation message."
+  },
+  "codeInvalid": "That code did not match. Please check it and try again.",
+  "@codeInvalid": {
+    "description": "Shown when a reset code is wrong or expired."
+  },
+  "resendCodeAction": "Send a new code",
+  "@resendCodeAction": {
+    "description": "Requests another reset code on T07."
+  },
+  "codeResent": "A new code was requested.",
+  "@codeResent": {
+    "description": "Shown only after the service accepts a new request."
+  },
+  "newPasswordTitle": "Create a new password",
+  "@newPasswordTitle": {
+    "description": "Title of T09."
+  },
+  "newPasswordIntro": "Choose a password you can remember.",
+  "@newPasswordIntro": {
+    "description": "Supporting text on T09."
+  },
+  "newPasswordLabel": "New password",
+  "@newPasswordLabel": {
+    "description": "New password field label."
+  },
+  "passwordChangedTitle": "Password changed",
+  "@passwordChangedTitle": {
+    "description": "Password reset confirmation title."
+  },
+  "passwordChangedMessage": "You can now sign in with your new password.",
+  "@passwordChangedMessage": {
+    "description": "Password reset confirmation message."
+  },
+  "signOutAction": "Sign out",
+  "@signOutAction": {
+    "description": "Signs out and returns to sign in."
+  },
+  "pageUnavailableMessage": "This page could not be opened.",
+  "@pageUnavailableMessage": {
+    "description": "Message for an unknown link."
+  },
+  "travellerHomeTitle": "Where are you going?",
+  "@travellerHomeTitle": {
+    "description": "Title of D01."
+  },
+  "greeting": "Hello, {name}.",
+  "@greeting": {
+    "description": "Greeting with the signed-in traveller's name on D01.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingNoName": "Hello.",
+  "@greetingNoName": {
+    "description": "Greeting on D01 when no name is known."
+  },
+  "placeHome": "Home",
+  "@placeHome": {
+    "description": "Default name of a home place."
+  },
+  "placeCentre": "Work / Centre",
+  "@placeCentre": {
+    "description": "Default name of a work or centre place."
+  },
+  "placeMarket": "Market",
+  "@placeMarket": {
+    "description": "Default name of a market place."
+  },
+  "placeOther": "Saved place",
+  "@placeOther": {
+    "description": "Default name of a place without a name."
+  },
+  "recentTripsAction": "Recent trips",
+  "@recentTripsAction": {
+    "description": "Opens recent trips from D01."
+  },
+  "settingsAction": "Settings",
+  "@settingsAction": {
+    "description": "Opens settings from D01."
+  },
+  "placesLoading": "Loading your places…",
+  "@placesLoading": {
+    "description": "Shown while saved places load."
+  },
+  "placesLoadFailed": "Your places could not be loaded. Please try again.",
+  "@placesLoadFailed": {
+    "description": "Shown when saved places cannot load."
+  },
+  "noSavedPlaces": "You have no saved places yet. Your caretaker can add them.",
+  "@noSavedPlaces": {
+    "description": "Shown on D01 when no places are saved."
+  },
+  "goingToTitle": "Going to {place}",
+  "@goingToTitle": {
+    "description": "Title after choosing a destination.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNotFoundTitle": "Place not found",
+  "@placeNotFoundTitle": {
+    "description": "Title when a destination is not one of the traveller's places."
+  },
+  "placeNotFound": "This place is not in your saved places.",
+  "@placeNotFound": {
+    "description": "Message when a destination is not one of the traveller's places."
+  },
+  "newPlaceTitle": "Choose a new place",
+  "@newPlaceTitle": {
+    "description": "Title of N01."
+  },
+  "newPlaceMessage": "Your caretaker can help save a familiar place.",
+  "@newPlaceMessage": {
+    "description": "Message on N01 (FD22)."
+  },
+  "askCaretakerPlaceAction": "Ask your caretaker to add a place",
+  "@askCaretakerPlaceAction": {
+    "description": "Action on N01."
+  },
+  "placeRequestTitle": "Ask {name} for a place",
+  "@placeRequestTitle": {
+    "description": "Title of N02 with the linked caretaker's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeRequestMessage": "Send a request to {name}.",
+  "@placeRequestMessage": {
+    "description": "Message on N02.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendRequestAction": "Send request",
+  "@sendRequestAction": {
+    "description": "Sends a place request on N02."
+  },
+  "cancelAction": "Cancel",
+  "@cancelAction": {
+    "description": "Leaves a screen without doing anything."
+  },
+  "placeRequestSentTitle": "Request sent",
+  "@placeRequestSentTitle": {
+    "description": "Title of N03, shown only after the service confirms."
+  },
+  "placeRequestSentMessage": "{name} can now see your request to add a place.",
+  "@placeRequestSentMessage": {
+    "description": "Message on N03.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backHomeAction": "Back home",
+  "@backHomeAction": {
+    "description": "Returns to the traveller home."
+  },
+  "placeRequestPendingTitle": "Request already sent",
+  "@placeRequestPendingTitle": {
+    "description": "Shown when a place request is still waiting."
+  },
+  "placeRequestPendingMessage": "You have already asked {name} for a place. Please wait for them to add it.",
+  "@placeRequestPendingMessage": {
+    "description": "Shown when a place request is still waiting.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noCaretakerTitle": "No caretaker linked",
+  "@noCaretakerTitle": {
+    "description": "Shown when no caretaker is linked."
+  },
+  "noCaretakerMessage": "To ask for a new place, you need a linked caretaker. You can link one from your profile.",
+  "@noCaretakerMessage": {
+    "description": "Shown when no caretaker is linked."
+  },
+  "placeRequestUnavailable": "Your request could not be sent right now. Please try again later.",
+  "@placeRequestUnavailable": {
+    "description": "Shown when a place request cannot be sent."
+  },
+  "loadingMessage": "Loading…",
+  "@loadingMessage": {
+    "description": "Generic loading text."
+  },
+  "loadFailed": "This could not be loaded. Please try again.",
+  "@loadFailed": {
+    "description": "Generic loading failure."
+  },
+  "noTripsYet": "You have no trips yet. Your finished trips will appear here.",
+  "@noTripsYet": {
+    "description": "Empty state of Y01."
+  },
+  "tripRoute": "{from} → {to}",
+  "@tripRoute": {
+    "description": "Trip places on Y01/Y02.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "tripArrived": "Arrived",
+  "@tripArrived": {
+    "description": "Outcome of a finished trip."
+  },
+  "tripEndedEarly": "Ended early",
+  "@tripEndedEarly": {
+    "description": "Outcome of a trip ended before arrival."
+  },
+  "today": "Today",
+  "@today": {
+    "description": "Relative day."
+  },
+  "yesterday": "Yesterday",
+  "@yesterday": {
+    "description": "Relative day."
+  },
+  "tripSummary": "{day} · {outcome}",
+  "@tripSummary": {
+    "description": "Trip row detail on Y01.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTimes": "{day} · {start}–{end}",
+  "@tripTimes": {
+    "description": "Trip times on Y02.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatTripAction": "Repeat {place} trip",
+  "@repeatTripAction": {
+    "description": "Starts choosing the same destination again.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "viewLastTripAction": "View last trip",
+  "@viewLastTripAction": {
+    "description": "Opens the newest trip."
+  },
+  "tripCompletedTitle": "Trip completed",
+  "@tripCompletedTitle": {
+    "description": "Title of Y02 for an arrived trip."
+  },
+  "tripEndedTitle": "Trip ended",
+  "@tripEndedTitle": {
+    "description": "Title of Y02 for a trip ended early."
+  },
+  "tripNotFoundTitle": "Trip not found",
+  "@tripNotFoundTitle": {
+    "description": "Title when a trip is not one of the traveller's."
+  },
+  "tripNotFound": "This trip is not in your recent trips.",
+  "@tripNotFound": {
+    "description": "Message when a trip is not one of the traveller's."
+  },
+  "profileTitle": "My profile",
+  "@profileTitle": {
+    "description": "Title of L01 and the profile button's screen-reader name."
+  },
+  "roleTravellerLabel": "Traveller",
+  "@roleTravellerLabel": {
+    "description": "Account role shown on the profile."
+  },
+  "accountNameRole": "{name} • {role}",
+  "@accountNameRole": {
+    "description": "Account card title on the profile.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMobile": "Mobile: {value}",
+  "@accountMobile": {
+    "description": "Masked mobile number on the profile.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Email: {value}",
+  "@accountEmail": {
+    "description": "Email address on the profile.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedCaretakersTitle": "Linked caretakers",
+  "@linkedCaretakersTitle": {
+    "description": "Section heading on the profile."
+  },
+  "noLinkedCaretakers": "No caretakers are linked yet.",
+  "@noLinkedCaretakers": {
+    "description": "Shown when no caretaker is linked."
+  },
+  "linkedStatus": "Linked",
+  "@linkedStatus": {
+    "description": "Status of a linked caretaker."
+  },
+  "linkCaretakerAction": "Link a caretaker",
+  "@linkCaretakerAction": {
+    "description": "Starts linking a caretaker (3F)."
+  },
+  "backToHomeAction": "Back to home",
+  "@backToHomeAction": {
+    "description": "Returns from the profile to the traveller home."
+  },
+  "roleCaretakerLabel": "Caretaker",
+  "@roleCaretakerLabel": {
+    "description": "Role name on the caretaker profile (L02)."
+  },
+  "caretakerHomeTitle": "Your travellers",
+  "@caretakerHomeTitle": {
+    "description": "C06 title before a traveller is chosen."
+  },
+  "chooseTravellerTitle": "Choose a traveller",
+  "@chooseTravellerTitle": {
+    "description": "C06 title when several travellers are linked."
+  },
+  "chooseTravellerMessage": "Choose a traveller to support.",
+  "@chooseTravellerMessage": {
+    "description": "Shown above the linked travellers to choose from."
+  },
+  "travellerJourneyTitle": "{name}’s journey",
+  "@travellerJourneyTitle": {
+    "description": "C06 title for the chosen traveller.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noLinkedTravellers": "No travellers are linked yet. Use Link a traveller to send a request.",
+  "@noLinkedTravellers": {
+    "description": "Shown when a caretaker has no linked traveller."
+  },
+  "viewProgressAction": "View progress",
+  "@viewProgressAction": {
+    "description": "Opens journey progress (C08, later)."
+  },
+  "alertsAction": "Alerts",
+  "@alertsAction": {
+    "description": "Opens alerts (C09, later)."
+  },
+  "savedPlacesAction": "Saved places",
+  "@savedPlacesAction": {
+    "description": "Opens the traveller's saved places (C12, later)."
+  },
+  "moreAction": "More",
+  "@moreAction": {
+    "description": "Opens caretaker tools (C07)."
+  },
+  "changeTravellerAction": "Choose another traveller",
+  "@changeTravellerAction": {
+    "description": "Goes back to choosing a traveller."
+  },
+  "linkedTravellersTitle": "Linked travellers",
+  "@linkedTravellersTitle": {
+    "description": "Section heading on L02."
+  },
+  "supportingNowStatus": "Supporting now • Linked",
+  "@supportingNowStatus": {
+    "description": "Status of the chosen traveller on L02."
+  },
+  "linkTravellerAction": "Link a traveller",
+  "@linkTravellerAction": {
+    "description": "Starts linking a traveller (3F)."
+  },
+  "backToJourneyAction": "Back to journey",
+  "@backToJourneyAction": {
+    "description": "Returns from L02 to C06."
+  },
+  "caretakerToolsTitle": "Caretaker tools",
+  "@caretakerToolsTitle": {
+    "description": "C07 title (Figma says Caregiver; FD22)."
+  },
+  "toolsForTraveller": "For {name}",
+  "@toolsForTraveller": {
+    "description": "C07: which traveller the tools are for.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callTravellerAction": "Call {name}",
+  "@callTravellerAction": {
+    "description": "C07: call the traveller (later).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyHistoryAction": "Journey history",
+  "@journeyHistoryAction": {
+    "description": "C07: journey history (C17, later)."
+  },
+  "placeRequestsAction": "Place requests",
+  "@placeRequestsAction": {
+    "description": "C07: place requests from the traveller (later)."
+  },
+  "galleryMenuRows": "Menu rows",
+  "@galleryMenuRows": {
+    "description": "Gallery section heading (debug only)."
+  },
+  "noPlacesForTraveller": "{name} has no saved places yet.",
+  "@noPlacesForTraveller": {
+    "description": "C12 empty state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAccessDenied": "You are no longer linked to {name}, so their places cannot be shown.",
+  "@placesAccessDenied": {
+    "description": "C12 when the link was removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToDashboardAction": "Back to dashboard",
+  "@backToDashboardAction": {
+    "description": "Returns to C06."
+  },
+  "addPlaceAction": "Add a place",
+  "@addPlaceAction": {
+    "description": "C12 action and C13 title."
+  },
+  "placePictureLabel": "Picture",
+  "@placePictureLabel": {
+    "description": "C13 picture choice heading."
+  },
+  "placeKindOther": "Other place",
+  "@placeKindOther": {
+    "description": "Picture choice for a place that is not home, centre or market."
+  },
+  "placeNameLabel": "Place name",
+  "@placeNameLabel": {
+    "description": "C13 name field."
+  },
+  "placeNameHint": "Needed for Other place",
+  "@placeNameHint": {
+    "description": "Hint under the place name field."
+  },
+  "placeNameMissing": "Give this place a name.",
+  "@placeNameMissing": {
+    "description": "Validation: Other place without a name."
+  },
+  "placeNameTooLong": "Use 40 characters or fewer.",
+  "@placeNameTooLong": {
+    "description": "Validation: name too long."
+  },
+  "placeNameTaken": "There is already a place called {place}.",
+  "@placeNameTaken": {
+    "description": "Validation: duplicate name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeMapLater": "Choosing the place on a map and the familiar route will be added in a later version.",
+  "@placeMapLater": {
+    "description": "Says map location and route are not part of this form yet."
+  },
+  "checkPlaceTitle": "Check the place",
+  "@checkPlaceTitle": {
+    "description": "C14 title."
+  },
+  "savePlaceAction": "Save place",
+  "@savePlaceAction": {
+    "description": "C14 primary action."
+  },
+  "editAction": "Edit",
+  "@editAction": {
+    "description": "C14: back to the form."
+  },
+  "placeSavedTitle": "{place} saved",
+  "@placeSavedTitle": {
+    "description": "C15 title.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSavedMessage": "The new place is ready for {name}.",
+  "@placeSavedMessage": {
+    "description": "C15 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAnswered": "{name}’s request is answered.",
+  "@requestAnswered": {
+    "description": "C15 when the request was closed after saving.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestStillOpen": "The place is saved, but the request is still open. You can close it from Place requests.",
+  "@requestStillOpen": {
+    "description": "C15 when saving worked but closing the request did not."
+  },
+  "viewPlacesAction": "View places",
+  "@viewPlacesAction": {
+    "description": "C15 action."
+  },
+  "editPlaceTitle": "Edit {place}",
+  "@editPlaceTitle": {
+    "description": "X01 title.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "saveChangesAction": "Save changes",
+  "@saveChangesAction": {
+    "description": "X01 primary action."
+  },
+  "removePlaceAction": "Remove place",
+  "@removePlaceAction": {
+    "description": "X01 action."
+  },
+  "placeNoLongerSaved": "This place is no longer saved.",
+  "@placeNoLongerSaved": {
+    "description": "X01/X02 when the place is gone."
+  },
+  "removePlaceTitle": "Remove {place}?",
+  "@removePlaceTitle": {
+    "description": "X02 title.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "removePlaceMessage": "This removes it from {name}’s saved places.",
+  "@removePlaceMessage": {
+    "description": "X02 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "keepPlaceAction": "Keep place",
+  "@keepPlaceAction": {
+    "description": "X02 safe choice."
+  },
+  "removeAction": "Remove",
+  "@removeAction": {
+    "description": "X02 confirm removal."
+  },
+  "placeRemovedTitle": "Place removed",
+  "@placeRemovedTitle": {
+    "description": "X03 title."
+  },
+  "placeRemovedMessage": "{place} was removed from {name}’s saved places.",
+  "@placeRemovedMessage": {
+    "description": "X03 message.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeUpdatedTitle": "Place updated",
+  "@placeUpdatedTitle": {
+    "description": "X10 title."
+  },
+  "placeUpdatedMessage": "Your changes are saved for {name}.",
+  "@placeUpdatedMessage": {
+    "description": "X10 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToPlacesAction": "Back to saved places",
+  "@backToPlacesAction": {
+    "description": "Returns to C12."
+  },
+  "placeChangeDenied": "You are no longer linked to {name}. Nothing was changed.",
+  "@placeChangeDenied": {
+    "description": "A change was refused because the link was removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeFailed": "This could not be done. Please try again.",
+  "@changeFailed": {
+    "description": "A change failed (for example no connection)."
+  },
+  "noPlaceRequests": "There are no place requests right now.",
+  "@noPlaceRequests": {
+    "description": "Request list empty state."
+  },
+  "placeRequestRowDetail": "Asked for a new place",
+  "@placeRequestRowDetail": {
+    "description": "Request row detail."
+  },
+  "placeRequestFromTitle": "Request from {name}",
+  "@placeRequestFromTitle": {
+    "description": "Request detail title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeRequestFromMessage": "{name} asked you to add a new place. Ask {name} which place they need, then add it.",
+  "@placeRequestFromMessage": {
+    "description": "Request detail message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "closeRequestAction": "Close request",
+  "@closeRequestAction": {
+    "description": "Request detail secondary action."
+  },
+  "closeRequestTitle": "Close this request?",
+  "@closeRequestTitle": {
+    "description": "Close confirmation title."
+  },
+  "closeRequestMessage": "{name} can ask again later. No message is sent to {name}.",
+  "@closeRequestMessage": {
+    "description": "Close confirmation message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "keepRequestAction": "Keep request",
+  "@keepRequestAction": {
+    "description": "Close confirmation safe choice."
+  },
+  "requestClosedTitle": "Request closed",
+  "@requestClosedTitle": {
+    "description": "After closing a request."
+  },
+  "requestClosedMessage": "{name}’s request is closed.",
+  "@requestClosedMessage": {
+    "description": "After closing a request.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToRequestsAction": "Back to place requests",
+  "@backToRequestsAction": {
+    "description": "Returns to the request list."
+  },
+  "requestNotOpen": "This request is no longer open.",
+  "@requestNotOpen": {
+    "description": "The request was already answered."
+  },
+  "requestDenied": "You are no longer linked to this traveller. Nothing was changed.",
+  "@requestDenied": {
+    "description": "Closing refused because the link was removed."
+  },
+  "notOnJourney": "{name} is not sharing a journey right now.",
+  "@notOnJourney": {
+    "description": "C06/C08: no active journey.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onJourneyTo": "On the way to {place}",
+  "@onJourneyTo": {
+    "description": "C06: active journey.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "currentStepLine": "Now: {step}",
+  "@currentStepLine": {
+    "description": "C06: the traveller's current step.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "lastUpdateAt": "Last update: {time}",
+  "@lastUpdateAt": {
+    "description": "When the journey snapshot was last updated.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyStale": "The last update was at {time}. This may be out of date.",
+  "@journeyStale": {
+    "description": "Warning for an old journey snapshot.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newAlertNotice": "There is a new alert.",
+  "@newAlertNotice": {
+    "description": "C06: at least one alert is not yet seen."
+  },
+  "notLinkedCannotShow": "You are no longer linked to {name}, so this cannot be shown.",
+  "@notLinkedCannotShow": {
+    "description": "Journey, alerts or history after the link was removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyProgressTitle": "Journey progress",
+  "@journeyProgressTitle": {
+    "description": "C08 title."
+  },
+  "stepDone": "Completed",
+  "@stepDone": {
+    "description": "Step state label."
+  },
+  "stepNow": "Now",
+  "@stepNow": {
+    "description": "Step state label."
+  },
+  "stepNext": "Next",
+  "@stepNext": {
+    "description": "Step state label."
+  },
+  "stepLater": "Then",
+  "@stepLater": {
+    "description": "Step state label."
+  },
+  "stepLine": "{state} · {step}",
+  "@stepLine": {
+    "description": "One journey step with its state.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "checkAgainAction": "Check again",
+  "@checkAgainAction": {
+    "description": "Reloads the journey."
+  },
+  "noAlerts": "There are no alerts for {name}.",
+  "@noAlerts": {
+    "description": "Alert list empty state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHelpTitle": "{name} needs help",
+  "@alertHelpTitle": {
+    "description": "C09 title for a HELP alert.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLateTitle": "{name} said the bus is late",
+  "@alertLateTitle": {
+    "description": "C09 title for a late alert.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertStatusNew": "New",
+  "@alertStatusNew": {
+    "description": "Alert not yet seen."
+  },
+  "alertStatusSeen": "Seen",
+  "@alertStatusSeen": {
+    "description": "Alert marked as seen."
+  },
+  "alertWhenStatus": "{when} · {status}",
+  "@alertWhenStatus": {
+    "description": "Alert row detail.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "alertNote": "“{note}”",
+  "@alertNote": {
+    "description": "The traveller's own words.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLastStep": "Last step: {step}",
+  "@alertLastStep": {
+    "description": "The last journey step reached.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSent": "Sent: {when}",
+  "@alertSent": {
+    "description": "When the alert was raised.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "markSeenAction": "Mark as seen",
+  "@markSeenAction": {
+    "description": "C09: acknowledge the alert."
+  },
+  "alertSeenTitle": "Alert marked as seen",
+  "@alertSeenTitle": {
+    "description": "C10 title."
+  },
+  "alertSeenMessage": "Contact {name} to help. {name} is not told automatically yet.",
+  "@alertSeenMessage": {
+    "description": "C10 message; no delivery is claimed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAlreadySeen": "This alert was already marked as seen.",
+  "@alertAlreadySeen": {
+    "description": "C09: acknowledged elsewhere."
+  },
+  "alertNotAvailable": "This alert is no longer available.",
+  "@alertNotAvailable": {
+    "description": "C09: alert not found."
+  },
+  "backToAlertsAction": "Back to alerts",
+  "@backToAlertsAction": {
+    "description": "Returns to the alert list."
+  },
+  "noTripsForTraveller": "{name} has no finished trips yet.",
+  "@noTripsForTraveller": {
+    "description": "C17 empty state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripNotInHistory": "This trip is not in this traveller’s history.",
+  "@tripNotInHistory": {
+    "description": "C18: trip not found."
+  },
+  "linkCodeIntro": "Give this code to a person you trust.",
+  "@linkCodeIntro": {
+    "description": "L03 intro."
+  },
+  "linkCodeLabel": "Your short code",
+  "@linkCodeLabel": {
+    "description": "L03 code card label."
+  },
+  "linkCodeWorksUntil": "Works until {time}. It can be used once.",
+  "@linkCodeWorksUntil": {
+    "description": "L03: when the code stops working.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "linkCodeExpired": "This code has expired. Make a new one.",
+  "@linkCodeExpired": {
+    "description": "L03: expired code."
+  },
+  "linkCodeExplain": "Your caretaker enters this code in their caretaker account. They cannot see anything until you say yes.",
+  "@linkCodeExplain": {
+    "description": "L03 explanation."
+  },
+  "linkLocalOnly": "Test version: linking works only between accounts on this phone while the app is open.",
+  "@linkLocalOnly": {
+    "description": "Shown while links are kept only in this app session."
+  },
+  "newCodeAction": "Make a new code",
+  "@newCodeAction": {
+    "description": "L03: replace the code."
+  },
+  "backToProfileAction": "Back to profile",
+  "@backToProfileAction": {
+    "description": "Returns to the profile."
+  },
+  "linkRequestsTitle": "Requests to link",
+  "@linkRequestsTitle": {
+    "description": "Traveller: caretakers waiting for an answer."
+  },
+  "linkRequestRowStatus": "Wants to link • Tap to answer",
+  "@linkRequestRowStatus": {
+    "description": "Traveller: a waiting request."
+  },
+  "enterCodeIntro": "Ask the traveller for their short code.",
+  "@enterCodeIntro": {
+    "description": "L04 intro."
+  },
+  "linkCodeFieldLabel": "Linking code",
+  "@linkCodeFieldLabel": {
+    "description": "L04 field."
+  },
+  "sendLinkRequestAction": "Send link request",
+  "@sendLinkRequestAction": {
+    "description": "L04 primary action."
+  },
+  "linkCodeMissing": "Enter the code.",
+  "@linkCodeMissing": {
+    "description": "L04: empty code."
+  },
+  "linkCodeInvalid": "This code is not right. Check it with the traveller.",
+  "@linkCodeInvalid": {
+    "description": "L04: unknown code."
+  },
+  "linkCodeExpiredError": "This code has expired. Ask the traveller for a new one.",
+  "@linkCodeExpiredError": {
+    "description": "L04: expired code."
+  },
+  "linkCodeUsed": "This code was already used. Ask the traveller for a new one.",
+  "@linkCodeUsed": {
+    "description": "L04: used code."
+  },
+  "linkAlreadyPending": "You already asked {name}. Wait for {name} to answer.",
+  "@linkAlreadyPending": {
+    "description": "L04: duplicate request.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAlreadyActive": "You are already linked to {name}.",
+  "@linkAlreadyActive": {
+    "description": "L04: already linked.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNotAllowed": "This code cannot be used with this account.",
+  "@linkNotAllowed": {
+    "description": "L04: wrong role or own account."
+  },
+  "linkRequestSentTitle": "Request sent",
+  "@linkRequestSentTitle": {
+    "description": "L05 title."
+  },
+  "linkRequestSentMessage": "Waiting for {name} to approve your request. A code does not give access until the traveller approves.",
+  "@linkRequestSentMessage": {
+    "description": "L05 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkRequestsSentTitle": "Requests you sent",
+  "@linkRequestsSentTitle": {
+    "description": "Caretaker: outgoing requests."
+  },
+  "linkWaitingStatus": "Waiting for approval",
+  "@linkWaitingStatus": {
+    "description": "Caretaker: pending request."
+  },
+  "linkDeclinedStatus": "Not approved",
+  "@linkDeclinedStatus": {
+    "description": "Caretaker: declined request."
+  },
+  "approveCaretakerTitle": "Approve caretaker?",
+  "@approveCaretakerTitle": {
+    "description": "L06 title."
+  },
+  "approveCaretakerWants": "Wants to support you on your journeys.",
+  "@approveCaretakerWants": {
+    "description": "L06 card."
+  },
+  "approveOnlyKnown": "Only approve someone you know.",
+  "@approveOnlyKnown": {
+    "description": "L06 advice."
+  },
+  "yesLinkAction": "Yes, link caretaker",
+  "@yesLinkAction": {
+    "description": "L06: continue to the sharing details."
+  },
+  "declineRequestAction": "Decline request",
+  "@declineRequestAction": {
+    "description": "L06: decline."
+  },
+  "linkRequestGone": "This request is no longer waiting.",
+  "@linkRequestGone": {
+    "description": "L06/T10: request already answered."
+  },
+  "shareWithTitle": "Share with {name}?",
+  "@shareWithTitle": {
+    "description": "T10 title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareIntro": "If you say yes, {name} can:",
+  "@shareIntro": {
+    "description": "T10: list intro.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePlaces": "see and change your saved places",
+  "@sharePlaces": {
+    "description": "T10 list item."
+  },
+  "shareTrips": "see your finished trips",
+  "@shareTrips": {
+    "description": "T10 list item."
+  },
+  "shareJourney": "see your journey steps while you travel",
+  "@shareJourney": {
+    "description": "T10 list item."
+  },
+  "shareAlerts": "get your help alerts",
+  "@shareAlerts": {
+    "description": "T10 list item."
+  },
+  "shareNot": "{name} cannot see your password. Your exact location is not shared.",
+  "@shareNot": {
+    "description": "T10: what is not shared.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareStopLater": "Stopping sharing will be added in a later version.",
+  "@shareStopLater": {
+    "description": "T10: unlinking is not built yet."
+  },
+  "yesShareAction": "Yes, share",
+  "@yesShareAction": {
+    "description": "T10: approve."
+  },
+  "notNowAction": "Not now",
+  "@notNowAction": {
+    "description": "T10: leave the request waiting."
+  },
+  "linkedTitle": "Accounts linked",
+  "@linkedTitle": {
+    "description": "L07 title."
+  },
+  "linkedMessage": "{name} can now support you during journeys.",
+  "@linkedMessage": {
+    "description": "L07 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedPair": "{traveller} ↔ {caretaker}",
+  "@linkedPair": {
+    "description": "L07 card.",
+    "placeholders": {
+      "traveller": {
+        "type": "String"
+      },
+      "caretaker": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedApprovedBy": "Link approved by traveller",
+  "@linkedApprovedBy": {
+    "description": "L07 card."
+  },
+  "requestDeclinedTitle": "Request declined",
+  "@requestDeclinedTitle": {
+    "description": "After declining."
+  },
+  "requestDeclinedMessage": "{name} cannot see anything about you.",
+  "@requestDeclinedMessage": {
+    "description": "After declining.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codeSpoken": "{label}: {code}",
+  "@codeSpoken": {
+    "description": "Screen-reader text of a code, read letter by letter.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "accountOfTitle": "{name}’s account",
+  "@accountOfTitle": {
+    "description": "L08 connected-account title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedToYou": "Linked to you",
+  "@linkedToYou": {
+    "description": "L08 status."
+  },
+  "caretakerCanSee": "{name} can see your saved places, trips, journey steps and help alerts.",
+  "@caretakerCanSee": {
+    "description": "L08 for a traveller: what the caretaker sees.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youCanSee": "You can see {name}’s saved places, trips, journey steps and help alerts.",
+  "@youCanSee": {
+    "description": "L08 for a caretaker: what they see.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "supportTravellerAction": "Support {name}",
+  "@supportTravellerAction": {
+    "description": "L08: choose this traveller and open C06.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkAction": "Unlink {name}",
+  "@unlinkAction": {
+    "description": "L08: start unlinking.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkTitle": "Unlink {name}?",
+  "@unlinkTitle": {
+    "description": "Unlink confirmation title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkTravellerMessage": "{name} will no longer see your saved places, trips, journeys or alerts. Your own places and trips stay with you. You can link again later with a new code.",
+  "@unlinkTravellerMessage": {
+    "description": "Unlink confirmation for a traveller.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkCaretakerMessage": "You will no longer see {name}’s places, trips, journeys or alerts, or get their place requests. {name}’s own places and trips are kept. {name} can give you a new code later.",
+  "@unlinkCaretakerMessage": {
+    "description": "Unlink confirmation for a caretaker.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "keepLinkAction": "Keep link",
+  "@keepLinkAction": {
+    "description": "Unlink confirmation: safe choice."
+  },
+  "unlinkConfirmAction": "Unlink",
+  "@unlinkConfirmAction": {
+    "description": "Unlink confirmation: confirm."
+  },
+  "unlinkedTitle": "Accounts unlinked",
+  "@unlinkedTitle": {
+    "description": "After unlinking."
+  },
+  "unlinkedTravellerMessage": "{name} can no longer see anything about you.",
+  "@unlinkedTravellerMessage": {
+    "description": "After a traveller unlinks.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkedCaretakerMessage": "You can no longer see anything about {name}.",
+  "@unlinkedCaretakerMessage": {
+    "description": "After a caretaker unlinks.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNoLongerLinked": "This account is no longer linked.",
+  "@accountNoLongerLinked": {
+    "description": "L08/unlink when the link is gone."
+  },
+  "chooseRouteTitle": "Choose your route",
+  "@chooseRouteTitle": {
+    "description": "J01 title."
+  },
+  "routeKindEasiest": "Easiest",
+  "@routeKindEasiest": {
+    "description": "Route kind."
+  },
+  "routeKindFastest": "Fastest",
+  "@routeKindFastest": {
+    "description": "Route kind."
+  },
+  "routeKindLessWalking": "Less walking",
+  "@routeKindLessWalking": {
+    "description": "Route kind."
+  },
+  "routeKindWithTime": "{kind} · {time}",
+  "@routeKindWithTime": {
+    "description": "Route button label with duration.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "routeMinutes": "{minutes} min",
+  "@routeMinutes": {
+    "description": "Route duration.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "routeOneBus": "1 bus",
+  "@routeOneBus": {
+    "description": "Route summary."
+  },
+  "routeBuses": "{count} buses",
+  "@routeBuses": {
+    "description": "Route summary.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "routeNoBus": "No bus",
+  "@routeNoBus": {
+    "description": "Route summary for a walking route."
+  },
+  "routeChangeOnce": "change once",
+  "@routeChangeOnce": {
+    "description": "Route summary."
+  },
+  "routeChanges": "change {count} times",
+  "@routeChanges": {
+    "description": "Route summary.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "routeWalk": "{minutes} min walk",
+  "@routeWalk": {
+    "description": "Route summary.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "routeSteps": "{count} steps",
+  "@routeSteps": {
+    "description": "Route summary: number of steps.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "routeIncomplete": "Not complete yet",
+  "@routeIncomplete": {
+    "description": "Route that cannot be started."
+  },
+  "noRoutes": "No route is ready for {place} yet. Ask your caretaker for help.",
+  "@noRoutes": {
+    "description": "J01: no usable route.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "routeOverviewTitle": "Your trip to {place}",
+  "@routeOverviewTitle": {
+    "description": "J02 title.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "routeStepLine": "{number}. {step}",
+  "@routeStepLine": {
+    "description": "J02 numbered step.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "startTripAction": "Start trip",
+  "@startTripAction": {
+    "description": "J02 primary action."
+  },
+  "changeRouteAction": "Change route",
+  "@changeRouteAction": {
+    "description": "J02: back to J01."
+  },
+  "routeIncompleteNotice": "This route is not complete, so it cannot be started. Choose another route or ask your caretaker.",
+  "@routeIncompleteNotice": {
+    "description": "J02: incomplete route."
+  },
+  "routeNotFound": "This route is no longer available.",
+  "@routeNotFound": {
+    "description": "J02: route gone."
+  },
+  "practiceRouteNotice": "Practice route: these are not real directions.",
+  "@practiceRouteNotice": {
+    "description": "Shown for practice route data."
+  },
+  "routeOneStep": "1 step",
+  "@routeOneStep": {
+    "description": "Route summary: a single step."
+  },
+  "stepTitleWalkToStop": "Walk to the bus stop",
+  "@stepTitleWalkToStop": {
+    "description": "Step heading (J03)."
+  },
+  "stepTitleBoard": "Get on the bus",
+  "@stepTitleBoard": {
+    "description": "Step heading (J04)."
+  },
+  "stepTitleRide": "Ride the bus",
+  "@stepTitleRide": {
+    "description": "Step heading (riding)."
+  },
+  "stepTitleTransfer": "Change buses",
+  "@stepTitleTransfer": {
+    "description": "Step heading (R04)."
+  },
+  "stepTitleGetOff": "Get off the bus",
+  "@stepTitleGetOff": {
+    "description": "Step heading (J05)."
+  },
+  "stepTitleWalkToPlace": "Walk to {place}",
+  "@stepTitleWalkToPlace": {
+    "description": "Step heading (J06).",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stepDoneAtStop": "I am at the stop",
+  "@stepDoneAtStop": {
+    "description": "Confirms the walking step."
+  },
+  "stepDoneOnBus": "I am on the bus",
+  "@stepDoneOnBus": {
+    "description": "Confirms boarding."
+  },
+  "stepDoneRide": "Next step",
+  "@stepDoneRide": {
+    "description": "Confirms the riding step."
+  },
+  "stepDoneTransfer": "I am on the next bus",
+  "@stepDoneTransfer": {
+    "description": "Confirms a change of bus."
+  },
+  "stepDoneGotOff": "I got off safely",
+  "@stepDoneGotOff": {
+    "description": "Confirms getting off."
+  },
+  "stepDoneAtPlace": "I am at {place}",
+  "@stepDoneAtPlace": {
+    "description": "Confirms the last step.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivedTitle": "You have arrived!",
+  "@arrivedTitle": {
+    "description": "J07 title."
+  },
+  "arrivedMessage": "Well done, {name}. You said you are at {place}.",
+  "@arrivedMessage": {
+    "description": "J07 message; arrival is what the traveller confirmed, not GPS.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivedMessageNoName": "Well done. You said you are at {place}.",
+  "@arrivedMessageNoName": {
+    "description": "J07 message without a name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "finishTripAction": "Finish trip",
+  "@finishTripAction": {
+    "description": "J07: back home."
+  },
+  "noTripInProgress": "There is no trip in progress.",
+  "@noTripInProgress": {
+    "description": "Journey screen without a journey."
+  },
+  "practiceAction": "Practice a trip",
+  "@practiceAction": {
+    "description": "D01: opens practice mode."
+  },
+  "practiceIntro": "This is practice only. The steps are made up. Do not follow them on a real street or bus.",
+  "@practiceIntro": {
+    "description": "Practice introduction."
+  },
+  "practiceNoRecord": "Practice trips are not saved and are not sent to your caretaker.",
+  "@practiceNoRecord": {
+    "description": "Practice introduction."
+  },
+  "startPracticeAction": "Start practice",
+  "@startPracticeAction": {
+    "description": "Starts the practice journey."
+  },
+  "practiceBanner": "Practice mode — not real directions",
+  "@practiceBanner": {
+    "description": "Shown on every practice step."
+  },
+  "practicePlace": "the practice place",
+  "@practicePlace": {
+    "description": "Destination name in practice mode."
+  },
+  "practiceStepWalk": "Walk to the practice bus stop.",
+  "@practiceStepWalk": {
+    "description": "Practice step."
+  },
+  "practiceStepBoard": "Pretend to get on the bus. Ask where it goes.",
+  "@practiceStepBoard": {
+    "description": "Practice step."
+  },
+  "practiceStepRide": "Pretend to ride. Count three stops.",
+  "@practiceStepRide": {
+    "description": "Practice step."
+  },
+  "practiceStepGetOff": "Pretend the bus has stopped. Get off carefully.",
+  "@practiceStepGetOff": {
+    "description": "Practice step."
+  },
+  "practiceStepWalkToPlace": "Walk to the practice place.",
+  "@practiceStepWalkToPlace": {
+    "description": "Practice step."
+  },
+  "pauseTripAction": "Pause trip",
+  "@pauseTripAction": {
+    "description": "Step screen: take a break."
+  },
+  "busLateAction": "Bus is late",
+  "@busLateAction": {
+    "description": "Boarding step: report a late bus."
+  },
+  "pausedTitle": "Take a break",
+  "@pausedTitle": {
+    "description": "Pause screen title (Figma 1:1459)."
+  },
+  "pausedMessage": "Continue when you are ready. You will start again at step {step}.",
+  "@pausedMessage": {
+    "description": "Pause screen message.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "continueTripAction": "Continue trip",
+  "@continueTripAction": {
+    "description": "Resume from pause."
+  },
+  "journeySharingAction": "Journey sharing",
+  "@journeySharingAction": {
+    "description": "Opens sharing controls."
+  },
+  "endTripAction": "End trip",
+  "@endTripAction": {
+    "description": "Starts ending the trip."
+  },
+  "endTripTitle": "End this trip?",
+  "@endTripTitle": {
+    "description": "End confirmation (Figma 1:1496)."
+  },
+  "endTripMessageShared": "Your caretaker will see in Sarthi that you ended the trip. Journey updates will stop.",
+  "@endTripMessageShared": {
+    "description": "End confirmation when sharing."
+  },
+  "endTripMessage": "Your trip will stop here.",
+  "@endTripMessage": {
+    "description": "End confirmation without sharing."
+  },
+  "endTripSignOutMessage": "You are on a trip. Signing out ends it.",
+  "@endTripSignOutMessage": {
+    "description": "Sign-out during a trip."
+  },
+  "keepTravellingAction": "Keep travelling",
+  "@keepTravellingAction": {
+    "description": "End confirmation: safe choice."
+  },
+  "yesEndTripAction": "Yes, end trip",
+  "@yesEndTripAction": {
+    "description": "End confirmation: confirm."
+  },
+  "endAndSignOutAction": "End trip and sign out",
+  "@endAndSignOutAction": {
+    "description": "Sign-out during a trip: confirm."
+  },
+  "tripEndedMessage": "You ended this trip. It is saved in your recent trips.",
+  "@tripEndedMessage": {
+    "description": "After ending a real trip."
+  },
+  "practiceEndedMessage": "You ended this practice trip. It was not saved.",
+  "@practiceEndedMessage": {
+    "description": "After ending a practice trip."
+  },
+  "busLateTitle": "The bus is late",
+  "@busLateTitle": {
+    "description": "Delay screen (Figma 1:1151)."
+  },
+  "busLateMessage": "Stay at the bus stop. You can wait or choose another route.",
+  "@busLateMessage": {
+    "description": "Delay screen message."
+  },
+  "busLateShared": "Your caretaker can see this in Sarthi.",
+  "@busLateShared": {
+    "description": "Delay screen when sharing."
+  },
+  "keepWaitingAction": "Keep waiting",
+  "@keepWaitingAction": {
+    "description": "Delay screen: wait."
+  },
+  "chooseAnotherRouteAction": "Choose another route",
+  "@chooseAnotherRouteAction": {
+    "description": "Delay screen: end and choose a route."
+  },
+  "waitingTitle": "Wait at the bus stop",
+  "@waitingTitle": {
+    "description": "Waiting screen (Figma 1:1190)."
+  },
+  "waitingMessage": "Take your time. Tap when your bus arrives.",
+  "@waitingMessage": {
+    "description": "Waiting screen message."
+  },
+  "busIsHereAction": "The bus is here",
+  "@busIsHereAction": {
+    "description": "Waiting screen: back to the step."
+  },
+  "sharingTitle": "Share your journey",
+  "@sharingTitle": {
+    "description": "Sharing screen (Figma 1:1720)."
+  },
+  "sharingExplain": "While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.",
+  "@sharingExplain": {
+    "description": "Sharing screen explanation."
+  },
+  "sharingOnStatus": "Sharing is on. Your caretakers can see your journey steps.",
+  "@sharingOnStatus": {
+    "description": "Sharing on (Figma 1:1760)."
+  },
+  "sharingOffStatus": "Sharing is off. Your caretakers will not get updates about this trip.",
+  "@sharingOffStatus": {
+    "description": "Sharing off (Figma 1:1796)."
+  },
+  "turnSharingOnAction": "Turn sharing on",
+  "@turnSharingOnAction": {
+    "description": "Sharing screen."
+  },
+  "turnSharingOffAction": "Turn sharing off",
+  "@turnSharingOffAction": {
+    "description": "Sharing screen."
+  },
+  "sharingNoCaretaker": "No caretaker is linked, so nothing is shared.",
+  "@sharingNoCaretaker": {
+    "description": "Sharing screen without a caretaker."
+  },
+  "sharingPractice": "Practice trips are never shared.",
+  "@sharingPractice": {
+    "description": "Sharing screen in practice mode."
+  },
+  "backToTripAction": "Back to my trip",
+  "@backToTripAction": {
+    "description": "Returns to the journey."
+  },
+  "arrivedShared": "Your caretaker can see in Sarthi that you arrived.",
+  "@arrivedShared": {
+    "description": "Arrival when sharing."
+  },
+  "tripInProgressNotice": "You already have a trip in progress.",
+  "@tripInProgressNotice": {
+    "description": "Another trip cannot start."
+  },
+  "goToMyTripAction": "Go to my trip",
+  "@goToMyTripAction": {
+    "description": "Opens the trip in progress."
+  },
+  "journeyPausedStatus": "{name} paused the journey",
+  "@journeyPausedStatus": {
+    "description": "C06/C08 status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyDelayedStatus": "{name} said the bus is late",
+  "@journeyDelayedStatus": {
+    "description": "C06/C08 status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyEndedStatus": "{name} ended the journey early",
+  "@journeyEndedStatus": {
+    "description": "C06/C08 status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyArrivedStatus": "{name} said they arrived at {place}",
+  "@journeyArrivedStatus": {
+    "description": "C06/C08 status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyConfirmedNote": "Steps are marked when {name} taps them. Sarthi does not track location.",
+  "@journeyConfirmedNote": {
+    "description": "C08: progress is traveller-confirmed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.",
+  "@sharingBeforeStartOn": {
+    "description": "J02: sharing status before starting (FD40)."
+  },
+  "helpTitle": "Help is here",
+  "@helpTitle": {
+    "description": "H02 title (Figma 1:1269)."
+  },
+  "helpOneCaretaker": "{name} is your trusted contact.",
+  "@helpOneCaretaker": {
+    "description": "H02 with one linked caretaker.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpManyCaretakers": "Your linked caretakers can help you.",
+  "@helpManyCaretakers": {
+    "description": "H02 with several caretakers."
+  },
+  "helpNoCaretaker": "No caretaker is linked, so a help request cannot be sent. Ask an adult you trust who is near you.",
+  "@helpNoCaretaker": {
+    "description": "No caretaker to ask."
+  },
+  "emergencyNote": "Sarthi is not an emergency service. If you are in danger now, ask a nearby adult or the police for help.",
+  "@emergencyNote": {
+    "description": "Shown on every help screen."
+  },
+  "sendHelpAction": "Send help request",
+  "@sendHelpAction": {
+    "description": "Sends a help request."
+  },
+  "feelLostAction": "I feel lost",
+  "@feelLostAction": {
+    "description": "H02: lost assistance."
+  },
+  "missedStopAction": "I missed my stop",
+  "@missedStopAction": {
+    "description": "Get-off step: missed-stop assistance."
+  },
+  "cannotFindAction": "I cannot find it",
+  "@cannotFindAction": {
+    "description": "Last walking step: cannot-find assistance."
+  },
+  "assistLostTitle": "Stay in a safe place",
+  "@assistLostTitle": {
+    "description": "H01 title (Figma 1:1230)."
+  },
+  "assistLostMessage": "Move away from traffic. Stay where you are.",
+  "@assistLostMessage": {
+    "description": "H01 guidance."
+  },
+  "assistMissedTitle": "You missed your stop",
+  "@assistMissedTitle": {
+    "description": "Missed-stop assistance."
+  },
+  "assistMissedMessage": "Stay calm and stay on the bus for now. Ask the driver or conductor for help. Contact your caretaker before you get off somewhere you do not know.",
+  "@assistMissedMessage": {
+    "description": "Missed-stop guidance: stay calm, ask the driver or conductor, contact the caretaker; no directions."
+  },
+  "assistCannotFindTitle": "You cannot find it",
+  "@assistCannotFindTitle": {
+    "description": "Cannot-find assistance."
+  },
+  "assistCannotFindMessage": "Stay where you are, somewhere safe. Do not walk around looking for it.",
+  "@assistCannotFindMessage": {
+    "description": "Cannot-find guidance."
+  },
+  "assistHelpTitle": "Ask for help",
+  "@assistHelpTitle": {
+    "description": "Help request assistance."
+  },
+  "assistHelpMessage": "Send a help request. Your caretaker will see it in Sarthi.",
+  "@assistHelpMessage": {
+    "description": "Help request guidance."
+  },
+  "includeStepLabel": "Also send my current step",
+  "@includeStepLabel": {
+    "description": "Consent to include the step when sharing is off."
+  },
+  "includeStepHint": "Journey sharing is off. Your step is sent only if you choose this.",
+  "@includeStepHint": {
+    "description": "Explains the consent choice."
+  },
+  "stepIncludedNote": "Your current step will be included.",
+  "@stepIncludedNote": {
+    "description": "Sharing on: the step goes with the request."
+  },
+  "helpSendFailed": "The help request could not be sent. Please try again.",
+  "@helpSendFailed": {
+    "description": "Help request failed."
+  },
+  "helpSentTitle": "Help request sent",
+  "@helpSentTitle": {
+    "description": "H06 title (Figma 1:1421)."
+  },
+  "helpSentMessage": "Your caretaker can see your request in Sarthi. Stay in a safe place.",
+  "@helpSentMessage": {
+    "description": "H06 message; no external delivery is claimed."
+  },
+  "practiceHelpNote": "Practice: no help request is sent.",
+  "@practiceHelpNote": {
+    "description": "Help screens in practice mode."
+  },
+  "practiceHelpSentMessage": "Practice: this is what you would see. No request was sent.",
+  "@practiceHelpSentMessage": {
+    "description": "H06 in practice mode."
+  },
+  "backToStepAction": "Back to my step",
+  "@backToStepAction": {
+    "description": "Returns to the journey step."
+  },
+  "alertLostTitle": "{name} feels lost",
+  "@alertLostTitle": {
+    "description": "Caretaker alert title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertMissedStopTitle": "{name} said they missed their stop",
+  "@alertMissedStopTitle": {
+    "description": "Caretaker alert title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertCannotFindTitle": "{name} cannot find the place",
+  "@alertCannotFindTitle": {
+    "description": "Caretaker alert title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stopListenAction": "Stop",
+  "@stopListenAction": {
+    "description": "Listen while speaking: stops speech."
+  },
+  "speechUnavailable": "This phone has no {language} voice, so Sarthi cannot read this aloud. A voice can be added in the phone's text-to-speech settings.",
+  "@speechUnavailable": {
+    "description": "No voice installed for the app language.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "speechFailed": "Sarthi could not read this aloud on this phone.",
+  "@speechFailed": {
+    "description": "Speech engine failed."
+  },
+  "languageNameEnglish": "English",
+  "@languageNameEnglish": {
+    "description": "Language name in messages."
+  },
+  "languageNameNepali": "Nepali",
+  "@languageNameNepali": {
+    "description": "Language name in messages."
+  },
+  "okAction": "OK",
+  "@okAction": {
+    "description": "Closes a message."
+  },
+  "callCaretakerChoose": "Call a caretaker",
+  "@callCaretakerChoose": {
+    "description": "Call when several caretakers are linked."
+  },
+  "chooseCaretakerToCall": "Choose who to call.",
+  "@chooseCaretakerToCall": {
+    "description": "Caretaker picker."
+  },
+  "callExplain": "Your phone app will open with {name}'s number. You press call yourself. Sarthi cannot tell if the call is answered.",
+  "@callExplain": {
+    "description": "Call screen explanation.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callNumber": "Number: {number}",
+  "@callNumber": {
+    "description": "Masked number on the call screen.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "openPhoneAppAction": "Open phone app",
+  "@openPhoneAppAction": {
+    "description": "Opens the dialler."
+  },
+  "callOpened": "The phone app was opened. If no one answers, stay in a safe place and try again or send a help request.",
+  "@callOpened": {
+    "description": "After opening the dialler (traveller)."
+  },
+  "callOpenedCaretaker": "The phone app was opened.",
+  "@callOpenedCaretaker": {
+    "description": "After opening the dialler (caretaker)."
+  },
+  "callFailed": "The phone app could not be opened on this phone.",
+  "@callFailed": {
+    "description": "Dialler could not open."
+  },
+  "callNoNumber": "{name} has no phone number in Sarthi, so they cannot be called from here.",
+  "@callNoNumber": {
+    "description": "No number for the linked person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceCallNote": "Practice: no call is made and the phone app does not open.",
+  "@practiceCallNote": {
+    "description": "Call screen in practice mode."
+  },
+  "practiceCallAction": "Practise calling",
+  "@practiceCallAction": {
+    "description": "Practice call button."
+  },
+  "practiceCallDone": "Practice: in a real trip, your phone app would open now.",
+  "@practiceCallDone": {
+    "description": "After the practice call button."
+  },
+  "settingsTitle": "Your settings",
+  "@settingsTitle": {
+    "description": "E01 title (Figma 1:1605)."
+  },
+  "caretakerSettingsTitle": "Caretaker settings",
+  "@caretakerSettingsTitle": {
+    "description": "C19 title (Figma 1:2661; \"Caregiver\" there)."
+  },
+  "languageAction": "Language",
+  "@languageAction": {
+    "description": "Settings row."
+  },
+  "textSizeAction": "Text size",
+  "@textSizeAction": {
+    "description": "Settings row."
+  },
+  "trustedCaretakersAction": "Trusted caretakers",
+  "@trustedCaretakersAction": {
+    "description": "Settings row (E03)."
+  },
+  "smsUpdatesAction": "SMS updates",
+  "@smsUpdatesAction": {
+    "description": "Caretaker settings row (C20)."
+  },
+  "chooseLanguageTitle": "Choose your language",
+  "@chooseLanguageTitle": {
+    "description": "E08 title (Figma 1:1869)."
+  },
+  "languageOptionEnglish": "English",
+  "@languageOptionEnglish": {
+    "description": "Language choice, always in its own language."
+  },
+  "languageOptionNepali": "नेपाली",
+  "@languageOptionNepali": {
+    "description": "Language choice, always in its own language."
+  },
+  "languageSavedNote": "Sarthi will open in this language next time. The EN / नेपाली button at the top changes it too.",
+  "@languageSavedNote": {
+    "description": "E08 note."
+  },
+  "textSizeTitle": "Text size",
+  "@textSizeTitle": {
+    "description": "E02 title."
+  },
+  "textStandardOption": "Standard text",
+  "@textStandardOption": {
+    "description": "Text-size choice."
+  },
+  "textLargeOption": "Large text",
+  "@textLargeOption": {
+    "description": "Text-size choice."
+  },
+  "largeTextOnStatus": "Large text is on.",
+  "@largeTextOnStatus": {
+    "description": "E02 status (Figma 1:1644)."
+  },
+  "standardTextStatus": "Standard text is on.",
+  "@standardTextStatus": {
+    "description": "E02 status."
+  },
+  "textSizePhoneNote": "Your phone's own text size is always used. Large text makes it bigger again.",
+  "@textSizePhoneNote": {
+    "description": "E02 note."
+  },
+  "settingSaveFailed": "This setting could not be saved. Please try again.",
+  "@settingSaveFailed": {
+    "description": "A preference could not be saved."
+  },
+  "sharingDefaultExplain": "Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.",
+  "@sharingDefaultExplain": {
+    "description": "Sharing setting explanation."
+  },
+  "sharingDefaultOn": "New trips will be shared with your linked caretakers. You can turn sharing off during a trip.",
+  "@sharingDefaultOn": {
+    "description": "Sharing setting on."
+  },
+  "sharingDefaultOff": "New trips will not be shared. Your caretakers will not get trip updates.",
+  "@sharingDefaultOff": {
+    "description": "Sharing setting off."
+  },
+  "shareTripsAction": "Share my trips",
+  "@shareTripsAction": {
+    "description": "Turns the sharing setting on."
+  },
+  "dontShareTripsAction": "Do not share my trips",
+  "@dontShareTripsAction": {
+    "description": "Turns the sharing setting off."
+  },
+  "sharingBeforeStartOff": "Journey sharing will be off for this trip. You can change this in Settings.",
+  "@sharingBeforeStartOff": {
+    "description": "J02 when the setting is off."
+  },
+  "sharingSettingsAction": "Sharing settings",
+  "@sharingSettingsAction": {
+    "description": "J02: opens the sharing setting."
+  },
+  "trustedCaretakersTitle": "Your caretakers",
+  "@trustedCaretakersTitle": {
+    "description": "E03 title (Figma 1:1680)."
+  },
+  "smsExplain": "Choose whether you want journey messages by SMS. Sending SMS is not available in this version, so no SMS is sent yet. Alerts in Sarthi always stay on.",
+  "@smsExplain": {
+    "description": "C20 explanation (Figma 1:2698)."
+  },
+  "smsOnStatus": "Preference saved: SMS updates on. No SMS can be sent yet; you will see alerts in Sarthi.",
+  "@smsOnStatus": {
+    "description": "C21 status (Figma 1:2737)."
+  },
+  "smsOffStatus": "SMS updates off. Alerts in Sarthi remain on.",
+  "@smsOffStatus": {
+    "description": "C22 status (Figma 1:2773)."
+  },
+  "turnSmsOnAction": "Turn SMS updates on",
+  "@turnSmsOnAction": {
+    "description": "C20 action."
+  },
+  "turnSmsOffAction": "Turn SMS updates off",
+  "@turnSmsOffAction": {
+    "description": "C20 action."
+  },
+  "signOutTitle": "Sign out?",
+  "@signOutTitle": {
+    "description": "E07 title (Figma 1:1832)."
+  },
+  "signOutMessage": "You can sign in again later. Your language and text size stay the same.",
+  "@signOutMessage": {
+    "description": "E07 message."
+  },
+  "staySignedInAction": "Stay signed in",
+  "@staySignedInAction": {
+    "description": "E07 safe choice."
+  },
+  "sharingDetailOn": "On: new trips are shared",
+  "@sharingDetailOn": {
+    "description": "Short line under a Settings menu row."
+  },
+  "sharingDetailOff": "Off: new trips are not shared",
+  "@sharingDetailOff": {
+    "description": "Short line under a Settings menu row."
+  },
+  "smsDetailOn": "Saved as on. No SMS is sent yet.",
+  "@smsDetailOn": {
+    "description": "Short line under a Settings menu row."
+  },
+  "smsDetailOff": "Off",
+  "@smsDetailOff": {
+    "description": "Short line under a Settings menu row."
+  },
+  "askCaretakerHelpAction": "Ask a caretaker for help",
+  "@askCaretakerHelpAction": {
+    "description": "T03 button: opens simple guidance; sends nothing."
+  },
+  "generalHelpTitle": "Getting help",
+  "@generalHelpTitle": {
+    "description": "Help before sign-in (no account data)."
+  },
+  "generalHelpMessage": "Sarthi cannot contact anyone until you sign in. Ask a person you trust to help you: your caretaker, someone in your family, or a teacher. Show them this screen.",
+  "@generalHelpMessage": {
+    "description": "Help before sign-in."
+  },
+  "generalHelpPasswordNote": "If you forgot your password, they can help you make a new one with Forgot password?.",
+  "@generalHelpPasswordNote": {
+    "description": "Help before sign-in, shown when the role is known."
+  },
+  "backToSignInAction": "Back to sign in",
+  "@backToSignInAction": {
+    "description": "Return to the sign-in screen."
+  },
+  "caretakerHelpTitle": "Help for caretakers",
+  "@caretakerHelpTitle": {
+    "description": "Caretaker HELP screen."
+  },
+  "caretakerHelpMessage": "Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.",
+  "@caretakerHelpMessage": {
+    "description": "Caretaker HELP screen."
+  },
+  "caretakerHelpSafety": "Sarthi is not an emergency service. If a traveller may be in danger, call them yourself or contact local emergency services.",
+  "@caretakerHelpSafety": {
+    "description": "Caretaker HELP screen."
+  },
+  "openAlertsAction": "Open alerts",
+  "@openAlertsAction": {
+    "description": "Caretaker HELP: opens the alert list for the chosen traveller."
+  },
+  "apiErrorTimeout": "The connection took too long. Please try again.",
+  "@apiErrorTimeout": {
+    "description": "Network error: the request timed out."
+  },
+  "apiErrorNoConnection": "Could not connect. Check your internet and try again.",
+  "@apiErrorNoConnection": {
+    "description": "Network error: no connection to the service."
+  },
+  "apiErrorServiceFailed": "The service could not finish this. Please try again later.",
+  "@apiErrorServiceFailed": {
+    "description": "Network error: the service returned an error."
+  },
+  "apiErrorCancelled": "The request was stopped.",
+  "@apiErrorCancelled": {
+    "description": "Network error: the request was cancelled."
+  },
+  "apiErrorUnknown": "Something went wrong. Please try again.",
+  "@apiErrorUnknown": {
+    "description": "Network error: any other failure."
+  },
+  "apiErrorSignInAgain": "Please sign in again.",
+  "@apiErrorSignInAgain": {
+    "description": "Network error: the session ended or was refused (401)."
+  },
+  "apiErrorNotAllowed": "You cannot do this with this account.",
+  "@apiErrorNotAllowed": {
+    "description": "Network error: the account may not do this (403)."
+  },
+  "apiErrorNotFound": "This is no longer available.",
+  "@apiErrorNotFound": {
+    "description": "Network error: the item no longer exists or cannot be seen (404)."
+  },
+  "apiErrorConflict": "This has already changed. Please check and try again.",
+  "@apiErrorConflict": {
+    "description": "Network error: already done, already pending or no longer pending (409)."
+  },
+  "apiErrorInvalidInput": "Please check what you entered and try again.",
+  "@apiErrorInvalidInput": {
+    "description": "Network error: the server refused the values (400/422)."
+  },
+  "apiErrorTooManyTries": "Too many tries. Please wait a while, then try again.",
+  "@apiErrorTooManyTries": {
+    "description": "Network error: rate limited (429). No countdown is shown."
+  },
+  "apiErrorServiceUnavailable": "Sarthi is not available right now. Please try again later.",
+  "@apiErrorServiceUnavailable": {
+    "description": "Network error: the service or database is unavailable (503)."
+  },
+  "sessionRestoring": "Checking your secure sign-in. Please wait.",
+  "chooseRequestCaretakerMessage": "Choose the caretaker who should help add this place.",
+  "placeRequestBackendText": "Please help me add a new familiar place.",
+  "editDisplayNameAction": "Edit name",
+  "editDisplayNameTitle": "Change your name",
+  "cancelLinkRequestTitle": "Cancel this link request?",
+  "cancelLinkRequestMessage": "The traveller will no longer see this request. You can ask again with a new code."
+}
