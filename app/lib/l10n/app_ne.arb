@@ -1,0 +1,723 @@
+{
+  "@@locale": "ne",
+  "sarthiBrand": "SARTHI",
+  "travelGuideTagline": "तपाईंको यात्रा साथी",
+  "applicationFoundation": "सार्थी एपको आधार",
+  "logoSemantics": "सार्थीको लोगो: दुई स्थान चिन्ह जोड्ने बाटो",
+  "nextAction": "अर्को",
+  "namedRouteAction": "नामबाट",
+  "routeIconLabel": "मार्ग",
+  "navigationCheckTitle": "पृष्ठ जाँच",
+  "routesConnected": "पृष्ठहरू जोडिएका छन्।",
+  "pageUnavailable": "यो पृष्ठ उपलब्ध छैन",
+  "returnToFoundation": "सार्थीको सुरु पृष्ठमा फर्कनुहोस्।",
+  "homeAction": "सुरु",
+  "backAction": "पछाडि",
+  "languageLabel": "भाषा",
+  "englishOption": "English",
+  "nepaliOption": "नेपाली",
+  "selectedLanguage": "छानिएको भाषा: {language}",
+  "@selectedLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "languageSaveFailed": "भाषा सेभ हुन सकेन। फेरि छानेर प्रयास गर्नुहोस्।",
+  "headerWordmark": "Sarthi",
+  "languageSwitchLabel": "EN / नेपाली",
+  "languageSwitchSemantics": "भाषा बदल्नुहोस्",
+  "listenAction": "सुन्नुहोस्",
+  "helpAction": "सहयोग",
+  "showPassword": "पासवर्ड देखाउनुहोस्",
+  "hidePassword": "पासवर्ड लुकाउनुहोस्",
+  "artworkPlace": "नक्सा चिन्ह",
+  "artworkBus": "निलो माइक्रोबस",
+  "artworkDone": "सुनौलो तारा",
+  "artworkHelp": "चेतावनी चिन्ह",
+  "artworkHome": "घर",
+  "artworkCentre": "केन्द्र",
+  "artworkMarket": "बजार",
+  "artworkWalk": "हिँडिरहेको व्यक्ति",
+  "artworkTraveller": "यात्री",
+  "artworkCaretaker": "हेरचाहकर्ता",
+  "artworkPhone": "फोन",
+  "galleryOpenAction": "कम्पोनेन्ट ग्यालरी",
+  "galleryTitle": "कम्पोनेन्ट ग्यालरी",
+  "galleryButtons": "बटनहरू",
+  "galleryFields": "फिल्डहरू",
+  "galleryIllustrations": "चित्रहरू",
+  "gallerySteps": "चरण लेबलहरू",
+  "galleryPeople": "जोडिएका व्यक्तिहरू",
+  "galleryPrimarySample": "यात्रा सुरु गर्नुहोस्",
+  "galleryRouteSample": "सजिलो बाटो",
+  "galleryRouteDetail": "नमूना बाटो विवरण",
+  "galleryFieldLabel": "इमेल वा मोबाइल",
+  "galleryPasswordLabel": "पासवर्ड",
+  "galleryErrorSample": "कृपया जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "gallerySampleName": "नमूना व्यक्ति",
+  "gallerySampleStatus": "जोडिएको (नमूना डाटा)",
+  "galleryNoAction": "अहिलेसम्म कुनै कार्य छैन",
+  "galleryTemporaryNote": "मूल चित्र स्वीकृत नभएसम्म खैरो चिन्हहरू अस्थायी हुन्।",
+  "stepIndicator": "चरण {current} / {total}",
+  "@stepIndicator": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "stepIndicatorSemantics": "चरण {current}, जम्मा {total}",
+  "@stepIndicatorSemantics": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryLastAction": "पछिल्लो कार्य: {action}",
+  "@galleryLastAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "roleTravellerCard": "यात्री",
+  "roleCaretakerCard": "हेरचाहकर्ता",
+  "newPlaceCard": "नयाँ ठाउँ",
+  "galleryRoles": "भूमिका कार्डहरू",
+  "galleryDestinations": "गन्तव्य कार्डहरू",
+  "gallerySampleHome": "घर",
+  "gallerySampleCentre": "काम / केन्द्र",
+  "gallerySampleMarket": "बजार",
+  "welcomeStartAction": "सुरु गर्नुहोस्",
+  "roleChoiceTitle": "तपाईं को हुनुहुन्छ?",
+  "iAmTravellingAction": "म यात्रा गर्दैछु",
+  "iAmCaretakerAction": "म हेरचाहकर्ता हुँ",
+  "travellerSignInTitle": "यात्री साइन इन",
+  "caretakerSignInTitle": "हेरचाहकर्ता साइन इन",
+  "signInIntro": "जारी राख्न आफ्नो विवरण लेख्नुहोस्।",
+  "identifierLabel": "इमेल वा मोबाइल नम्बर",
+  "identifierHint": "इमेल वा मोबाइल लेख्नुहोस्",
+  "passwordLabel": "पासवर्ड",
+  "loginAction": "सार्थीमा लगइन गर्नुहोस्",
+  "backToRoleAction": "भूमिका छनोटमा फर्कनुहोस्",
+  "identifierMissing": "कृपया आफ्नो इमेल वा मोबाइल नम्बर लेख्नुहोस्।",
+  "identifierInvalid": "कृपया आफ्नो इमेल वा मोबाइल नम्बर जाँच्नुहोस्।",
+  "passwordMissing": "कृपया आफ्नो पासवर्ड लेख्नुहोस्।",
+  "signInUnavailable": "अहिले साइन इन भइरहेको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+  "signInRateLimited": "धेरै पटक साइन इन प्रयास भयो। केही समय पर्खेर फेरि प्रयास गर्नुहोस्।",
+  "signInUseTraveller": "यी विवरण यात्री खाताका हुन्। पछाडि गएर यात्री छान्नुहोस्।",
+  "signInUseCaretaker": "यी विवरण हेरचाहकर्ता खाताका हुन्। पछाडि गएर हेरचाहकर्ता छान्नुहोस्।",
+  "openWelcomeAction": "स्वागत पृष्ठ",
+  "forgotPasswordAction": "पासवर्ड बिर्सनुभयो?",
+  "createAccountAction": "खाता बनाउनुहोस्",
+  "signInFailedTitle": "फेरि पासवर्ड प्रयास गर्नुहोस्",
+  "signInFailedMessage": "त्यो इमेल, मोबाइल नम्बर वा पासवर्ड मिलेन।",
+  "tryAgainAction": "फेरि प्रयास गर्नुहोस्",
+  "registerTravellerTitle": "आफ्नो खाता बनाउनुहोस्",
+  "registerCaretakerTitle": "हेरचाहकर्ता खाता",
+  "registerIntro": "आफ्नो नाम, इमेल वा मोबाइल, र पासवर्ड लेख्नुहोस्।",
+  "nameLabel": "नाम",
+  "passwordRule": "सम्झन सजिलो हुने कम्तीमा {count} अक्षरको पासफ्रेज प्रयोग गर्नुहोस्। आपसमा नमिल्ने केही शब्द सम्झन सजिलो हुन सक्छ।",
+  "@passwordRule": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "continueAction": "जारी राख्नुहोस्",
+  "nameMissing": "कृपया आफ्नो नाम लेख्नुहोस्।",
+  "passwordTooShort": "कृपया कम्तीमा {count} अक्षर प्रयोग गर्नुहोस्।",
+  "@passwordTooShort": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordTooLong": "यो पासवर्ड धेरै लामो छ। ७२ बाइटभन्दा लामो नहुने पासफ्रेज प्रयोग गर्नुहोस्।",
+  "passwordCompromised": "यो पासवर्ड धेरैलाई थाहा भएकोले सुरक्षित छैन। कृपया अर्को पासफ्रेज छान्नुहोस्।",
+  "reviewTitle": "आफ्नो विवरण जाँच्नुहोस्",
+  "reviewName": "नाम: {name}",
+  "@reviewName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewIdentifier": "इमेल वा मोबाइल: {value}",
+  "@reviewIdentifier": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPassword": "पासवर्ड: ••••••••",
+  "editDetailsAction": "विवरण सच्याउनुहोस्",
+  "registerDuplicate": "यो इमेल वा मोबाइल नम्बरको खाता पहिले नै छ। साइन इन गरेर हेर्नुहोस्।",
+  "registerUnavailable": "अहिले खाता बन्न सकेन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+  "registeredTitle": "तपाईंको खाता तयार छ",
+  "registeredMessage": "अब आफ्नो इमेल वा मोबाइल नम्बर र पासवर्डले साइन इन गर्न सक्नुहुन्छ।",
+  "signInAction": "साइन इन गर्नुहोस्",
+  "resetTitle": "आफ्नो पासवर्ड रिसेट गर्नुहोस्",
+  "resetIntro": "आफ्नो खाताको इमेल वा मोबाइल नम्बर लेख्नुहोस्।",
+  "sendCodeAction": "रिसेट कोड पठाउनुहोस्",
+  "resetUnavailable": "अहिले पासवर्ड रिसेट उपलब्ध छैन। कुनै कोड पठाइएको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+  "codeTitlePhone": "आफ्नो फोन हेर्नुहोस्",
+  "codeTitleEmail": "आफ्नो इमेल हेर्नुहोस्",
+  "codeIntro": "सन्देशमा आएको कोड लेख्नुहोस्।",
+  "codeLabel": "कोड",
+  "codeMissing": "कृपया कोड लेख्नुहोस्।",
+  "codeInvalid": "त्यो कोड मिलेन। कृपया जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "resendCodeAction": "नयाँ कोड पठाउनुहोस्",
+  "codeResent": "नयाँ कोड माग गरियो।",
+  "newPasswordTitle": "नयाँ पासवर्ड बनाउनुहोस्",
+  "newPasswordIntro": "सम्झन सकिने पासवर्ड छान्नुहोस्।",
+  "newPasswordLabel": "नयाँ पासवर्ड",
+  "passwordChangedTitle": "पासवर्ड परिवर्तन भयो",
+  "passwordChangedMessage": "अब नयाँ पासवर्डले साइन इन गर्न सक्नुहुन्छ।",
+  "signOutAction": "साइन आउट गर्नुहोस्",
+  "pageUnavailableMessage": "यो पृष्ठ खोल्न सकिएन।",
+  "travellerHomeTitle": "तपाईं कहाँ जाँदै हुनुहुन्छ?",
+  "greeting": "नमस्ते, {name}।",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingNoName": "नमस्ते।",
+  "placeHome": "घर",
+  "placeCentre": "काम / केन्द्र",
+  "placeMarket": "बजार",
+  "placeOther": "सुरक्षित ठाउँ",
+  "recentTripsAction": "हालका यात्राहरू",
+  "settingsAction": "सेटिङ",
+  "placesLoading": "तपाईंका ठाउँहरू खुल्दैछन्…",
+  "placesLoadFailed": "तपाईंका ठाउँहरू खुल्न सकेनन्। कृपया फेरि प्रयास गर्नुहोस्।",
+  "noSavedPlaces": "तपाईंका सुरक्षित ठाउँहरू अझै छैनन्। तपाईंको हेरचाहकर्ताले थप्न सक्नुहुन्छ।",
+  "goingToTitle": "{place} जाँदै",
+  "@goingToTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNotFoundTitle": "ठाउँ भेटिएन",
+  "placeNotFound": "यो ठाउँ तपाईंका सुरक्षित ठाउँहरूमा छैन।",
+  "newPlaceTitle": "नयाँ ठाउँ छान्नुहोस्",
+  "newPlaceMessage": "तपाईंको हेरचाहकर्ताले चिनेको ठाउँ सुरक्षित गर्न मद्दत गर्न सक्नुहुन्छ।",
+  "askCaretakerPlaceAction": "हेरचाहकर्तालाई ठाउँ थप्न भन्नुहोस्",
+  "placeRequestTitle": "{name}लाई ठाउँ माग्नुहोस्",
+  "@placeRequestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeRequestMessage": "{name}लाई अनुरोध पठाउनुहोस्।",
+  "@placeRequestMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendRequestAction": "अनुरोध पठाउनुहोस्",
+  "cancelAction": "रद्द गर्नुहोस्",
+  "placeRequestSentTitle": "अनुरोध पठाइयो",
+  "placeRequestSentMessage": "{name}ले अब ठाउँ थप्ने तपाईंको अनुरोध देख्न सक्नुहुन्छ।",
+  "@placeRequestSentMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backHomeAction": "गृहपृष्ठमा फर्कनुहोस्",
+  "placeRequestPendingTitle": "अनुरोध पहिले नै पठाइएको छ",
+  "placeRequestPendingMessage": "तपाईंले {name}लाई पहिले नै ठाउँ माग्नुभएको छ। उहाँले थप्दासम्म पर्खनुहोस्।",
+  "@placeRequestPendingMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noCaretakerTitle": "कुनै हेरचाहकर्ता जोडिएको छैन",
+  "noCaretakerMessage": "नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। तपाईं आफ्नो प्रोफाइलबाट जोड्न सक्नुहुन्छ।",
+  "placeRequestUnavailable": "अहिले अनुरोध पठाउन सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+  "loadingMessage": "खुल्दैछ…",
+  "loadFailed": "यो खुल्न सकेन। कृपया फेरि प्रयास गर्नुहोस्।",
+  "noTripsYet": "तपाईंका यात्राहरू अझै छैनन्। सकिएका यात्राहरू यहाँ देखिनेछन्।",
+  "tripRoute": "{from} → {to}",
+  "@tripRoute": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "tripArrived": "पुगियो",
+  "tripEndedEarly": "बीचमै रोकियो",
+  "today": "आज",
+  "yesterday": "हिजो",
+  "tripSummary": "{day} · {outcome}",
+  "@tripSummary": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTimes": "{day} · {start}–{end}",
+  "@tripTimes": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatTripAction": "{place} यात्रा फेरि गर्नुहोस्",
+  "@repeatTripAction": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "viewLastTripAction": "पछिल्लो यात्रा हेर्नुहोस्",
+  "tripCompletedTitle": "यात्रा पूरा भयो",
+  "tripEndedTitle": "यात्रा रोकियो",
+  "tripNotFoundTitle": "यात्रा भेटिएन",
+  "tripNotFound": "यो यात्रा तपाईंका हालका यात्राहरूमा छैन।",
+  "profileTitle": "मेरो प्रोफाइल",
+  "roleTravellerLabel": "यात्री",
+  "accountNameRole": "{name} • {role}",
+  "@accountNameRole": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMobile": "मोबाइल: {value}",
+  "@accountMobile": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "इमेल: {value}",
+  "@accountEmail": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedCaretakersTitle": "जोडिएका हेरचाहकर्ताहरू",
+  "noLinkedCaretakers": "अहिलेसम्म कुनै हेरचाहकर्ता जोडिएको छैन।",
+  "linkedStatus": "जोडिएको",
+  "linkCaretakerAction": "हेरचाहकर्ता जोड्नुहोस्",
+  "backToHomeAction": "गृहपृष्ठमा फर्कनुहोस्",
+  "roleCaretakerLabel": "हेरचाहकर्ता",
+  "caretakerHomeTitle": "तपाईंका यात्रीहरू",
+  "chooseTravellerTitle": "यात्री छान्नुहोस्",
+  "chooseTravellerMessage": "सहयोग गर्ने यात्री छान्नुहोस्।",
+  "travellerJourneyTitle": "{name}को यात्रा",
+  "noLinkedTravellers": "अहिलेसम्म कुनै यात्री जोडिएको छैन। अनुरोध पठाउन \"यात्री जोड्नुहोस्\" थिच्नुहोस्।",
+  "viewProgressAction": "प्रगति हेर्नुहोस्",
+  "alertsAction": "सूचनाहरू",
+  "savedPlacesAction": "सुरक्षित ठाउँहरू",
+  "moreAction": "थप",
+  "changeTravellerAction": "अर्को यात्री छान्नुहोस्",
+  "linkedTravellersTitle": "जोडिएका यात्रीहरू",
+  "supportingNowStatus": "अहिले सहयोग गर्दै • जोडिएको",
+  "linkTravellerAction": "यात्री जोड्नुहोस्",
+  "backToJourneyAction": "यात्रामा फर्कनुहोस्",
+  "caretakerToolsTitle": "हेरचाहकर्ताका साधनहरू",
+  "toolsForTraveller": "{name}का लागि",
+  "callTravellerAction": "{name}लाई फोन गर्नुहोस्",
+  "journeyHistoryAction": "यात्रा इतिहास",
+  "placeRequestsAction": "ठाउँका अनुरोधहरू",
+  "galleryMenuRows": "मेनु पङ्क्तिहरू",
+  "noPlacesForTraveller": "{name}का सुरक्षित ठाउँहरू अझै छैनन्।",
+  "placesAccessDenied": "तपाईं अब {name}सँग जोडिनुभएको छैन, त्यसैले उहाँका ठाउँहरू देखाउन सकिँदैन।",
+  "backToDashboardAction": "ड्यासबोर्डमा फर्कनुहोस्",
+  "addPlaceAction": "ठाउँ थप्नुहोस्",
+  "placePictureLabel": "चित्र",
+  "placeKindOther": "अर्को ठाउँ",
+  "placeNameLabel": "ठाउँको नाम",
+  "placeNameHint": "अर्को ठाउँका लागि चाहिन्छ",
+  "placeNameMissing": "यो ठाउँलाई नाम दिनुहोस्।",
+  "placeNameTooLong": "४० अक्षर वा कम प्रयोग गर्नुहोस्।",
+  "placeNameTaken": "{place} नामको ठाउँ पहिले नै छ।",
+  "placeMapLater": "नक्सामा ठाउँ छान्ने र परिचित बाटो पछिको संस्करणमा थपिनेछ।",
+  "checkPlaceTitle": "ठाउँ जाँच्नुहोस्",
+  "savePlaceAction": "ठाउँ सेभ गर्नुहोस्",
+  "editAction": "सच्याउनुहोस्",
+  "placeSavedTitle": "{place} सेभ भयो",
+  "placeSavedMessage": "नयाँ ठाउँ {name}का लागि तयार छ।",
+  "requestAnswered": "{name}को अनुरोधको जवाफ दिइयो।",
+  "requestStillOpen": "ठाउँ सेभ भयो, तर अनुरोध अझै खुला छ। ठाउँका अनुरोधहरूबाट बन्द गर्न सक्नुहुन्छ।",
+  "viewPlacesAction": "ठाउँहरू हेर्नुहोस्",
+  "editPlaceTitle": "{place} सच्याउनुहोस्",
+  "saveChangesAction": "परिवर्तन सेभ गर्नुहोस्",
+  "removePlaceAction": "ठाउँ हटाउनुहोस्",
+  "placeNoLongerSaved": "यो ठाउँ अब सेभ गरिएको छैन।",
+  "removePlaceTitle": "{place} हटाउने?",
+  "removePlaceMessage": "यसले यसलाई {name}का सुरक्षित ठाउँहरूबाट हटाउँछ।",
+  "keepPlaceAction": "ठाउँ राख्नुहोस्",
+  "removeAction": "हटाउनुहोस्",
+  "placeRemovedTitle": "ठाउँ हटाइयो",
+  "placeRemovedMessage": "{place} {name}का सुरक्षित ठाउँहरूबाट हटाइयो।",
+  "placeUpdatedTitle": "ठाउँ अद्यावधिक भयो",
+  "placeUpdatedMessage": "तपाईंका परिवर्तनहरू {name}का लागि सेभ भए।",
+  "backToPlacesAction": "सुरक्षित ठाउँहरूमा फर्कनुहोस्",
+  "placeChangeDenied": "तपाईं अब {name}सँग जोडिनुभएको छैन। केही परिवर्तन भएन।",
+  "changeFailed": "यो गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+  "noPlaceRequests": "अहिले ठाउँका कुनै अनुरोध छैनन्।",
+  "placeRequestRowDetail": "नयाँ ठाउँ मागेको",
+  "placeRequestFromTitle": "{name}को अनुरोध",
+  "placeRequestFromMessage": "{name}ले नयाँ ठाउँ थप्न अनुरोध गर्नुभयो। कुन ठाउँ चाहिन्छ {name}लाई सोध्नुहोस्, अनि थप्नुहोस्।",
+  "closeRequestAction": "अनुरोध बन्द गर्नुहोस्",
+  "closeRequestTitle": "यो अनुरोध बन्द गर्ने?",
+  "closeRequestMessage": "{name}ले पछि फेरि माग्न सक्नुहुन्छ। {name}लाई कुनै सन्देश पठाइँदैन।",
+  "keepRequestAction": "अनुरोध राख्नुहोस्",
+  "requestClosedTitle": "अनुरोध बन्द भयो",
+  "requestClosedMessage": "{name}को अनुरोध बन्द भयो।",
+  "backToRequestsAction": "ठाउँका अनुरोधहरूमा फर्कनुहोस्",
+  "requestNotOpen": "यो अनुरोध अब खुला छैन।",
+  "requestDenied": "तपाईं अब यो यात्रीसँग जोडिनुभएको छैन। केही परिवर्तन भएन।",
+  "notOnJourney": "{name}ले अहिले कुनै यात्रा साझा गरिरहनुभएको छैन।",
+  "onJourneyTo": "{place} तर्फ जाँदै",
+  "currentStepLine": "अहिले: {step}",
+  "lastUpdateAt": "पछिल्लो जानकारी: {time}",
+  "journeyStale": "पछिल्लो जानकारी {time} मा आएको थियो। यो पुरानो हुन सक्छ।",
+  "newAlertNotice": "नयाँ सूचना छ।",
+  "notLinkedCannotShow": "तपाईं अब {name}सँग जोडिनुभएको छैन, त्यसैले यो देखाउन सकिँदैन।",
+  "journeyProgressTitle": "यात्राको प्रगति",
+  "stepDone": "पूरा भयो",
+  "stepNow": "अहिले",
+  "stepNext": "अर्को",
+  "stepLater": "त्यसपछि",
+  "stepLine": "{state} · {step}",
+  "checkAgainAction": "फेरि हेर्नुहोस्",
+  "noAlerts": "{name}का लागि कुनै सूचना छैन।",
+  "alertHelpTitle": "{name}लाई सहयोग चाहिन्छ",
+  "alertLateTitle": "{name}ले बस ढिलो भएको बताउनुभयो",
+  "alertStatusNew": "नयाँ",
+  "alertStatusSeen": "हेरिएको",
+  "alertWhenStatus": "{when} · {status}",
+  "alertNote": "“{note}”",
+  "alertLastStep": "पछिल्लो चरण: {step}",
+  "alertSent": "पठाइएको: {when}",
+  "markSeenAction": "हेरेको भनी चिन्ह लगाउनुहोस्",
+  "alertSeenTitle": "सूचना हेरेको भनी चिन्ह लगाइयो",
+  "alertSeenMessage": "सहयोग गर्न {name}लाई सम्पर्क गर्नुहोस्। {name}लाई अहिले स्वतः जानकारी दिइँदैन।",
+  "alertAlreadySeen": "यो सूचना पहिले नै हेरेको भनी चिन्ह लगाइएको छ।",
+  "alertNotAvailable": "यो सूचना अब उपलब्ध छैन।",
+  "backToAlertsAction": "सूचनाहरूमा फर्कनुहोस्",
+  "noTripsForTraveller": "{name}का सकिएका यात्राहरू अझै छैनन्।",
+  "tripNotInHistory": "यो यात्रा यस यात्रीको इतिहासमा छैन।",
+  "linkCodeIntro": "यो कोड आफूले विश्वास गर्ने व्यक्तिलाई दिनुहोस्।",
+  "linkCodeLabel": "तपाईंको छोटो कोड",
+  "linkCodeWorksUntil": "{time} सम्म चल्छ। एक पटक मात्र प्रयोग गर्न मिल्छ।",
+  "linkCodeExpired": "यो कोडको समय सकियो। नयाँ बनाउनुहोस्।",
+  "linkCodeExplain": "तपाईंको हेरचाहकर्ताले यो कोड आफ्नो हेरचाहकर्ता खातामा हाल्नुहुन्छ। तपाईंले हो नभनेसम्म उहाँले केही देख्न सक्नुहुन्न।",
+  "linkLocalOnly": "परीक्षण संस्करण: एप खुला रहँदा यही फोनका खाताहरूबीच मात्र जोड्न मिल्छ।",
+  "newCodeAction": "नयाँ कोड बनाउनुहोस्",
+  "backToProfileAction": "प्रोफाइलमा फर्कनुहोस्",
+  "linkRequestsTitle": "जोड्ने अनुरोधहरू",
+  "linkRequestRowStatus": "जोडिन चाहनुहुन्छ • जवाफ दिन थिच्नुहोस्",
+  "enterCodeIntro": "यात्रीसँग उहाँको छोटो कोड माग्नुहोस्।",
+  "linkCodeFieldLabel": "जोड्ने कोड",
+  "sendLinkRequestAction": "जोड्ने अनुरोध पठाउनुहोस्",
+  "linkCodeMissing": "कोड हाल्नुहोस्।",
+  "linkCodeInvalid": "यो कोड मिलेन। यात्रीसँग जाँच गर्नुहोस्।",
+  "linkCodeExpiredError": "यो कोडको समय सकियो। यात्रीसँग नयाँ कोड माग्नुहोस्।",
+  "linkCodeUsed": "यो कोड पहिले नै प्रयोग भयो। यात्रीसँग नयाँ कोड माग्नुहोस्।",
+  "linkAlreadyPending": "तपाईंले {name}लाई पहिले नै सोध्नुभयो। {name}को जवाफ कुर्नुहोस्।",
+  "linkAlreadyActive": "तपाईं {name}सँग पहिले नै जोडिनुभएको छ।",
+  "linkNotAllowed": "यो कोड यो खातासँग प्रयोग गर्न मिल्दैन।",
+  "linkRequestSentTitle": "अनुरोध पठाइयो",
+  "linkRequestSentMessage": "{name}ले तपाईंको अनुरोध स्वीकार गर्नुहुन्छ कि भनेर कुर्दै। यात्रीले स्वीकार नगरेसम्म कोडले मात्र पहुँच दिँदैन।",
+  "linkRequestsSentTitle": "तपाईंले पठाएका अनुरोधहरू",
+  "linkWaitingStatus": "स्वीकृतिको प्रतीक्षामा",
+  "linkDeclinedStatus": "स्वीकृत भएन",
+  "approveCaretakerTitle": "हेरचाहकर्ता स्वीकार गर्ने?",
+  "approveCaretakerWants": "तपाईंको यात्रामा सहयोग गर्न चाहनुहुन्छ।",
+  "approveOnlyKnown": "आफूले चिनेको व्यक्तिलाई मात्र स्वीकार गर्नुहोस्।",
+  "yesLinkAction": "हो, हेरचाहकर्ता जोड्नुहोस्",
+  "declineRequestAction": "अनुरोध अस्वीकार गर्नुहोस्",
+  "linkRequestGone": "यो अनुरोध अब बाँकी छैन।",
+  "shareWithTitle": "{name}सँग साझा गर्ने?",
+  "shareIntro": "तपाईंले हो भन्नुभयो भने {name}ले:",
+  "sharePlaces": "तपाईंका सुरक्षित ठाउँहरू हेर्न र बदल्न सक्नुहुन्छ",
+  "shareTrips": "तपाईंका सकिएका यात्राहरू हेर्न सक्नुहुन्छ",
+  "shareJourney": "यात्रा गर्दा तपाईंका यात्राका चरणहरू हेर्न सक्नुहुन्छ",
+  "shareAlerts": "तपाईंका सहयोग सूचनाहरू पाउन सक्नुहुन्छ",
+  "shareNot": "{name}ले तपाईंको पासवर्ड देख्न सक्नुहुन्न। तपाईंको ठ्याक्कै स्थान साझा गरिँदैन।",
+  "shareStopLater": "साझा गर्न रोक्ने सुविधा पछिको संस्करणमा थपिनेछ।",
+  "yesShareAction": "हो, साझा गर्नुहोस्",
+  "notNowAction": "अहिले होइन",
+  "linkedTitle": "खाताहरू जोडिए",
+  "linkedMessage": "{name}ले अब यात्रामा तपाईंलाई सहयोग गर्न सक्नुहुन्छ।",
+  "linkedPair": "{traveller} ↔ {caretaker}",
+  "linkedApprovedBy": "यात्रीले जोड्न स्वीकार गर्नुभयो",
+  "requestDeclinedTitle": "अनुरोध अस्वीकार गरियो",
+  "requestDeclinedMessage": "{name}ले तपाईंको बारेमा केही देख्न सक्नुहुन्न।",
+  "codeSpoken": "{label}: {code}",
+  "accountOfTitle": "{name}को खाता",
+  "linkedToYou": "तपाईंसँग जोडिएको",
+  "caretakerCanSee": "{name}ले तपाईंका सुरक्षित ठाउँ, यात्रा, यात्राका चरण र सहयोग सूचना हेर्न सक्नुहुन्छ।",
+  "youCanSee": "तपाईं {name}का सुरक्षित ठाउँ, यात्रा, यात्राका चरण र सहयोग सूचना हेर्न सक्नुहुन्छ।",
+  "supportTravellerAction": "{name}लाई सहयोग गर्नुहोस्",
+  "unlinkAction": "{name}सँगको जोडाइ हटाउनुहोस्",
+  "unlinkTitle": "{name}सँगको जोडाइ हटाउने?",
+  "unlinkTravellerMessage": "{name}ले अब तपाईंका सुरक्षित ठाउँ, यात्रा, यात्राका चरण वा सूचना देख्नुहुने छैन। तपाईंका आफ्नै ठाउँ र यात्रा तपाईंसँगै रहन्छन्। पछि नयाँ कोडले फेरि जोड्न सक्नुहुन्छ।",
+  "unlinkCaretakerMessage": "तपाईंले अब {name}का ठाउँ, यात्रा, यात्राका चरण वा सूचना देख्नुहुने छैन, न त उहाँका ठाउँ अनुरोध पाउनुहुनेछ। {name}का आफ्नै ठाउँ र यात्रा राखिन्छन्। {name}ले पछि नयाँ कोड दिन सक्नुहुन्छ।",
+  "keepLinkAction": "जोडाइ राख्नुहोस्",
+  "unlinkConfirmAction": "जोडाइ हटाउनुहोस्",
+  "unlinkedTitle": "खाताहरूको जोडाइ हटाइयो",
+  "unlinkedTravellerMessage": "{name}ले अब तपाईंको बारेमा केही देख्न सक्नुहुन्न।",
+  "unlinkedCaretakerMessage": "तपाईं अब {name}को बारेमा केही देख्न सक्नुहुन्न।",
+  "accountNoLongerLinked": "यो खाता अब जोडिएको छैन।",
+  "chooseRouteTitle": "आफ्नो बाटो छान्नुहोस्",
+  "routeKindEasiest": "सबैभन्दा सजिलो",
+  "routeKindFastest": "सबैभन्दा छिटो",
+  "routeKindLessWalking": "कम हिँडाइ",
+  "routeKindWithTime": "{kind} · {time}",
+  "routeMinutes": "{minutes} मिनेट",
+  "routeOneBus": "१ बस",
+  "routeBuses": "{count} बस",
+  "routeNoBus": "बस छैन",
+  "routeChangeOnce": "एक पटक बस फेर्ने",
+  "routeChanges": "{count} पटक बस फेर्ने",
+  "routeWalk": "{minutes} मिनेट हिँडाइ",
+  "routeSteps": "{count} चरण",
+  "routeIncomplete": "अझै पूरा छैन",
+  "noRoutes": "{place}का लागि अहिलेसम्म कुनै बाटो तयार छैन। आफ्नो हेरचाहकर्तासँग सहयोग माग्नुहोस्।",
+  "routeOverviewTitle": "{place}सम्मको तपाईंको यात्रा",
+  "routeStepLine": "{number}. {step}",
+  "startTripAction": "यात्रा सुरु गर्नुहोस्",
+  "changeRouteAction": "बाटो फेर्नुहोस्",
+  "routeIncompleteNotice": "यो बाटो पूरा छैन, त्यसैले सुरु गर्न मिल्दैन। अर्को बाटो छान्नुहोस् वा हेरचाहकर्तालाई सोध्नुहोस्।",
+  "routeNotFound": "यो बाटो अब उपलब्ध छैन।",
+  "practiceRouteNotice": "अभ्यास बाटो: यी वास्तविक निर्देशन होइनन्।",
+  "routeOneStep": "१ चरण",
+  "stepTitleWalkToStop": "बस स्टपसम्म हिँड्नुहोस्",
+  "stepTitleBoard": "बस चढ्नुहोस्",
+  "stepTitleRide": "बसमा जानुहोस्",
+  "stepTitleTransfer": "बस फेर्नुहोस्",
+  "stepTitleGetOff": "बसबाट ओर्लनुहोस्",
+  "stepTitleWalkToPlace": "{place}सम्म हिँड्नुहोस्",
+  "stepDoneAtStop": "म बस स्टपमा छु",
+  "stepDoneOnBus": "म बसमा छु",
+  "stepDoneRide": "अर्को चरण",
+  "stepDoneTransfer": "म अर्को बसमा छु",
+  "stepDoneGotOff": "म सुरक्षित ओर्लेँ",
+  "stepDoneAtPlace": "म {place}मा छु",
+  "arrivedTitle": "तपाईं पुग्नुभयो!",
+  "arrivedMessage": "स्याबास, {name}। तपाईंले {place}मा पुगेको बताउनुभयो।",
+  "arrivedMessageNoName": "स्याबास। तपाईंले {place}मा पुगेको बताउनुभयो।",
+  "finishTripAction": "यात्रा सक्नुहोस्",
+  "noTripInProgress": "अहिले कुनै यात्रा चलिरहेको छैन।",
+  "practiceAction": "यात्रा अभ्यास गर्नुहोस्",
+  "practiceIntro": "यो अभ्यास मात्र हो। चरणहरू काल्पनिक हुन्। वास्तविक सडक वा बसमा यिनलाई नपछ्याउनुहोस्।",
+  "practiceNoRecord": "अभ्यास यात्रा सेभ हुँदैन र हेरचाहकर्तालाई पठाइँदैन।",
+  "startPracticeAction": "अभ्यास सुरु गर्नुहोस्",
+  "practiceBanner": "अभ्यास मोड — वास्तविक निर्देशन होइन",
+  "practicePlace": "अभ्यास ठाउँ",
+  "practiceStepWalk": "अभ्यास बस स्टपसम्म हिँड्नुहोस्।",
+  "practiceStepBoard": "बस चढेको अभिनय गर्नुहोस्। बस कहाँ जान्छ सोध्नुहोस्।",
+  "practiceStepRide": "बसमा गएको अभिनय गर्नुहोस्। तीन स्टप गन्नुहोस्।",
+  "practiceStepGetOff": "बस रोकिएको मान्नुहोस्। होसियारीसाथ ओर्लनुहोस्।",
+  "practiceStepWalkToPlace": "अभ्यास ठाउँसम्म हिँड्नुहोस्।",
+  "pauseTripAction": "केही बेर रोक्नुहोस्",
+  "busLateAction": "बस ढिलो छ",
+  "pausedTitle": "केही बेर आराम गर्नुहोस्",
+  "pausedMessage": "तयार हुँदा अगाडि बढ्नुहोस्। तपाईं चरण {step} बाट फेरि सुरु गर्नुहुनेछ।",
+  "continueTripAction": "यात्रा जारी राख्नुहोस्",
+  "journeySharingAction": "यात्रा साझेदारी",
+  "endTripAction": "यात्रा अन्त्य गर्नुहोस्",
+  "endTripTitle": "यो यात्रा अन्त्य गर्ने?",
+  "endTripMessageShared": "तपाईंले यात्रा अन्त्य गर्नुभएको हेरचाहकर्ताले सार्थीमा देख्नुहुनेछ। यात्राका जानकारी रोकिनेछन्।",
+  "endTripMessage": "तपाईंको यात्रा यहीँ रोकिनेछ।",
+  "endTripSignOutMessage": "तपाईं यात्रामा हुनुहुन्छ। साइन आउट गर्दा यात्रा अन्त्य हुन्छ।",
+  "keepTravellingAction": "यात्रा गरिरहनुहोस्",
+  "yesEndTripAction": "हो, यात्रा अन्त्य गर्नुहोस्",
+  "endAndSignOutAction": "यात्रा अन्त्य गरी साइन आउट गर्नुहोस्",
+  "tripEndedMessage": "तपाईंले यो यात्रा अन्त्य गर्नुभयो। यो हालका यात्राहरूमा सेभ भएको छ।",
+  "practiceEndedMessage": "तपाईंले यो अभ्यास यात्रा अन्त्य गर्नुभयो। यो सेभ भएन।",
+  "busLateTitle": "बस ढिलो छ",
+  "busLateMessage": "बस स्टपमै बस्नुहोस्। तपाईं पर्खन वा अर्को बाटो छान्न सक्नुहुन्छ।",
+  "busLateShared": "तपाईंको हेरचाहकर्ताले यो सार्थीमा देख्न सक्नुहुन्छ।",
+  "keepWaitingAction": "पर्खिरहनुहोस्",
+  "chooseAnotherRouteAction": "अर्को बाटो छान्नुहोस्",
+  "waitingTitle": "बस स्टपमा पर्खनुहोस्",
+  "waitingMessage": "समय लिनुहोस्। बस आएपछि थिच्नुहोस्।",
+  "busIsHereAction": "बस आयो",
+  "sharingTitle": "आफ्नो यात्रा साझा गर्नुहोस्",
+  "sharingExplain": "साझेदारी खुला हुँदा, जोडिएका हेरचाहकर्ताले सार्थीमा तपाईंले पुष्टि गरेको चरण, र तपाईंले रोक्दा, बस ढिलो भन्दा, अन्त्य गर्दा वा पुग्दा देख्न सक्नुहुन्छ। तपाईं कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्न।",
+  "sharingOnStatus": "साझेदारी खुला छ। हेरचाहकर्ताले तपाईंका यात्राका चरण देख्न सक्नुहुन्छ।",
+  "sharingOffStatus": "साझेदारी बन्द छ। हेरचाहकर्ताले यो यात्राबारे जानकारी पाउनुहुन्न।",
+  "turnSharingOnAction": "साझेदारी खोल्नुहोस्",
+  "turnSharingOffAction": "साझेदारी बन्द गर्नुहोस्",
+  "sharingNoCaretaker": "कुनै हेरचाहकर्ता जोडिएको छैन, त्यसैले केही साझा हुँदैन।",
+  "sharingPractice": "अभ्यास यात्रा कहिल्यै साझा हुँदैन।",
+  "backToTripAction": "मेरो यात्रामा फर्कनुहोस्",
+  "arrivedShared": "तपाईं पुगेको हेरचाहकर्ताले सार्थीमा देख्न सक्नुहुन्छ।",
+  "tripInProgressNotice": "तपाईंको एउटा यात्रा पहिले नै चलिरहेको छ।",
+  "goToMyTripAction": "मेरो यात्रामा जानुहोस्",
+  "journeyPausedStatus": "{name}ले यात्रा रोक्नुभयो",
+  "journeyDelayedStatus": "{name}ले बस ढिलो भएको बताउनुभयो",
+  "journeyEndedStatus": "{name}ले यात्रा बीचमै अन्त्य गर्नुभयो",
+  "journeyArrivedStatus": "{name}ले {place}मा पुगेको बताउनुभयो",
+  "journeyConfirmedNote": "{name}ले थिचेपछि चरणहरू चिन्ह लगाइन्छ। सार्थीले स्थान ट्र्याक गर्दैन।",
+  "sharingBeforeStartOn": "यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले सार्थीमा तपाईंका यात्राका चरण देख्नुहुनेछ। यात्राका बेला तपाईं यसलाई बन्द गर्न सक्नुहुन्छ।",
+  "helpTitle": "सहयोग यहाँ छ",
+  "helpOneCaretaker": "{name} तपाईंको भरपर्दो सम्पर्क हुनुहुन्छ।",
+  "helpManyCaretakers": "तपाईंका जोडिएका हेरचाहकर्ताले सहयोग गर्न सक्नुहुन्छ।",
+  "helpNoCaretaker": "कुनै हेरचाहकर्ता जोडिएको छैन, त्यसैले सहयोग अनुरोध पठाउन सकिँदैन। नजिकै रहेका, आफूले विश्वास गर्ने वयस्कलाई सोध्नुहोस्।",
+  "emergencyNote": "सार्थी आपतकालीन सेवा होइन। अहिले खतरामा हुनुहुन्छ भने नजिकैका वयस्क वा प्रहरीलाई सहयोग माग्नुहोस्।",
+  "sendHelpAction": "सहयोग अनुरोध पठाउनुहोस्",
+  "feelLostAction": "म हराएँ जस्तो लाग्छ",
+  "missedStopAction": "मेरो स्टप छुट्यो",
+  "cannotFindAction": "मैले भेटिनँ",
+  "assistLostTitle": "सुरक्षित ठाउँमा बस्नुहोस्",
+  "assistLostMessage": "सवारीबाट टाढा जानुहोस्। जहाँ हुनुहुन्छ त्यहीँ बस्नुहोस्।",
+  "assistMissedTitle": "तपाईंको स्टप छुट्यो",
+  "assistMissedMessage": "शान्त रहनुहोस् र अहिलेलाई बसमै बस्नुहोस्। चालक वा सहचालकलाई सहयोग माग्नुहोस्। नचिनेको ठाउँमा ओर्लनुअघि आफ्नो हेरचाहकर्तालाई सम्पर्क गर्नुहोस्।",
+  "assistCannotFindTitle": "तपाईंले भेट्नुभएन",
+  "assistCannotFindMessage": "सुरक्षित ठाउँमा, जहाँ हुनुहुन्छ त्यहीँ बस्नुहोस्। खोज्दै यताउता नहिँड्नुहोस्।",
+  "assistHelpTitle": "सहयोग माग्नुहोस्",
+  "assistHelpMessage": "सहयोग अनुरोध पठाउनुहोस्। तपाईंको हेरचाहकर्ताले यो सार्थीमा देख्नुहुनेछ।",
+  "includeStepLabel": "मेरो अहिलेको चरण पनि पठाउनुहोस्",
+  "includeStepHint": "यात्रा साझेदारी बन्द छ। यो छान्नुभयो भने मात्र तपाईंको चरण पठाइन्छ।",
+  "stepIncludedNote": "तपाईंको अहिलेको चरण पनि समावेश हुनेछ।",
+  "helpSendFailed": "सहयोग अनुरोध पठाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+  "helpSentTitle": "सहयोग अनुरोध पठाइयो",
+  "helpSentMessage": "तपाईंको हेरचाहकर्ताले सार्थीमा तपाईंको अनुरोध देख्न सक्नुहुन्छ। सुरक्षित ठाउँमा बस्नुहोस्।",
+  "practiceHelpNote": "अभ्यास: कुनै सहयोग अनुरोध पठाइँदैन।",
+  "practiceHelpSentMessage": "अभ्यास: वास्तविकमा यस्तो देखिन्छ। कुनै अनुरोध पठाइएको छैन।",
+  "backToStepAction": "मेरो चरणमा फर्कनुहोस्",
+  "alertLostTitle": "{name}लाई हराएँ जस्तो लागेको छ",
+  "alertMissedStopTitle": "{name}ले स्टप छुटेको बताउनुभयो",
+  "alertCannotFindTitle": "{name}ले ठाउँ भेट्नुभएन",
+  "stopListenAction": "रोक्नुहोस्",
+  "speechUnavailable": "यो फोनमा {language} आवाज छैन, त्यसैले सार्थीले यो पढेर सुनाउन सक्दैन। फोनको टेक्स्ट-टु-स्पिच सेटिङमा आवाज थप्न सकिन्छ।",
+  "speechFailed": "सार्थीले यो फोनमा पढेर सुनाउन सकेन।",
+  "languageNameEnglish": "अङ्ग्रेजी",
+  "languageNameNepali": "नेपाली",
+  "okAction": "ठिक छ",
+  "callCaretakerChoose": "हेरचाहकर्तालाई फोन गर्नुहोस्",
+  "chooseCaretakerToCall": "कसलाई फोन गर्ने छान्नुहोस्।",
+  "callExplain": "{name}को नम्बरसहित फोन एप खुल्नेछ। फोन तपाईं आफैँ थिच्नुहुन्छ। फोन उठ्यो कि उठेन सार्थीलाई थाहा हुँदैन।",
+  "callNumber": "नम्बर: {number}",
+  "openPhoneAppAction": "फोन एप खोल्नुहोस्",
+  "callOpened": "फोन एप खुल्यो। कसैले फोन उठाएन भने सुरक्षित ठाउँमा बस्नुहोस् र फेरि प्रयास गर्नुहोस् वा सहयोग अनुरोध पठाउनुहोस्।",
+  "callOpenedCaretaker": "फोन एप खुल्यो।",
+  "callFailed": "यो फोनमा फोन एप खुल्न सकेन।",
+  "callNoNumber": "{name}को फोन नम्बर सार्थीमा छैन, त्यसैले यहाँबाट फोन गर्न सकिँदैन।",
+  "practiceCallNote": "अभ्यास: फोन गरिँदैन र फोन एप खुल्दैन।",
+  "practiceCallAction": "फोन गर्ने अभ्यास गर्नुहोस्",
+  "practiceCallDone": "अभ्यास: वास्तविक यात्रामा अहिले फोन एप खुल्थ्यो।",
+  "settingsTitle": "तपाईंका सेटिङ",
+  "caretakerSettingsTitle": "हेरचाहकर्ता सेटिङ",
+  "languageAction": "भाषा",
+  "textSizeAction": "अक्षरको आकार",
+  "trustedCaretakersAction": "भरपर्दा हेरचाहकर्ता",
+  "smsUpdatesAction": "SMS अपडेट",
+  "chooseLanguageTitle": "आफ्नो भाषा छान्नुहोस्",
+  "languageOptionEnglish": "English",
+  "languageOptionNepali": "नेपाली",
+  "languageSavedNote": "अर्को पटक सार्थी यही भाषामा खुल्नेछ। माथिको EN / नेपाली बटनले पनि यो बदल्छ।",
+  "textSizeTitle": "अक्षरको आकार",
+  "textStandardOption": "सामान्य अक्षर",
+  "textLargeOption": "ठूलो अक्षर",
+  "largeTextOnStatus": "ठूलो अक्षर खुला छ।",
+  "standardTextStatus": "सामान्य अक्षर खुला छ।",
+  "textSizePhoneNote": "तपाईंको फोनको आफ्नै अक्षर आकार सधैँ प्रयोग हुन्छ। ठूलो अक्षरले यसलाई अझ ठूलो बनाउँछ।",
+  "settingSaveFailed": "यो सेटिङ सेभ हुन सकेन। कृपया फेरि प्रयास गर्नुहोस्।",
+  "sharingDefaultExplain": "जोड्नाले कसैलाई तपाईंको हेरचाहकर्ता बनाउँछ। यो सेटिङले उहाँले तपाईंका यात्रा देख्ने कि नदेख्ने तय गर्छ। खुला हुँदा, जोडिएका हेरचाहकर्ताले सार्थीमा तपाईंले पुष्टि गरेको चरण, र तपाईंले रोक्दा, बस ढिलो भन्दा, अन्त्य गर्दा वा पुग्दा देख्न सक्नुहुन्छ। तपाईं कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्न। अभ्यास यात्रा कहिल्यै साझा हुँदैन।",
+  "sharingDefaultOn": "नयाँ यात्रा जोडिएका हेरचाहकर्तासँग साझा हुनेछन्। यात्राका बेला साझेदारी बन्द गर्न सक्नुहुन्छ।",
+  "sharingDefaultOff": "नयाँ यात्रा साझा हुने छैनन्। हेरचाहकर्ताले यात्राका जानकारी पाउनुहुने छैन।",
+  "shareTripsAction": "मेरा यात्रा साझा गर्नुहोस्",
+  "dontShareTripsAction": "मेरा यात्रा साझा नगर्नुहोस्",
+  "sharingBeforeStartOff": "यो यात्राका लागि यात्रा साझेदारी बन्द हुनेछ। सेटिङमा यो बदल्न सक्नुहुन्छ।",
+  "sharingSettingsAction": "साझेदारी सेटिङ",
+  "trustedCaretakersTitle": "तपाईंका हेरचाहकर्ता",
+  "smsExplain": "SMS मार्फत यात्राका सन्देश चाहनुहुन्छ कि छान्नुहोस्। यो संस्करणमा SMS पठाउने सुविधा छैन, त्यसैले अहिले कुनै SMS पठाइँदैन। सार्थीभित्रका सूचना सधैँ खुला रहन्छन्।",
+  "smsOnStatus": "प्राथमिकता सेभ भयो: SMS अपडेट खुला। अहिले SMS पठाउन सकिँदैन; सूचना सार्थीमा देख्नुहुनेछ।",
+  "smsOffStatus": "SMS अपडेट बन्द। सार्थीभित्रका सूचना खुला रहन्छन्।",
+  "turnSmsOnAction": "SMS अपडेट खोल्नुहोस्",
+  "turnSmsOffAction": "SMS अपडेट बन्द गर्नुहोस्",
+  "signOutTitle": "साइन आउट गर्ने?",
+  "signOutMessage": "तपाईं पछि फेरि साइन इन गर्न सक्नुहुन्छ। तपाईंको भाषा र अक्षर आकार उस्तै रहन्छन्।",
+  "staySignedInAction": "साइन इन नै रहनुहोस्",
+  "sharingDetailOn": "खुला: नयाँ यात्रा साझा हुन्छन्",
+  "sharingDetailOff": "बन्द: नयाँ यात्रा साझा हुँदैनन्",
+  "smsDetailOn": "खुला भनी सेभ भयो। अहिले SMS पठाइँदैन।",
+  "smsDetailOff": "बन्द",
+  "askCaretakerHelpAction": "हेरचाहकर्तासँग सहयोग माग्नुहोस्",
+  "generalHelpTitle": "सहयोग पाउने तरिका",
+  "generalHelpMessage": "साइन इन नगरेसम्म सार्थीले कसैलाई सम्पर्क गर्न सक्दैन। आफूले भरोसा गर्ने व्यक्तिलाई सहयोग माग्नुहोस्: तपाईंको हेरचाहकर्ता, परिवारको कोही, वा शिक्षक। उहाँलाई यो स्क्रिन देखाउनुहोस्।",
+  "generalHelpPasswordNote": "पासवर्ड बिर्सनुभयो भने, पासवर्ड बिर्सनुभयो? बाट नयाँ बनाउन उहाँले सहयोग गर्न सक्नुहुन्छ।",
+  "backToSignInAction": "साइन इनमा फर्कनुहोस्",
+  "caretakerHelpTitle": "हेरचाहकर्ताका लागि सहयोग",
+  "caretakerHelpMessage": "तपाईंका यात्रीका सहयोग अनुरोध र जानकारी सार्थीमा, सूचनाहरू र यात्रा स्क्रिनमा देखिन्छन्। सार्थीले SMS पठाउँदैन र तपाईंका लागि कसैलाई फोन गर्दैन।",
+  "caretakerHelpSafety": "सार्थी आपतकालीन सेवा होइन। यात्री खतरामा हुन सक्छन् भने, आफैँ उहाँलाई फोन गर्नुहोस् वा स्थानीय आपतकालीन सेवामा सम्पर्क गर्नुहोस्।",
+  "openAlertsAction": "सूचनाहरू खोल्नुहोस्",
+  "apiErrorTimeout": "जडानमा धेरै समय लाग्यो। फेरि प्रयास गर्नुहोस्।",
+  "apiErrorNoConnection": "जडान हुन सकेन। इन्टरनेट जाँच गरेर फेरि प्रयास गर्नुहोस्।",
+  "apiErrorServiceFailed": "सेवाले यो काम पूरा गर्न सकेन। पछि फेरि प्रयास गर्नुहोस्।",
+  "apiErrorCancelled": "अनुरोध रोकियो।",
+  "apiErrorUnknown": "केही गडबड भयो। फेरि प्रयास गर्नुहोस्।",
+  "apiErrorSignInAgain": "कृपया फेरि साइन इन गर्नुहोस्।",
+  "apiErrorNotAllowed": "यो खाताबाट यो काम गर्न मिल्दैन।",
+  "apiErrorNotFound": "यो अब उपलब्ध छैन।",
+  "apiErrorConflict": "यो पहिले नै बदलिइसकेको छ। जाँच गरेर फेरि प्रयास गर्नुहोस्।",
+  "apiErrorInvalidInput": "तपाईंले लेखेको कुरा जाँच गरेर फेरि प्रयास गर्नुहोस्।",
+  "apiErrorTooManyTries": "धेरै पटक प्रयास भयो। केही समय पर्खेर फेरि प्रयास गर्नुहोस्।",
+  "apiErrorServiceUnavailable": "सार्थी अहिले उपलब्ध छैन। पछि फेरि प्रयास गर्नुहोस्।",
+  "sessionRestoring": "तपाईंको सुरक्षित साइन इन जाँचिँदै छ। कृपया पर्खनुहोस्।",
+  "chooseRequestCaretakerMessage": "यो ठाउँ थप्न सहयोग गर्ने हेरचाहकर्ता छान्नुहोस्।",
+  "placeRequestBackendText": "कृपया मलाई नयाँ परिचित ठाउँ थप्न सहयोग गर्नुहोस्।",
+  "editDisplayNameAction": "नाम सच्याउनुहोस्",
+  "editDisplayNameTitle": "आफ्नो नाम परिवर्तन गर्नुहोस्",
+  "cancelLinkRequestTitle": "यो जोड्ने अनुरोध रद्द गर्ने?",
+  "cancelLinkRequestMessage": "यात्रीले अब यो अनुरोध देख्नुहुने छैन। नयाँ कोड लिएर फेरि अनुरोध गर्न सक्नुहुन्छ।"
+}
