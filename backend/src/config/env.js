@@ -1,28 +1,41 @@
-const dotenv = require('dotenv');
+require('./load-env');
 
-dotenv.config({ quiet: true });
-
-function toNumber(value, fallback) {
-  const parsed = Number.parseInt(value, 10);
-  return Number.isNaN(parsed) ? fallback : parsed;
+const nodeEnv = process.env.NODE_ENV ?? 'development';
+if (!['development', 'test', 'production'].includes(nodeEnv)) {
+  throw new Error('Invalid NODE_ENV: use development, test, or production.');
 }
 
-const env = {
-  nodeEnv: process.env.NODE_ENV || 'development',
-  host: process.env.HOST || '127.0.0.1',
-  port: toNumber(process.env.PORT, 3000),
-  corsOrigins: (process.env.CORS_ORIGINS || '')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean),
-  db: {
-    host: process.env.DB_HOST || '127.0.0.1',
-    port: toNumber(process.env.DB_PORT, 3306),
-    name: process.env.DB_NAME || 'sarthi',
-    user: process.env.DB_USER || 'sarthi_app',
-    password: process.env.DB_PASSWORD || '',
-    connectionLimit: toNumber(process.env.DB_CONNECTION_LIMIT, 10),
-  },
-};
+if (nodeEnv === 'production' && (!process.env.HOST || !process.env.PORT)) {
+  throw new Error('Production requires explicit HOST and PORT.');
+}
 
-module.exports = env;
+const host = process.env.HOST ?? '127.0.0.1';
+if (!host || /\s|\//.test(host)) {
+  throw new Error('Invalid HOST.');
+}
+if (nodeEnv !== 'production' && !['127.0.0.1', 'localhost', '::1'].includes(host)) {
+  throw new Error('Local development HOST must be a loopback address.');
+}
+
+const rawPort = process.env.PORT ?? '3000';
+const port = Number(rawPort);
+if (!/^\d+$/.test(rawPort) || !Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error('Invalid PORT: use an integer from 1 to 65535.');
+}
+
+const rawOrigins = process.env.CORS_ORIGINS ?? '';
+const corsOrigins = rawOrigins === '' ? [] : rawOrigins.split(',').map((value) => value.trim());
+for (const origin of corsOrigins) {
+  let parsed;
+  try {
+    parsed = new URL(origin);
+  } catch {
+    throw new Error('Invalid CORS_ORIGINS: use comma-separated browser origins.');
+  }
+  if (parsed.origin !== origin || !['http:', 'https:'].includes(parsed.protocol) ||
+      (nodeEnv === 'production' && parsed.protocol !== 'https:')) {
+    throw new Error('Invalid CORS_ORIGINS: use exact HTTPS origins in production.');
+  }
+}
+
+module.exports = Object.freeze({ nodeEnv, host, port, corsOrigins: Object.freeze([...new Set(corsOrigins)]) });
