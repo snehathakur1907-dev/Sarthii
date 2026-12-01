@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Logo tile colour from the SARTHI logo (Figma node 1:41). -->
+    <color name="ic_launcher_background">#DAD0C7</color>
+</resources>
