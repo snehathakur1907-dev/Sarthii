@@ -1,4 +1,5 @@
 import '../models/travel_route.dart';
+import '../models/saved_place.dart';
 import '../services/route_service.dart';
 
 /// TEMPORARY in-memory routes, per traveller and place (FD8, 3G).
@@ -21,4 +22,19 @@ class MockRouteService implements RouteService {
   }) async => List.unmodifiable(
     _routes[travellerId]?[placeId] ?? const <TravelRoute>[],
   );
+
+  @override
+  Future<TravelRoute> resolveCurrentOrigin({
+    required String routeId,
+    required String placeId,
+    required GeoPoint position,
+  }) async {
+    for (final route
+        in _routes.values
+            .expand((places) => places.values)
+            .expand((routes) => routes)) {
+      if (route.id == routeId) return route;
+    }
+    throw const RoutesUnavailableException();
+  }
 }
