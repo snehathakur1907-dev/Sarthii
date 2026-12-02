@@ -239,6 +239,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get identifierHint => 'Enter email or mobile';
 
   @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get emailHint => 'Enter your email';
+
+  @override
+  String get mobileLabel => 'Mobile number';
+
+  @override
+  String get mobileHint => 'For example 98XXXXXXXX';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get emailMissing => 'Please enter your email.';
+
+  @override
+  String get emailInvalid => 'Please check your email.';
+
+  @override
+  String get mobileMissing => 'Please enter your mobile number.';
+
+  @override
+  String get mobileInvalid => 'Please check your mobile number.';
+
+  @override
+  String get passwordMismatch => 'The two passwords are not the same.';
+
+  @override
   String get passwordLabel => 'Password';
 
   @override
@@ -299,14 +329,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerIntro =>
-      'Enter your name, email or mobile, and a password.';
+      'Enter your name, email, mobile number and a password.';
 
   @override
   String get nameLabel => 'Name';
 
   @override
   String passwordRule(String count) {
-    return 'Use a memorable passphrase with at least $count characters. A few unrelated words can be easier to remember.';
+    return 'Use at least $count characters.';
   }
 
   @override
@@ -337,8 +367,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String reviewIdentifier(String value) {
-    return 'Email or mobile: $value';
+  String reviewEmail(String value) {
+    return 'Email: $value';
+  }
+
+  @override
+  String reviewMobile(String value) {
+    return 'Mobile: $value';
   }
 
   @override
@@ -354,6 +389,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get registerUnavailable =>
       'Your account could not be created right now. Please try again later.';
+
+  @override
+  String get registerInvalidDetails =>
+      'Some details were not accepted. Choose Edit details and check your email, mobile number and password.';
 
   @override
   String get registeredTitle => 'Your account is ready';
@@ -903,6 +942,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newAlertNotice => 'There is a new alert.';
 
   @override
+  String get alertsLoading => 'Checking alerts…';
+
+  @override
+  String get alertsUnavailableJourneyStillShown =>
+      'Alerts are not available right now. Journey information is still shown.';
+
+  @override
   String notLinkedCannotShow(String name) {
     return 'You are no longer linked to $name, so this cannot be shown.';
   }
@@ -1123,14 +1169,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareTrips => 'see your finished trips';
 
   @override
-  String get shareJourney => 'see your journey steps while you travel';
+  String get shareJourney =>
+      'see your journey steps and live GPS location while you travel';
 
   @override
   String get shareAlerts => 'get your help alerts';
 
   @override
   String shareNot(String name) {
-    return '$name cannot see your password. Your exact location is not shared.';
+    return '$name cannot see your password. Location is shared only during journeys you choose to share.';
   }
 
   @override
@@ -1505,11 +1552,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharingExplain =>
-      'While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.';
+      'While sharing is on, your linked caretakers can see your live GPS location, confirmed step, and when you pause, report a delay, end or arrive. Turn sharing off at any time to stop location updates.';
 
   @override
   String get sharingOnStatus =>
-      'Sharing is on. Your caretakers can see your journey steps.';
+      'Sharing is on. Your caretakers can see your journey steps and live GPS location.';
 
   @override
   String get sharingOffStatus =>
@@ -1563,12 +1610,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journeyConfirmedNote(String name) {
-    return 'Steps are marked when $name taps them. Sarthi does not track location.';
+    return 'Steps are marked only when $name taps them. GPS location never advances a step.';
   }
 
   @override
   String get sharingBeforeStartOn =>
-      'Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.';
+      'Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.';
 
   @override
   String get helpTitle => 'Help is here';
@@ -1637,6 +1684,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepIncludedNote => 'Your current step will be included.';
+
+  @override
+  String get alertContactConsentNote =>
+      'Sending lets linked caretakers use your saved mobile number to call you about this request for 24 hours. If you have no saved number, they cannot call.';
 
   @override
   String get helpSendFailed =>
@@ -1729,6 +1780,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get callContactUnavailable =>
+      'Contact information could not be checked. Please try again.';
+
+  @override
   String get practiceCallNote =>
       'Practice: no call is made and the phone app does not open.';
 
@@ -1795,7 +1850,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharingDefaultExplain =>
-      'Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.';
+      'Linking makes someone your caretaker. This setting decides whether new trips share confirmed steps, journey status and live GPS location. You can stop sharing at any time during a trip. Practice trips are never shared.';
 
   @override
   String get sharingDefaultOn =>
@@ -1957,4 +2012,187 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cancelLinkRequestMessage =>
       'The traveller will no longer see this request. You can ask again with a new code.';
+
+  @override
+  String get liveLocationTitle => 'Live location';
+
+  @override
+  String get trackingActive => 'Live tracking is connected';
+
+  @override
+  String get trackingStarting => 'Connecting to live tracking';
+
+  @override
+  String get trackingDisconnected => 'Connection lost. Trying again.';
+
+  @override
+  String get trackingUnavailable => 'GPS location is unavailable';
+
+  @override
+  String get trackingOff => 'Live location sharing is off';
+
+  @override
+  String get travellerGpsConnecting =>
+      'Connecting live GPS sharing. No location has been delivered yet.';
+
+  @override
+  String get travellerGpsSharingActive =>
+      'Live GPS location sharing is active.';
+
+  @override
+  String get travellerGpsPermissionDenied =>
+      'Live GPS cannot start because location permission was denied. Allow location access in your phone settings.';
+
+  @override
+  String get travellerGpsServiceUnavailable =>
+      'Live GPS cannot start because your phone\'s location service is unavailable.';
+
+  @override
+  String get travellerGpsConnectionLost =>
+      'Live GPS is not reaching your caretakers because its connection was lost. Reconnecting now.';
+
+  @override
+  String get travellerGpsUpdateRejected =>
+      'The latest GPS location was not accepted by the server. Live location is not being delivered.';
+
+  @override
+  String get noLiveLocation => 'No GPS location has been received yet.';
+
+  @override
+  String get liveLocationStale =>
+      'This location is old. The traveller may be offline.';
+
+  @override
+  String liveLocationUpdated(String time) {
+    return 'Last location update: $time';
+  }
+
+  @override
+  String mapMarkerLabel(String name) {
+    return '$name\'s latest GPS location';
+  }
+
+  @override
+  String get openStreetMapAttribution => 'OpenStreetMap contributors';
+
+  @override
+  String get trackingNotificationTitle => 'SARTHI journey sharing';
+
+  @override
+  String get trackingNotificationText =>
+      'Your live location is shared with linked caretakers.';
+
+  @override
+  String get trackingNotificationChannel => 'Journey location sharing';
+
+  @override
+  String get journeySyncOnline => 'Online. Your journey progress is saved.';
+
+  @override
+  String get journeySyncOffline =>
+      'You are offline. You can keep following the saved steps. Progress will send later, but HELP alerts and live location cannot reach your caretakers now.';
+
+  @override
+  String get journeySyncing =>
+      'Back online. Sending your saved journey progress in order.';
+
+  @override
+  String get journeySyncFailed =>
+      'Your progress is safe on this phone, but it could not be sent. Try again when the connection is ready.';
+
+  @override
+  String get journeySyncConflict =>
+      'Your progress is safe on this phone, but it does not match the journey on the server. Do not start another trip; try again or ask a trusted person for help.';
+
+  @override
+  String get journeySyncSessionExpired =>
+      'Your progress is safe on this phone, but your session ended. Sign in again before it can be sent.';
+
+  @override
+  String get retrySyncAction => 'Try sending progress again';
+
+  @override
+  String get offlineHelpUnavailable =>
+      'You are offline. HELP requests and live location cannot reach your caretakers. You can still call with the phone app if a number is available.';
+
+  @override
+  String get placeWork => 'Work';
+
+  @override
+  String get routeKindWalking => 'Walking';
+
+  @override
+  String get routeKindWalkingBus => 'Walking + Bus';
+
+  @override
+  String get destinationLocationTitle => 'Destination on map';
+
+  @override
+  String get moveMapPinHint =>
+      'Move the map, then place the pin at the exact point.';
+
+  @override
+  String get placePinAction => 'Place pin here';
+
+  @override
+  String get startingPointTitle => 'Starting point';
+
+  @override
+  String get savedStartingPoint => 'Saved place';
+
+  @override
+  String get mapStartingPoint => 'Choose a starting point on the map';
+
+  @override
+  String get travellerCurrentLocation => 'Traveller\'s current location';
+
+  @override
+  String get currentLocationExplain =>
+      'The Traveller\'s GPS position is resolved when navigation starts, after permission is granted.';
+
+  @override
+  String get routeTypeTitle => 'Route type';
+
+  @override
+  String get boardingPointTitle => 'Bus boarding point';
+
+  @override
+  String get exitPointTitle => 'Bus exit point';
+
+  @override
+  String get routePreviewTitle => 'Preview instructions';
+
+  @override
+  String get routePreviewFailed =>
+      'Walking directions could not be generated. Check the points and try again.';
+
+  @override
+  String get realGpsMode => 'Real GPS navigation';
+
+  @override
+  String get simulationMode => 'Navigation simulation';
+
+  @override
+  String get chooseNavigationMode => 'Choose navigation mode';
+
+  @override
+  String get simulationNotice =>
+      'Simulation uses configured waypoints. It is not the Traveller\'s actual location.';
+
+  @override
+  String get liveGpsLabel => 'Live GPS';
+
+  @override
+  String get simulationLabel => 'Simulation';
+
+  @override
+  String get routeProgressLegend =>
+      'Light route: completed. Dark route: remaining.';
+
+  @override
+  String get confirmedProgressMarker => 'Last confirmed journey waypoint';
+
+  @override
+  String get currentLocationNeedsRealGps =>
+      'Traveller\'s current location requires Real GPS navigation.';
 }

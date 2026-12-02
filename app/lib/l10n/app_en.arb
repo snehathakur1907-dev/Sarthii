@@ -318,6 +318,46 @@
   "@identifierHint": {
     "description": "Account identifier field hint."
   },
+  "emailLabel": "Email",
+  "@emailLabel": {
+    "description": "Email field label on T04/C02."
+  },
+  "emailHint": "Enter your email",
+  "@emailHint": {
+    "description": "Email field hint."
+  },
+  "mobileLabel": "Mobile number",
+  "@mobileLabel": {
+    "description": "Mobile field label on T04/C02."
+  },
+  "mobileHint": "For example 98XXXXXXXX",
+  "@mobileHint": {
+    "description": "Mobile field hint."
+  },
+  "confirmPasswordLabel": "Confirm password",
+  "@confirmPasswordLabel": {
+    "description": "Second password field on T04/C02."
+  },
+  "emailMissing": "Please enter your email.",
+  "@emailMissing": {
+    "description": "Email field is empty."
+  },
+  "emailInvalid": "Please check your email.",
+  "@emailInvalid": {
+    "description": "Email is not valid."
+  },
+  "mobileMissing": "Please enter your mobile number.",
+  "@mobileMissing": {
+    "description": "Mobile field is empty."
+  },
+  "mobileInvalid": "Please check your mobile number.",
+  "@mobileInvalid": {
+    "description": "Mobile number is not valid."
+  },
+  "passwordMismatch": "The two passwords are not the same.",
+  "@passwordMismatch": {
+    "description": "Confirm password does not match."
+  },
   "passwordLabel": "Password",
   "@passwordLabel": {
     "description": "Password field label."
@@ -381,7 +421,7 @@
   "@registerCaretakerTitle": {
     "description": "Title of C02 (FD22)."
   },
-  "registerIntro": "Enter your name, email or mobile, and a password.",
+  "registerIntro": "Enter your name, email, mobile number and a password.",
   "@registerIntro": {
     "description": "Supporting text on T04/C02."
   },
@@ -389,7 +429,7 @@
   "@nameLabel": {
     "description": "Name field label."
   },
-  "passwordRule": "Use a memorable passphrase with at least {count} characters. A few unrelated words can be easier to remember.",
+  "passwordRule": "Use at least {count} characters.",
   "@passwordRule": {
     "description": "Hint under a new password field.",
     "placeholders": {
@@ -430,9 +470,18 @@
       }
     }
   },
-  "reviewIdentifier": "Email or mobile: {value}",
-  "@reviewIdentifier": {
-    "description": "Identifier line on T05.",
+  "reviewEmail": "Email: {value}",
+  "@reviewEmail": {
+    "description": "Email on T05.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewMobile": "Mobile: {value}",
+  "@reviewMobile": {
+    "description": "Mobile number on T05.",
     "placeholders": {
       "value": {
         "type": "String"
@@ -454,6 +503,10 @@
   "registerUnavailable": "Your account could not be created right now. Please try again later.",
   "@registerUnavailable": {
     "description": "Registration unavailable message."
+  },
+  "registerInvalidDetails": "Some details were not accepted. Choose Edit details and check your email, mobile number and password.",
+  "@registerInvalidDetails": {
+    "description": "The backend rejected registration fields rather than being unavailable."
   },
   "registeredTitle": "Your account is ready",
   "@registeredTitle": {
@@ -1270,6 +1323,14 @@
   "@newAlertNotice": {
     "description": "C06: at least one alert is not yet seen."
   },
+  "alertsLoading": "Checking alerts…",
+  "@alertsLoading": {
+    "description": "C06 status-card progress message while alerts load independently."
+  },
+  "alertsUnavailableJourneyStillShown": "Alerts are not available right now. Journey information is still shown.",
+  "@alertsUnavailableJourneyStillShown": {
+    "description": "C06 notice when alerts fail but journey status remains available."
+  },
   "notLinkedCannotShow": "You are no longer linked to {name}, so this cannot be shown.",
   "@notLinkedCannotShow": {
     "description": "Journey, alerts or history after the link was removed.",
@@ -1601,7 +1662,7 @@
   "@shareTrips": {
     "description": "T10 list item."
   },
-  "shareJourney": "see your journey steps while you travel",
+  "shareJourney": "see your journey steps and live GPS location while you travel",
   "@shareJourney": {
     "description": "T10 list item."
   },
@@ -1609,7 +1670,7 @@
   "@shareAlerts": {
     "description": "T10 list item."
   },
-  "shareNot": "{name} cannot see your password. Your exact location is not shared.",
+  "shareNot": "{name} cannot see your password. Location is shared only during journeys you choose to share.",
   "@shareNot": {
     "description": "T10: what is not shared.",
     "placeholders": {
@@ -2177,11 +2238,11 @@
   "@sharingTitle": {
     "description": "Sharing screen (Figma 1:1720)."
   },
-  "sharingExplain": "While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.",
+  "sharingExplain": "While sharing is on, your linked caretakers can see your live GPS location, confirmed step, and when you pause, report a delay, end or arrive. Turn sharing off at any time to stop location updates.",
   "@sharingExplain": {
     "description": "Sharing screen explanation."
   },
-  "sharingOnStatus": "Sharing is on. Your caretakers can see your journey steps.",
+  "sharingOnStatus": "Sharing is on. Your caretakers can see your journey steps and live GPS location.",
   "@sharingOnStatus": {
     "description": "Sharing on (Figma 1:1760)."
   },
@@ -2260,7 +2321,7 @@
       }
     }
   },
-  "journeyConfirmedNote": "Steps are marked when {name} taps them. Sarthi does not track location.",
+  "journeyConfirmedNote": "Steps are marked only when {name} taps them. GPS location never advances a step.",
   "@journeyConfirmedNote": {
     "description": "C08: progress is traveller-confirmed.",
     "placeholders": {
@@ -2269,7 +2330,7 @@
       }
     }
   },
-  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.",
+  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.",
   "@sharingBeforeStartOn": {
     "description": "J02: sharing status before starting (FD40)."
   },
@@ -2357,6 +2418,10 @@
   "stepIncludedNote": "Your current step will be included.",
   "@stepIncludedNote": {
     "description": "Sharing on: the step goes with the request."
+  },
+  "alertContactConsentNote": "Sending lets linked caretakers use your saved mobile number to call you about this request for 24 hours. If you have no saved number, they cannot call.",
+  "@alertContactConsentNote": {
+    "description": "Explicit, time-limited contact consent for an assistance alert."
   },
   "helpSendFailed": "The help request could not be sent. Please try again.",
   "@helpSendFailed": {
@@ -2489,6 +2554,10 @@
       }
     }
   },
+  "callContactUnavailable": "Contact information could not be checked. Please try again.",
+  "@callContactUnavailable": {
+    "description": "Honest call-screen state when alert-scoped contact lookup fails."
+  },
   "practiceCallNote": "Practice: no call is made and the phone app does not open.",
   "@practiceCallNote": {
     "description": "Call screen in practice mode."
@@ -2569,7 +2638,7 @@
   "@settingSaveFailed": {
     "description": "A preference could not be saved."
   },
-  "sharingDefaultExplain": "Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.",
+  "sharingDefaultExplain": "Linking makes someone your caretaker. This setting decides whether new trips share confirmed steps, journey status and live GPS location. You can stop sharing at any time during a trip. Practice trips are never shared.",
   "@sharingDefaultExplain": {
     "description": "Sharing setting explanation."
   },
@@ -2739,5 +2808,64 @@
   "editDisplayNameAction": "Edit name",
   "editDisplayNameTitle": "Change your name",
   "cancelLinkRequestTitle": "Cancel this link request?",
-  "cancelLinkRequestMessage": "The traveller will no longer see this request. You can ask again with a new code."
+  "cancelLinkRequestMessage": "The traveller will no longer see this request. You can ask again with a new code.",
+  "liveLocationTitle": "Live location",
+  "trackingActive": "Live tracking is connected",
+  "trackingStarting": "Connecting to live tracking",
+  "trackingDisconnected": "Connection lost. Trying again.",
+  "trackingUnavailable": "GPS location is unavailable",
+  "trackingOff": "Live location sharing is off",
+  "travellerGpsConnecting": "Connecting live GPS sharing. No location has been delivered yet.",
+  "travellerGpsSharingActive": "Live GPS location sharing is active.",
+  "travellerGpsPermissionDenied": "Live GPS cannot start because location permission was denied. Allow location access in your phone settings.",
+  "travellerGpsServiceUnavailable": "Live GPS cannot start because your phone's location service is unavailable.",
+  "travellerGpsConnectionLost": "Live GPS is not reaching your caretakers because its connection was lost. Reconnecting now.",
+  "travellerGpsUpdateRejected": "The latest GPS location was not accepted by the server. Live location is not being delivered.",
+  "noLiveLocation": "No GPS location has been received yet.",
+  "liveLocationStale": "This location is old. The traveller may be offline.",
+  "liveLocationUpdated": "Last location update: {time}",
+  "@liveLocationUpdated": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "mapMarkerLabel": "{name}'s latest GPS location",
+  "@mapMarkerLabel": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "openStreetMapAttribution": "OpenStreetMap contributors",
+  "trackingNotificationTitle": "SARTHI journey sharing",
+  "trackingNotificationText": "Your live location is shared with linked caretakers.",
+  "trackingNotificationChannel": "Journey location sharing",
+  "journeySyncOnline": "Online. Your journey progress is saved.",
+  "journeySyncOffline": "You are offline. You can keep following the saved steps. Progress will send later, but HELP alerts and live location cannot reach your caretakers now.",
+  "journeySyncing": "Back online. Sending your saved journey progress in order.",
+  "journeySyncFailed": "Your progress is safe on this phone, but it could not be sent. Try again when the connection is ready.",
+  "journeySyncConflict": "Your progress is safe on this phone, but it does not match the journey on the server. Do not start another trip; try again or ask a trusted person for help.",
+  "journeySyncSessionExpired": "Your progress is safe on this phone, but your session ended. Sign in again before it can be sent.",
+  "retrySyncAction": "Try sending progress again",
+  "offlineHelpUnavailable": "You are offline. HELP requests and live location cannot reach your caretakers. You can still call with the phone app if a number is available.",
+  "placeWork": "Work",
+  "routeKindWalking": "Walking",
+  "routeKindWalkingBus": "Walking + Bus",
+  "destinationLocationTitle": "Destination on map",
+  "moveMapPinHint": "Move the map, then place the pin at the exact point.",
+  "placePinAction": "Place pin here",
+  "startingPointTitle": "Starting point",
+  "savedStartingPoint": "Saved place",
+  "mapStartingPoint": "Choose a starting point on the map",
+  "travellerCurrentLocation": "Traveller's current location",
+  "currentLocationExplain": "The Traveller's GPS position is resolved when navigation starts, after permission is granted.",
+  "routeTypeTitle": "Route type",
+  "boardingPointTitle": "Bus boarding point",
+  "exitPointTitle": "Bus exit point",
+  "routePreviewTitle": "Preview instructions",
+  "routePreviewFailed": "Walking directions could not be generated. Check the points and try again.",
+  "realGpsMode": "Real GPS navigation",
+  "simulationMode": "Navigation simulation",
+  "chooseNavigationMode": "Choose navigation mode",
+  "simulationNotice": "Simulation uses configured waypoints. It is not the Traveller's actual location.",
+  "liveGpsLabel": "Live GPS",
+  "simulationLabel": "Simulation",
+  "routeProgressLegend": "Light route: completed. Dark route: remaining.",
+  "confirmedProgressMarker": "Last confirmed journey waypoint",
+  "currentLocationNeedsRealGps": "Traveller's current location requires Real GPS navigation."
 }

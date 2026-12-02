@@ -239,6 +239,36 @@ class AppLocalizationsNe extends AppLocalizations {
   String get identifierHint => 'इमेल वा मोबाइल लेख्नुहोस्';
 
   @override
+  String get emailLabel => 'इमेल';
+
+  @override
+  String get emailHint => 'आफ्नो इमेल लेख्नुहोस्';
+
+  @override
+  String get mobileLabel => 'मोबाइल नम्बर';
+
+  @override
+  String get mobileHint => 'जस्तै 98XXXXXXXX';
+
+  @override
+  String get confirmPasswordLabel => 'पासवर्ड फेरि लेख्नुहोस्';
+
+  @override
+  String get emailMissing => 'कृपया आफ्नो इमेल लेख्नुहोस्।';
+
+  @override
+  String get emailInvalid => 'कृपया आफ्नो इमेल जाँच्नुहोस्।';
+
+  @override
+  String get mobileMissing => 'कृपया आफ्नो मोबाइल नम्बर लेख्नुहोस्।';
+
+  @override
+  String get mobileInvalid => 'कृपया आफ्नो मोबाइल नम्बर जाँच्नुहोस्।';
+
+  @override
+  String get passwordMismatch => 'दुवै पासवर्ड एउटै छैनन्।';
+
+  @override
   String get passwordLabel => 'पासवर्ड';
 
   @override
@@ -300,14 +330,14 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get registerIntro =>
-      'आफ्नो नाम, इमेल वा मोबाइल, र पासवर्ड लेख्नुहोस्।';
+      'आफ्नो नाम, इमेल, मोबाइल नम्बर र पासवर्ड लेख्नुहोस्।';
 
   @override
   String get nameLabel => 'नाम';
 
   @override
   String passwordRule(String count) {
-    return 'सम्झन सजिलो हुने कम्तीमा $count अक्षरको पासफ्रेज प्रयोग गर्नुहोस्। आपसमा नमिल्ने केही शब्द सम्झन सजिलो हुन सक्छ।';
+    return 'कम्तीमा $count अक्षर प्रयोग गर्नुहोस्।';
   }
 
   @override
@@ -338,8 +368,13 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String reviewIdentifier(String value) {
-    return 'इमेल वा मोबाइल: $value';
+  String reviewEmail(String value) {
+    return 'इमेल: $value';
+  }
+
+  @override
+  String reviewMobile(String value) {
+    return 'मोबाइल: $value';
   }
 
   @override
@@ -355,6 +390,10 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get registerUnavailable =>
       'अहिले खाता बन्न सकेन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get registerInvalidDetails =>
+      'केही विवरण स्वीकार भएनन्। विवरण सच्याउनुहोस् छानेर आफ्नो इमेल, मोबाइल नम्बर र पासवर्ड जाँच्नुहोस्।';
 
   @override
   String get registeredTitle => 'तपाईंको खाता तयार छ';
@@ -904,6 +943,13 @@ class AppLocalizationsNe extends AppLocalizations {
   String get newAlertNotice => 'नयाँ सूचना छ।';
 
   @override
+  String get alertsLoading => 'सूचनाहरू जाँचिँदै छन्…';
+
+  @override
+  String get alertsUnavailableJourneyStillShown =>
+      'सूचनाहरू अहिले उपलब्ध छैनन्। यात्राको जानकारी अझै देखाइएको छ।';
+
+  @override
   String notLinkedCannotShow(String name) {
     return 'तपाईं अब $nameसँग जोडिनुभएको छैन, त्यसैले यो देखाउन सकिँदैन।';
   }
@@ -1125,14 +1171,14 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get shareJourney =>
-      'यात्रा गर्दा तपाईंका यात्राका चरणहरू हेर्न सक्नुहुन्छ';
+      'यात्रा गर्दा तपाईंका चरण र प्रत्यक्ष GPS स्थान हेर्न सक्नुहुन्छ';
 
   @override
   String get shareAlerts => 'तपाईंका सहयोग सूचनाहरू पाउन सक्नुहुन्छ';
 
   @override
   String shareNot(String name) {
-    return '$nameले तपाईंको पासवर्ड देख्न सक्नुहुन्न। तपाईंको ठ्याक्कै स्थान साझा गरिँदैन।';
+    return '$nameले तपाईंको पासवर्ड देख्न सक्नुहुन्न। तपाईंले साझा रोजेको यात्रामा मात्र स्थान साझा हुन्छ।';
   }
 
   @override
@@ -1509,11 +1555,11 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get sharingExplain =>
-      'साझेदारी खुला हुँदा, जोडिएका हेरचाहकर्ताले सार्थीमा तपाईंले पुष्टि गरेको चरण, र तपाईंले रोक्दा, बस ढिलो भन्दा, अन्त्य गर्दा वा पुग्दा देख्न सक्नुहुन्छ। तपाईं कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्न।';
+      'साझेदारी खुला हुँदा, जोडिएका हेरचाहकर्ताले तपाईंको प्रत्यक्ष GPS स्थान, पुष्टि गरेको चरण, रोकिएको, ढिलो भएको, अन्त्य वा पुगेको जानकारी देख्न सक्छन्। स्थान रोक्न कुनै पनि बेला साझेदारी बन्द गर्नुहोस्।';
 
   @override
   String get sharingOnStatus =>
-      'साझेदारी खुला छ। हेरचाहकर्ताले तपाईंका यात्राका चरण देख्न सक्नुहुन्छ।';
+      'साझेदारी खुला छ। हेरचाहकर्ताले यात्राका चरण र प्रत्यक्ष GPS स्थान देख्न सक्छन्।';
 
   @override
   String get sharingOffStatus =>
@@ -1567,12 +1613,12 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String journeyConfirmedNote(String name) {
-    return '$nameले थिचेपछि चरणहरू चिन्ह लगाइन्छ। सार्थीले स्थान ट्र्याक गर्दैन।';
+    return '$nameले थिचेपछि मात्र चरण चिन्ह लगाइन्छ। GPS स्थानले चरण अगाडि बढाउँदैन।';
   }
 
   @override
   String get sharingBeforeStartOn =>
-      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले सार्थीमा तपाईंका यात्राका चरण देख्नुहुनेछ। यात्राका बेला तपाईं यसलाई बन्द गर्न सक्नुहुन्छ।';
+      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले यात्राका चरण र प्रत्यक्ष GPS स्थान देख्नुहुनेछ। यात्राका बेला यसलाई बन्द गर्न सक्नुहुन्छ।';
 
   @override
   String get helpTitle => 'सहयोग यहाँ छ';
@@ -1643,6 +1689,10 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get stepIncludedNote => 'तपाईंको अहिलेको चरण पनि समावेश हुनेछ।';
+
+  @override
+  String get alertContactConsentNote =>
+      'यो अनुरोध पठाउँदा जोडिएका हेरचाहकर्ताले यसबारे तपाईंलाई फोन गर्न २४ घण्टासम्म तपाईंको सुरक्षित मोबाइल नम्बर प्रयोग गर्न सक्छन्। मोबाइल नम्बर सुरक्षित छैन भने उनीहरूले फोन गर्न सक्दैनन्।';
 
   @override
   String get helpSendFailed =>
@@ -1735,6 +1785,10 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
+  String get callContactUnavailable =>
+      'सम्पर्क जानकारी जाँच गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
   String get practiceCallNote => 'अभ्यास: फोन गरिँदैन र फोन एप खुल्दैन।';
 
   @override
@@ -1800,7 +1854,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get sharingDefaultExplain =>
-      'जोड्नाले कसैलाई तपाईंको हेरचाहकर्ता बनाउँछ। यो सेटिङले उहाँले तपाईंका यात्रा देख्ने कि नदेख्ने तय गर्छ। खुला हुँदा, जोडिएका हेरचाहकर्ताले सार्थीमा तपाईंले पुष्टि गरेको चरण, र तपाईंले रोक्दा, बस ढिलो भन्दा, अन्त्य गर्दा वा पुग्दा देख्न सक्नुहुन्छ। तपाईं कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्न। अभ्यास यात्रा कहिल्यै साझा हुँदैन।';
+      'जोड्नाले कसैलाई तपाईंको हेरचाहकर्ता बनाउँछ। यो सेटिङले नयाँ यात्राका पुष्टि चरण, यात्रा अवस्था र प्रत्यक्ष GPS स्थान साझा गर्ने कि नगर्ने तय गर्छ। यात्राका बेला कुनै पनि समय साझेदारी रोक्न सक्नुहुन्छ। अभ्यास यात्रा कहिल्यै साझा हुँदैन।';
 
   @override
   String get sharingDefaultOn =>
@@ -1964,4 +2018,186 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get cancelLinkRequestMessage =>
       'यात्रीले अब यो अनुरोध देख्नुहुने छैन। नयाँ कोड लिएर फेरि अनुरोध गर्न सक्नुहुन्छ।';
+
+  @override
+  String get liveLocationTitle => 'प्रत्यक्ष स्थान';
+
+  @override
+  String get trackingActive => 'प्रत्यक्ष ट्र्याकिङ जोडिएको छ';
+
+  @override
+  String get trackingStarting => 'प्रत्यक्ष ट्र्याकिङ जोडिँदै छ';
+
+  @override
+  String get trackingDisconnected => 'जडान टुट्यो। फेरि प्रयास हुँदै छ।';
+
+  @override
+  String get trackingUnavailable => 'GPS स्थान उपलब्ध छैन';
+
+  @override
+  String get trackingOff => 'प्रत्यक्ष स्थान साझेदारी बन्द छ';
+
+  @override
+  String get travellerGpsConnecting =>
+      'प्रत्यक्ष GPS साझेदारी जोडिँदै छ। अहिलेसम्म कुनै स्थान पठाइएको छैन।';
+
+  @override
+  String get travellerGpsSharingActive =>
+      'प्रत्यक्ष GPS स्थान साझेदारी सक्रिय छ।';
+
+  @override
+  String get travellerGpsPermissionDenied =>
+      'स्थान अनुमति नदिएकाले प्रत्यक्ष GPS सुरु हुन सकेन। फोनको सेटिङमा स्थान अनुमति दिनुहोस्।';
+
+  @override
+  String get travellerGpsServiceUnavailable =>
+      'फोनको स्थान सेवा उपलब्ध नभएकाले प्रत्यक्ष GPS सुरु हुन सकेन।';
+
+  @override
+  String get travellerGpsConnectionLost =>
+      'जडान टुटेकाले प्रत्यक्ष GPS हेरचाहकर्तासम्म पुगेको छैन। फेरि जोडिँदै छ।';
+
+  @override
+  String get travellerGpsUpdateRejected =>
+      'पछिल्लो GPS स्थान सर्भरले स्वीकार गरेन। प्रत्यक्ष स्थान पठाइएको छैन।';
+
+  @override
+  String get noLiveLocation => 'अहिलेसम्म GPS स्थान प्राप्त भएको छैन।';
+
+  @override
+  String get liveLocationStale =>
+      'यो स्थान पुरानो हो। यात्री अफलाइन हुन सक्नुहुन्छ।';
+
+  @override
+  String liveLocationUpdated(String time) {
+    return 'अन्तिम स्थान अपडेट: $time';
+  }
+
+  @override
+  String mapMarkerLabel(String name) {
+    return '$nameको पछिल्लो GPS स्थान';
+  }
+
+  @override
+  String get openStreetMapAttribution => 'OpenStreetMap योगदानकर्ता';
+
+  @override
+  String get trackingNotificationTitle => 'सार्थी यात्रा साझेदारी';
+
+  @override
+  String get trackingNotificationText =>
+      'तपाईंको प्रत्यक्ष स्थान जोडिएका हेरचाहकर्तासँग साझा हुँदै छ।';
+
+  @override
+  String get trackingNotificationChannel => 'यात्रा स्थान साझेदारी';
+
+  @override
+  String get journeySyncOnline => 'अनलाइन। तपाईंको यात्राको प्रगति सुरक्षित छ।';
+
+  @override
+  String get journeySyncOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। सुरक्षित चरणहरू हेर्दै यात्रा जारी राख्न सक्नुहुन्छ। प्रगति पछि पठाइनेछ, तर अहिले सहयोग अनुरोध र प्रत्यक्ष स्थान हेरचाहकर्तासम्म पुग्दैन।';
+
+  @override
+  String get journeySyncing =>
+      'फेरि अनलाइन। सुरक्षित यात्राको प्रगति क्रमसँग पठाइँदै छ।';
+
+  @override
+  String get journeySyncFailed =>
+      'तपाईंको प्रगति यस फोनमा सुरक्षित छ, तर पठाउन सकिएन। जडान तयार भएपछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get journeySyncConflict =>
+      'तपाईंको प्रगति यस फोनमा सुरक्षित छ, तर सर्भरको यात्रासँग मिलेन। अर्को यात्रा सुरु नगर्नुहोस्; फेरि प्रयास गर्नुहोस् वा भरोसायोग्य व्यक्तिसँग सहयोग माग्नुहोस्।';
+
+  @override
+  String get journeySyncSessionExpired =>
+      'तपाईंको प्रगति यस फोनमा सुरक्षित छ, तर सत्र सकियो। पठाउनुअघि फेरि साइन इन गर्नुहोस्।';
+
+  @override
+  String get retrySyncAction => 'प्रगति फेरि पठाउने प्रयास गर्नुहोस्';
+
+  @override
+  String get offlineHelpUnavailable =>
+      'तपाईं अफलाइन हुनुहुन्छ। सहयोग अनुरोध र प्रत्यक्ष स्थान हेरचाहकर्तासम्म पुग्दैन। नम्बर उपलब्ध भए फोन एपबाट कल गर्न सक्नुहुन्छ।';
+
+  @override
+  String get placeWork => 'काम';
+
+  @override
+  String get routeKindWalking => 'हिँडेर';
+
+  @override
+  String get routeKindWalkingBus => 'हिँडेर + बस';
+
+  @override
+  String get destinationLocationTitle => 'नक्सामा गन्तव्य';
+
+  @override
+  String get moveMapPinHint => 'नक्सा सारेर ठीक ठाउँमा पिन राख्नुहोस्।';
+
+  @override
+  String get placePinAction => 'यहाँ पिन राख्नुहोस्';
+
+  @override
+  String get startingPointTitle => 'सुरु गर्ने ठाउँ';
+
+  @override
+  String get savedStartingPoint => 'सुरक्षित ठाउँ';
+
+  @override
+  String get mapStartingPoint => 'नक्सामा सुरु गर्ने ठाउँ छान्नुहोस्';
+
+  @override
+  String get travellerCurrentLocation => 'यात्रीको हालको स्थान';
+
+  @override
+  String get currentLocationExplain =>
+      'नेभिगेसन सुरु गर्दा अनुमति पाएपछि यात्रीको GPS स्थान लिइन्छ।';
+
+  @override
+  String get routeTypeTitle => 'मार्गको प्रकार';
+
+  @override
+  String get boardingPointTitle => 'बस चढ्ने ठाउँ';
+
+  @override
+  String get exitPointTitle => 'बस ओर्लने ठाउँ';
+
+  @override
+  String get routePreviewTitle => 'निर्देशन हेर्नुहोस्';
+
+  @override
+  String get routePreviewFailed =>
+      'हिँड्ने निर्देशन बनाउन सकिएन। ठाउँ जाँचेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get realGpsMode => 'वास्तविक GPS नेभिगेसन';
+
+  @override
+  String get simulationMode => 'नेभिगेसन अभ्यास';
+
+  @override
+  String get chooseNavigationMode => 'नेभिगेसन प्रकार छान्नुहोस्';
+
+  @override
+  String get simulationNotice =>
+      'अभ्यासले तोकिएका बिन्दु प्रयोग गर्छ। यो यात्रीको वास्तविक स्थान होइन।';
+
+  @override
+  String get liveGpsLabel => 'प्रत्यक्ष GPS';
+
+  @override
+  String get simulationLabel => 'अभ्यास';
+
+  @override
+  String get routeProgressLegend =>
+      'हल्का मार्ग: पूरा भयो। गाढा मार्ग: बाँकी छ।';
+
+  @override
+  String get confirmedProgressMarker => 'पछिल्लो पुष्टि गरिएको यात्राको बिन्दु';
+
+  @override
+  String get currentLocationNeedsRealGps =>
+      'यात्रीको हालको स्थानका लागि वास्तविक GPS नेभिगेसन चाहिन्छ।';
 }
