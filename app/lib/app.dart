@@ -14,6 +14,8 @@ import 'mock/mock_place_request_service.dart';
 import 'mock/mock_route_service.dart';
 import 'mock/mock_places_service.dart';
 import 'mock/mock_trip_history_service.dart';
+import 'models/user_role.dart';
+import 'models/travel_route.dart';
 import 'providers/app_state.dart';
 import 'providers/journey_state.dart';
 import 'providers/speech_controller.dart';
@@ -23,6 +25,8 @@ import 'routes/app_router.dart';
 import 'routes/help_launcher.dart';
 import 'routes/speech_route_observer.dart';
 import 'services/alert_service.dart';
+import 'services/alert_updates.dart';
+import 'services/api_alert_service.dart';
 import 'services/api_client.dart';
 import 'services/api_auth_service.dart';
 import 'services/api_account_link_service.dart';
@@ -30,20 +34,25 @@ import 'services/api_account_profile_service.dart';
 import 'services/api_place_request_service.dart';
 import 'services/api_places_service.dart';
 import 'services/api_route_service.dart';
+import 'services/api_journey_service.dart';
+import 'services/api_live_location_service.dart';
 import 'services/account_profile_service.dart';
 import 'services/auth_service.dart';
 import 'services/account_link_service.dart';
 import 'services/backend_session_service.dart';
-import 'services/backend_unavailable_services.dart';
 import 'services/call_service.dart';
 import 'services/caretaker_link_service.dart';
 import 'services/flutter_tts_speech_service.dart';
 import 'services/journey_monitor_service.dart';
+import 'services/journey_lifecycle_service.dart';
 import 'services/journey_reporter.dart';
+import 'services/live_location_service.dart';
 import 'services/linked_traveller_service.dart';
+import 'services/offline_journey_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
 import 'services/route_service.dart';
+import 'services/realtime_sync_service.dart';
 import 'services/speech_service.dart';
 import 'services/url_launcher_call_service.dart';
 import 'services/trip_history_service.dart';
@@ -64,8 +73,11 @@ class SarthiApp extends StatefulWidget {
     this.tripHistoryService,
     this.accountLinkService,
     this.journeyMonitorService,
+    this.journeyLifecycleService,
     this.alertService,
     this.routeService,
+    this.realtimeSyncService,
+    this.liveLocationService,
     this.speechService,
     this.callService,
     this.initialLocation = AppRoutePaths.root,
@@ -98,10 +110,13 @@ class SarthiApp extends StatefulWidget {
 
   /// Default mocks: no journeys (3G) and no alerts (3G/3H) are invented.
   final JourneyMonitorService? journeyMonitorService;
+  final JourneyLifecycleService? journeyLifecycleService;
   final AlertService? alertService;
 
   /// Default mock: no routes until verified route data exists (3G).
   final RouteService? routeService;
+  final RealtimeSyncService? realtimeSyncService;
+  final LiveLocationService? liveLocationService;
 
   /// Native text-to-speech and the phone's dialler (3H.2); tests pass fakes.
   final SpeechService? speechService;
@@ -118,6 +133,31 @@ class _SarthiAppState extends State<SarthiApp> {
   late final AppState _appState = widget.appState ?? AppState();
   late final AppConfig _config = widget.config ?? AppConfig.fromEnvironment();
   late final ApiClient _apiClient = ApiClient(_config);
+  late final ApiJourneyService? _apiJourneyService = _config.mode.usesBackend
+      ? ApiJourneyService(_apiClient, () => _appState.languageCode)
+      : null;
+  late final OfflineJourneyService? _offlineJourneyService =
+      _config.mode.usesBackend && widget.journeyLifecycleService == null
+      ? OfflineJourneyService(
+          _apiJourneyService!,
+          SqliteOfflineJourneyStore(),
+          () => _session.account?.id,
+        )
+      : null;
+  late final LiveLocationService _liveLocations =
+      widget.liveLocationService ??
+      (_config.mode.usesBackend
+          ? ApiLiveLocationService(
+              _apiClient,
+              _config,
+              () => _appState.languageCode,
+            )
+          : LocalLiveLocationService());
+  late final RealtimeSyncService _realtimeSync =
+      widget.realtimeSyncService ??
+      (_config.mode.usesBackend
+          ? ApiRealtimeSyncService(_apiClient, _config)
+          : const LocalRealtimeSyncService());
   late final SecureTokenStore _tokenStore =
       widget.tokenStore ?? SecureTokenStore();
   late final AuthService _authService =
@@ -135,7 +175,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final PlacesService _placesService = _service(
     widget.placesService,
     () => MockPlacesService(links: _links),
-    () => ApiPlacesService(_apiClient),
+    () => ApiPlacesService(_apiClient, () => _appState.languageCode),
   );
   late final PlaceRequestService _placeRequestService = _service(
     widget.placeRequestService,
@@ -145,7 +185,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final TripHistoryService _tripHistoryService = _service(
     widget.tripHistoryService,
     () => MockTripHistoryService(links: _links),
-    BackendUnavailableTrips.new,
+    () => _apiJourneyService!,
   );
   late final AccountLinkService _links = _service(
     widget.accountLinkService,
@@ -155,13 +195,23 @@ class _SarthiAppState extends State<SarthiApp> {
   late final JourneyMonitorService _journeyMonitorService = _service(
     widget.journeyMonitorService,
     () => MockJourneyMonitorService(links: _links),
-    BackendUnavailableJourneys.new,
+    () => _apiJourneyService!,
   );
+  late final JourneyLifecycleService? _journeyLifecycleService =
+      widget.journeyLifecycleService ??
+      _offlineJourneyService ??
+      _apiJourneyService;
   late final AlertService _alertService = _service(
     widget.alertService,
     () => MockAlertService(links: _links),
-    BackendUnavailableAlerts.new,
+    () => ApiAlertService(
+      _apiClient,
+      _config,
+      () => _appState.languageCode,
+      _alertUpdates,
+    ),
   );
+  late final AlertUpdates _alertUpdates = AlertUpdates();
   late final RouteService _routeService = _service(
     widget.routeService,
     MockRouteService.new,
@@ -184,11 +234,13 @@ class _SarthiAppState extends State<SarthiApp> {
   late final JourneyState _journey = JourneyState(
     _session,
     sharingDefault: _appState.journeySharingDefault,
+    lifecycle: _journeyLifecycleService,
     reporter: JourneyReporter(
       journeys: _journeyMonitorService,
       alerts: _alertService,
       trips: _tripHistoryService,
     ),
+    simulationProgress: _liveLocations.updateSimulation,
   );
   late final SpeechController _speech = SpeechController(
     widget.speechService ?? FlutterTtsSpeechService(),
@@ -218,10 +270,20 @@ class _SarthiAppState extends State<SarthiApp> {
     ]) {}
     _restoringSession = _config.mode.usesBackend;
     if (_restoringSession) unawaited(_restoreSession());
+    if (_authService case final ApiAuthService service) {
+      service.onSessionEnded = (_) {
+        unawaited(
+          _offlineJourneyService?.clearAccount(service.lastEndedUserId),
+        );
+        _session.signOut();
+      };
+    }
     // Changing the language stops speech in the old language, and a new
     // journey step (or pause, delay, end) stops speech about the old one.
     _appState.addListener(_stopSpeech);
     _journey.addListener(_stopSpeech);
+    _journey.addListener(_syncLocationTracking);
+    _session.addListener(_syncRealtimeSession);
     // Leaving Sarthi (home button, incoming call, notification shade,
     // another app) stops speech; it never restarts by itself (3I.2A).
     _lifecycle = AppLifecycleListener(
@@ -247,14 +309,44 @@ class _SarthiAppState extends State<SarthiApp> {
     if (_speech.speaking) _speech.stop();
   }
 
+  void _syncLocationTracking() {
+    final journeyId = _journey.backendJourneyId;
+    if (_session.role == UserRole.traveller &&
+        _journey.inProgress &&
+        _journey.sharing &&
+        _journey.plan?.navigationMode == JourneyNavigationMode.realGps &&
+        (_journey.syncStatus == JourneySyncStatus.online ||
+            _journey.syncStatus == JourneySyncStatus.syncing) &&
+        journeyId != null) {
+      unawaited(_liveLocations.startTracking(journeyId));
+    } else {
+      unawaited(_liveLocations.stopTracking());
+    }
+  }
+
+  void _syncRealtimeSession() {
+    if (_session.account == null) unawaited(_realtimeSync.reset());
+  }
+
   @override
   void dispose() {
     _appState.removeListener(_stopSpeech);
     _journey.removeListener(_stopSpeech);
+    _journey.removeListener(_syncLocationTracking);
+    _session.removeListener(_syncRealtimeSession);
     _lifecycle.dispose();
     _router.dispose();
     _speech.dispose();
     _journey.dispose();
+    _offlineJourneyService?.dispose();
+    _liveLocations.dispose();
+    if (_realtimeSync case final ApiRealtimeSyncService service) {
+      service.dispose();
+    }
+    if (_alertService case final ApiAlertService service) {
+      service.dispose();
+    }
+    _alertUpdates.dispose();
     _session.dispose();
     _apiClient.dispose();
     _appState.dispose();
@@ -299,8 +391,13 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<CaretakerLinkService>.value(value: _links),
         Provider<LinkedTravellerService>.value(value: _links),
         Provider<JourneyMonitorService>.value(value: _journeyMonitorService),
+        ChangeNotifierProvider<LiveLocationService>.value(
+          value: _liveLocations,
+        ),
         Provider<AlertService>.value(value: _alertService),
+        ChangeNotifierProvider<AlertUpdates>.value(value: _alertUpdates),
         Provider<RouteService>.value(value: _routeService),
+        Provider<RealtimeSyncService>.value(value: _realtimeSync),
         ChangeNotifierProvider<SessionState>.value(value: _session),
         ChangeNotifierProvider<JourneyState>.value(value: _journey),
         ChangeNotifierProvider<SpeechController>.value(value: _speech),
