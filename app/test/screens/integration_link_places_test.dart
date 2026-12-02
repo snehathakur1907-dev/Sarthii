@@ -37,6 +37,8 @@ Future<void> open(WidgetTester tester, String location) async {
   await tester.pumpAndSettle();
 }
 
+var _mobiles = 0;
+
 Future<void> register(
   WidgetTester tester,
   UserRole role,
@@ -45,8 +47,14 @@ Future<void> register(
 ) async {
   await open(tester, AppRoutePaths.auth(role, AuthStep.register));
   await tester.enterText(field('register-name'), name);
-  await tester.enterText(field('register-identifier'), email);
+  await tester.enterText(field('register-email'), email);
+  // Each account needs its own mobile number.
+  await tester.enterText(
+    field('register-mobile'),
+    '980000${1000 + _mobiles++}',
+  );
   await tester.enterText(field('register-password'), password);
+  await tester.enterText(field('register-confirm-password'), password);
   await tap(tester, 'register-continue');
   await tap(tester, 'register-create');
   await tap(tester, 'registered-sign-in');
@@ -141,6 +149,7 @@ void main() {
     await tapVisible(tester, find.text('Library'));
     await tester.enterText(field('place-name'), 'City Library');
     await tap(tester, 'save-changes');
+    await tap(tester, 'confirm-route-preview');
     expect(find.text('Place updated'), findsOneWidget);
     await signOut(tester, UserRole.caretaker);
     await signIn(tester, UserRole.traveller, travellerEmail);

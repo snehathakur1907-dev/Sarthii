@@ -62,9 +62,14 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('role-travelling-action')));
     await tapVisible(tester, find.byKey(const Key('sign-in-create-account')));
     await tester.enterText(field('register-name'), 'Test Person');
-    await tester.enterText(field('register-identifier'), 'me@example.com');
+    await tester.enterText(field('register-email'), 'me@example.com');
+    await tester.enterText(field('register-mobile'), '9800002222');
     await tester.enterText(
       field('register-password'),
+      'long enough passphrase',
+    );
+    await tester.enterText(
+      field('register-confirm-password'),
       'long enough passphrase',
     );
     await tapVisible(tester, find.byKey(const Key('register-continue')));
@@ -87,9 +92,14 @@ void main() {
     await pumpApp(tester, AppRoutePaths.travellerSignIn);
     await tapVisible(tester, find.byKey(const Key('sign-in-create-account')));
     await tester.enterText(field('register-name'), 'Test Person');
-    await tester.enterText(field('register-identifier'), '9800001111');
+    await tester.enterText(field('register-email'), 'me@example.com');
+    await tester.enterText(field('register-mobile'), '9800001111');
     await tester.enterText(
       field('register-password'),
+      'long enough passphrase',
+    );
+    await tester.enterText(
+      field('register-confirm-password'),
       'long enough passphrase',
     );
     await tapVisible(tester, find.byKey(const Key('register-continue')));
@@ -233,12 +243,23 @@ void main() {
     go(tester, AppRoutePaths.auth(UserRole.traveller, AuthStep.register));
     await tester.pumpAndSettle();
     await tester.enterText(field('register-name'), 'Test Person');
-    await tester.enterText(field('register-identifier'), 'me@example.com');
+    await tester.enterText(field('register-email'), 'me@example.com');
+    await tester.enterText(field('register-mobile'), '9800002222');
     await tester.enterText(
       field('register-password'),
       'long enough passphrase',
     );
+    await tester.enterText(
+      field('register-confirm-password'),
+      'long enough passphrase',
+    );
     final next = find.byKey(const Key('register-continue'));
+    // The longer form builds its buttons only once scrolled near them.
+    await tester.scrollUntilVisible(
+      next,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(next);
     await tester.pumpAndSettle();
     await tester.tap(next);

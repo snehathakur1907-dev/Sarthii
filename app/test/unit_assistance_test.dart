@@ -9,18 +9,22 @@ class _CountingAlerts extends MockAlertService {
   _CountingAlerts({super.links});
 
   int raises = 0;
+  bool? sharedContact;
 
   @override
   Future<CaretakerAlert> raise({
     required String travellerId,
     required AlertKind kind,
     String? lastStep,
+    bool shareContact = false,
   }) {
     raises++;
+    sharedContact = shareContact;
     return super.raise(
       travellerId: travellerId,
       kind: kind,
       lastStep: lastStep,
+      shareContact: shareContact,
     );
   }
 }
@@ -31,6 +35,7 @@ class _BrokenAlerts extends MockAlertService {
     required String travellerId,
     required AlertKind kind,
     String? lastStep,
+    bool shareContact = false,
   }) => Future.error(Exception('offline'));
 }
 
@@ -41,7 +46,7 @@ void main() {
 
   test('sent only to linked caretakers, with the step when given', () async {
     final links = linked();
-    final alerts = MockAlertService(links: links);
+    final alerts = _CountingAlerts(links: links);
     expect(
       await requestHelp(
         links: links,
@@ -60,6 +65,7 @@ void main() {
       (alert.kind, alert.lastStep),
       (AlertKind.missedStop, 'Get off at your stop'),
     );
+    expect(alerts.sharedContact, isTrue);
   });
 
   test('no caretaker (or a removed link) sends nothing', () async {

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sarthi/mock/mock_route_service.dart';
 import 'package:sarthi/mock/mock_trip_history_service.dart';
 import 'package:sarthi/models/signed_in_account.dart';
+import 'package:sarthi/models/saved_place.dart';
 import 'package:sarthi/models/travel_route.dart';
 import 'package:sarthi/models/trip_record.dart';
 import 'package:sarthi/models/user_role.dart';
@@ -48,6 +49,13 @@ class _FlakyRoutes implements RouteService {
     if (calls == 1) throw const RoutesUnavailableException();
     return [easiest(placeId)];
   }
+
+  @override
+  Future<TravelRoute> resolveCurrentOrigin({
+    required String routeId,
+    required String placeId,
+    required GeoPoint position,
+  }) => Future.error(const RoutesUnavailableException());
 }
 
 Finder field(String key) =>
@@ -214,6 +222,13 @@ void main() {
       await openCentre(tester);
       await tapVisible(tester, find.byKey(const ValueKey('route-fast')));
       expect(find.byKey(const Key('route-incomplete')), findsOneWidget);
+      while (find.byKey(const Key('start-trip')).evaluate().isEmpty) {
+        await tester.drag(
+          find.byType(CustomScrollView).first,
+          const Offset(0, -500),
+        );
+        await tester.pumpAndSettle();
+      }
       final start = tester.widget<SarthiButton>(
         find.byKey(const Key('start-trip')),
       );

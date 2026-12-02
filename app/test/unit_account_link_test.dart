@@ -65,10 +65,7 @@ void main() {
     test('only travellers make codes; random, 10 minutes', () async {
       expect(await links.createCode(carer), isA<LinkCodeNotAllowed>());
       final first = await codeFor(asha);
-      expect(
-        first.code,
-        matches(RegExp(r'^SAR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$')),
-      );
+      expect(first.code, matches(RegExp(r'^SAR-[0-9]{6}$')));
       expect(first.expiresAt, now.add(const Duration(minutes: 10)));
       final second = await codeFor(asha);
       expect(second.code, isNot(first.code));

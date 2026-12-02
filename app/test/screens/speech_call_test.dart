@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/mock/mock_account_link_service.dart';
+import 'package:sarthi/mock/mock_alert_service.dart';
 import 'package:sarthi/mock/mock_route_service.dart';
 import 'package:sarthi/models/linked_caretaker.dart';
 import 'package:sarthi/models/linked_traveller.dart';
@@ -11,6 +12,7 @@ import 'package:sarthi/models/signed_in_account.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/services/auth_service.dart';
+import 'package:sarthi/services/account_link_service.dart';
 import 'package:sarthi/services/call_service.dart';
 
 import '../fixtures/route_fixtures.dart';
@@ -44,12 +46,24 @@ MockAccountLinkService fixtureLinks({
 );
 
 class World {
-  World({MockAccountLinkService? links}) : links = links ?? fixtureLinks();
+  World({MockAccountLinkService? links, this.alertContact})
+    : links = links ?? fixtureLinks();
 
   final MockAccountLinkService links;
+  final ContactResult? alertContact;
   final speech = FakeSpeechService();
   final calls = FakeCallService();
   final auth = FakeAuthService();
+}
+
+class _AlertContactService extends MockAlertService {
+  _AlertContactService(this.result);
+
+  final ContactResult result;
+
+  @override
+  Future<ContactResult> contactForAlert({required String alertId}) async =>
+      result;
 }
 
 Finder field(String key) =>
@@ -77,6 +91,9 @@ Future<void> open(
   accountLinkService: w.links,
   speechService: w.speech,
   callService: w.calls,
+  alertService: w.alertContact == null
+      ? null
+      : _AlertContactService(w.alertContact!),
   routeService: MockRouteService(
     routes: {
       't1': {
@@ -206,6 +223,39 @@ void main() {
   });
 
   group('calling', () {
+    testWidgets('caretaker alert calls use alert-scoped contact access', (
+      tester,
+    ) async {
+      final w = World(alertContact: const ContactNumber('9800001234'));
+      await open(tester, w);
+      await signIn(tester, w, carer);
+      go(tester, AppRoutePaths.caretakerCallForAlert('alert-1'));
+      await tester.pumpAndSettle();
+      expect(find.text('Number: 98••••1234'), findsOneWidget);
+      await tap(tester, 'open-phone-app');
+      expect(w.calls.dialled, ['9800001234']);
+      expect(find.textContaining('The phone app was opened.'), findsOneWidget);
+      expect(find.textContaining('answered'), findsNothing);
+    });
+
+    testWidgets('caretaker alert contact network failure is stated honestly', (
+      tester,
+    ) async {
+      final w = World(alertContact: const ContactUnavailable());
+      await open(tester, w);
+      await signIn(tester, w, carer);
+      go(tester, AppRoutePaths.caretakerCallForAlert('alert-1'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Contact information could not be checked. Please try again.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('open-phone-app')), findsNothing);
+      expect(w.calls.dialled, isEmpty);
+    });
+
     testWidgets('traveller: dialler opens with the linked number only', (
       tester,
     ) async {

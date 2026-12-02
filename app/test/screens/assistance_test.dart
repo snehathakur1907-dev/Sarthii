@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/screens/caretaker/help/caretaker_help_screen.dart';
-import 'package:sarthi/screens/common/general_help/general_help_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_alert_service.dart';
@@ -44,6 +43,7 @@ class ControlledAlerts extends MockAlertService {
     required String travellerId,
     required AlertKind kind,
     String? lastStep,
+    bool shareContact = false,
   }) async {
     raises++;
     await hold?.future;
@@ -52,6 +52,7 @@ class ControlledAlerts extends MockAlertService {
       travellerId: travellerId,
       kind: kind,
       lastStep: lastStep,
+      shareContact: shareContact,
     );
   }
 }
@@ -155,12 +156,10 @@ void main() {
   testWidgets('HELP opens H02 for travellers only', (tester) async {
     final w = World();
     await open(tester, w);
-    // Not signed in: HELP opens general guidance, never H02 (FD44).
+    // Not signed in: no HELP button at all.
     go(tester, AppRoutePaths.travellerSignIn);
     await tester.pumpAndSettle();
-    await tap(tester, 'help-button');
-    expect(find.byType(GeneralHelpScreen), findsOneWidget);
-    expect(find.text('Help is here'), findsNothing);
+    expect(find.byKey(const Key('help-button')), findsNothing);
 
     await signIn(tester, w, traveller);
     await tap(tester, 'help-button');
@@ -199,6 +198,14 @@ void main() {
     await tap(tester, 'help-button');
     await tap(tester, 'help-send');
     expect(find.text('Ask for help'), findsOneWidget);
+    expect(
+      find.text(
+        'Sending lets linked caretakers use your saved mobile number to call '
+        'you about this request for 24 hours. If you have no saved number, '
+        'they cannot call.',
+      ),
+      findsOneWidget,
+    );
     w.alerts.hold = Completer<void>();
     await tester.tap(find.byKey(const Key('assist-send')));
     await tester.pump();

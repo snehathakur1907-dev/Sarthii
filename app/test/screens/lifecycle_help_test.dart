@@ -150,28 +150,17 @@ void main() {
   });
 
   group('HELP before sign-in', () {
-    testWidgets('role choice HELP opens general guidance with Back', (
-      tester,
-    ) async {
-      await pumpApp(tester, AppRoutePaths.roleChoice);
-      await tapVisible(tester, find.byKey(const Key('help-button')));
-      expect(find.byType(GeneralHelpScreen), findsOneWidget);
-      expect(find.text('Getting help'), findsOneWidget);
-      expect(find.textContaining('cannot contact anyone'), findsOneWidget);
-      expect(find.textContaining('not an emergency service'), findsOneWidget);
-      expect(find.byKey(const Key('general-help-sign-in')), findsNothing);
-      await tapVisible(tester, find.byKey(const Key('general-help-back')));
-      expect(find.byType(GeneralHelpScreen), findsNothing);
-      await expectAccessibleGuidelines(tester);
-    });
-
-    testWidgets('HELP on sign-in leads back to that role', (tester) async {
-      await pumpApp(tester, AppRoutePaths.caretakerSignIn);
-      await tapVisible(tester, find.byKey(const Key('help-button')));
-      expect(find.byType(GeneralHelpScreen), findsOneWidget);
-      await tapVisible(tester, find.byKey(const Key('general-help-forgot')));
-      expect(find.byKey(const Key('reset-send')), findsOneWidget);
-    });
+    for (final path in [
+      AppRoutePaths.roleChoice,
+      AppRoutePaths.caretakerSignIn,
+      AppRoutePaths.travellerSignIn,
+    ]) {
+      testWidgets('no HELP button on $path before sign-in', (tester) async {
+        await pumpApp(tester, path);
+        expect(find.byKey(const Key('help-button')), findsNothing);
+        expect(find.byKey(const Key('listen-button')), findsOneWidget);
+      });
+    }
 
     testWidgets('T03 Ask a caretaker for help: guidance only, nothing sent', (
       tester,
@@ -193,14 +182,8 @@ void main() {
       expect(find.textContaining(RegExp(r'\d{6,}')), findsNothing);
       expect(find.textContaining('sent'), findsNothing);
       expect(find.byKey(const Key('call-caretaker')), findsNothing);
-      // The help screen does not offer HELP to itself.
-      final help = tester.widget<ButtonStyleButton>(
-        find.descendant(
-          of: find.byKey(const Key('help-button')),
-          matching: find.bySubtype<ButtonStyleButton>(),
-        ),
-      );
-      expect(help.onPressed, isNull);
+      // No HELP button before sign-in, on the help screen either.
+      expect(find.byKey(const Key('help-button')), findsNothing);
 
       await tapVisible(tester, find.byKey(const Key('general-help-sign-in')));
       expect(find.byType(SignInScreen), findsOneWidget);

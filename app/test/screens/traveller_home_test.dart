@@ -11,8 +11,10 @@ import 'package:sarthi/screens/authentication/sign_in/sign_in_screen.dart';
 import 'package:sarthi/screens/traveller/home/traveller_home_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
 import 'package:sarthi/services/places_service.dart';
+import 'package:sarthi/services/realtime_sync_service.dart';
 
 import '../helpers/fake_auth_service.dart';
+import '../helpers/fake_realtime_sync_service.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/pump_sarthi.dart';
 
@@ -44,6 +46,7 @@ Future<void> openHome(
   String language = 'en',
   Size size = figmaPhone,
   double textScale = 1,
+  RealtimeSyncService? realtime,
 }) async {
   await pumpApp(
     tester,
@@ -52,6 +55,7 @@ Future<void> openHome(
     size: size,
     textScale: textScale,
     placesService: places,
+    realtimeSyncService: realtime,
     authService: FakeAuthService()
       ..signInResult = SignInSuccess(
         SignedInAccount(id: id, role: role, name: name),
@@ -72,6 +76,14 @@ class _FlakyPlaces extends Fake implements PlacesService {
     if (calls == 1) throw const PlacesUnavailableException();
     return const [SavedPlace(id: 'p1', kind: PlaceKind.market)];
   }
+}
+
+class _MutablePlaces extends Fake implements PlacesService {
+  final places = <SavedPlace>[];
+
+  @override
+  Future<List<SavedPlace>> savedPlaces(String travellerId) async =>
+      List.unmodifiable(places);
 }
 
 void main() {
@@ -149,6 +161,27 @@ void main() {
     expect(find.text('Market'), findsOneWidget);
     expect(places.calls, 2);
   });
+
+  testWidgets(
+    'realtime destination changes refresh D01 without signing in again',
+    (tester) async {
+      final places = _MutablePlaces();
+      final realtime = FakeRealtimeSyncService();
+      addTearDown(realtime.close);
+      await openHome(tester, places: places, realtime: realtime);
+      expect(find.text('Library'), findsNothing);
+      expect(realtime.watchedDestinations, contains('t1'));
+
+      places.places.add(
+        const SavedPlace(id: 'library', kind: PlaceKind.other, name: 'Library'),
+      );
+      realtime.destinationChanged('t1');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Library'), findsOneWidget);
+      expect(find.byType(TravellerHomeScreen), findsOneWidget);
+    },
+  );
 
   testWidgets('choosing a place opens J01; no route is ready by default', (
     tester,
