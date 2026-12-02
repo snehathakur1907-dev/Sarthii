@@ -22,11 +22,13 @@ class MockJourneyMonitorService implements JourneyMonitorService {
   Future<JourneySnapshot?> currentJourney({
     required String caretakerId,
     required String travellerId,
+    String? journeyId,
   }) async {
     if (!await isLinked(links, caretakerId, travellerId)) {
       throw const JourneyAccessDeniedException();
     }
-    return _journeys[travellerId];
+    final journey = _journeys[travellerId];
+    return journeyId == null || journey?.id == journeyId ? journey : null;
   }
 
   @override
