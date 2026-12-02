@@ -5,10 +5,12 @@ import 'package:provider/provider.dart';
 import '../../../constants/app_artwork.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/user_role.dart';
+import '../../../models/signed_in_account.dart';
 import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/account_link_service.dart';
+import '../../../services/alert_service.dart';
 import '../../../services/call_service.dart';
 import '../../../services/connected_accounts.dart';
 import '../../../theme/app_spacing.dart';
@@ -28,10 +30,16 @@ enum _CallState { ready, opened, failed, practiced }
 /// it says only that the phone app opened — not that anyone answered
 /// (H04/H05 are not shown). During a practice trip nothing opens.
 class CallScreen extends StatefulWidget {
-  const CallScreen({super.key, required this.role, required this.otherId});
+  const CallScreen({
+    super.key,
+    required this.role,
+    required this.otherId,
+    this.alertId,
+  });
 
   final UserRole role;
   final String otherId;
+  final String? alertId;
 
   @override
   State<CallScreen> createState() => _CallScreenState();
@@ -46,7 +54,8 @@ class _CallScreenState extends State<CallScreen> {
   @override
   void didUpdateWidget(covariant CallScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.otherId != widget.otherId) {
+    if (oldWidget.otherId != widget.otherId ||
+        oldWidget.alertId != widget.alertId) {
       _contact = _load()..ignore();
       _state = _CallState.ready;
     }
@@ -63,11 +72,19 @@ class _CallScreenState extends State<CallScreen> {
     final links = context.read<AccountLinkService>();
     if (account == null) return (null, const ContactNotLinked());
     final other = await findConnectedAccount(links, account, widget.otherId);
-    final contact = await links.contactFor(
-      account: account,
-      otherId: widget.otherId,
-    );
+    final contact = await _contactFor(account, links);
     return (other, contact);
+  }
+
+  Future<ContactResult> _contactFor(
+    SignedInAccount account,
+    AccountLinkService links,
+  ) {
+    final alertId = widget.alertId;
+    if (widget.role == UserRole.caretaker && alertId != null) {
+      return context.read<AlertService>().contactForAlert(alertId: alertId);
+    }
+    return links.contactFor(account: account, otherId: widget.otherId);
   }
 
   Future<void> _open() async {
@@ -78,10 +95,7 @@ class _CallScreenState extends State<CallScreen> {
     if (account == null) return;
     setState(() => _opening = true);
     // Check the link again right before using the number.
-    final contact = await links.contactFor(
-      account: account,
-      otherId: widget.otherId,
-    );
+    final contact = await _contactFor(account, links);
     if (!mounted) return;
     if (contact is! ContactNumber) {
       final reloaded = _load()..ignore();
@@ -158,6 +172,8 @@ class _CallScreenState extends State<CallScreen> {
           message = _state == _CallState.practiced
               ? l10n.practiceCallDone
               : l10n.practiceCallNote;
+        } else if (contact is ContactUnavailable) {
+          message = l10n.callContactUnavailable;
         } else if (number == null) {
           message = l10n.callNoNumber(name);
         } else {
