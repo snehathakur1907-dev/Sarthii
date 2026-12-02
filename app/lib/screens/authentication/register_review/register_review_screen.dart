@@ -39,7 +39,8 @@ class _RegisterReviewScreenState extends State<RegisterReviewScreen> {
     final result = await context.read<AuthService>().register(
       role: draft.role,
       name: draft.name,
-      identifier: draft.identifier,
+      email: draft.email,
+      mobile: draft.mobile,
       password: draft.password,
     );
     if (!mounted) return;
@@ -70,6 +71,7 @@ class _RegisterReviewScreenState extends State<RegisterReviewScreen> {
         RegistrationPasswordProblem.tooLong => l10n.passwordTooLong,
         RegistrationPasswordProblem.compromised => l10n.passwordCompromised,
       },
+      RegisterInvalidDetails() => l10n.registerInvalidDetails,
       RegisterUnavailable() => l10n.registerUnavailable,
       _ => null,
     };
@@ -80,9 +82,10 @@ class _RegisterReviewScreenState extends State<RegisterReviewScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l10n.reviewName(draft.name), style: AppTypography.body),
+          Text(l10n.reviewEmail(draft.email), style: AppTypography.body),
           Text(
-            l10n.reviewIdentifier(
-              CredentialValidator.displayIdentifier(draft.identifier),
+            l10n.reviewMobile(
+              CredentialValidator.displayIdentifier(draft.mobile),
             ),
             style: AppTypography.body,
           ),
