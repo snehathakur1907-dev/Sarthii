@@ -10,6 +10,8 @@ import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/caretaker_link_service.dart';
+import '../../../services/live_location_service.dart';
+import '../../../services/offline_journey_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/route_format.dart';
@@ -65,13 +67,32 @@ class JourneyStepScreen extends StatelessWidget {
       );
     }
 
-    final banner = plan.isPractice
+    final syncBanner = plan.isPractice
         ? InlineNotice(
             key: const Key('practice-banner'),
             message: l10n.practiceBanner,
           )
-        : null;
-    final shared = !plan.isPractice && journey.sharing;
+        : _JourneySyncNotice(
+            status: journey.syncStatus,
+            onRetry: journey.retrySynchronization,
+          );
+    final banner = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        syncBanner,
+        if (!plan.isPractice &&
+            plan.navigationMode == JourneyNavigationMode.realGps) ...[
+          const SizedBox(height: AppSpacing.small),
+          _TravellerGpsNotice(
+            status: context.watch<LiveLocationService>().status,
+          ),
+        ],
+      ],
+    );
+    final shared =
+        !plan.isPractice &&
+        journey.sharing &&
+        journey.syncStatus == JourneySyncStatus.online;
     final place = plan.destinationName;
 
     final Widget page = switch (journey.phase) {
@@ -206,6 +227,78 @@ class JourneyStepScreen extends StatelessWidget {
         }
       },
       child: page,
+    );
+  }
+}
+
+class _TravellerGpsNotice extends StatelessWidget {
+  const _TravellerGpsNotice({required this.status});
+
+  final TrackingStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final message = switch (status) {
+      TrackingStatus.active => l10n.travellerGpsSharingActive,
+      TrackingStatus.permissionDenied => l10n.travellerGpsPermissionDenied,
+      TrackingStatus.gpsUnavailable => l10n.travellerGpsServiceUnavailable,
+      TrackingStatus.disconnected => l10n.travellerGpsConnectionLost,
+      TrackingStatus.unavailable => l10n.travellerGpsUpdateRejected,
+      TrackingStatus.off ||
+      TrackingStatus.starting => l10n.travellerGpsConnecting,
+    };
+    return InlineNotice(
+      key: Key('traveller-gps-${status.name}'),
+      message: message,
+    );
+  }
+}
+
+class _JourneySyncNotice extends StatelessWidget {
+  const _JourneySyncNotice({required this.status, required this.onRetry});
+
+  final JourneySyncStatus status;
+  final Future<void> Function() onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final message = switch (status) {
+      JourneySyncStatus.online => l10n.journeySyncOnline,
+      JourneySyncStatus.offline => l10n.journeySyncOffline,
+      JourneySyncStatus.syncing => l10n.journeySyncing,
+      JourneySyncStatus.failed => l10n.journeySyncFailed,
+      JourneySyncStatus.conflict => l10n.journeySyncConflict,
+      JourneySyncStatus.sessionExpired => l10n.journeySyncSessionExpired,
+    };
+    final retry =
+        status == JourneySyncStatus.failed ||
+        status == JourneySyncStatus.conflict;
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      label: message,
+      excludeSemantics: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InlineNotice(
+            key: Key('journey-sync-${status.name}'),
+            message: message,
+          ),
+          if (retry) ...[
+            const SizedBox(height: AppSpacing.small),
+            SarthiButton(
+              key: const Key('retry-journey-sync'),
+              label: l10n.retrySyncAction,
+              icon: Icons.sync,
+              variant: SarthiButtonVariant.secondary,
+              onPressed: () => onRetry(),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
