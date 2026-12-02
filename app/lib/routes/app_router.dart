@@ -174,6 +174,7 @@ abstract final class AppRouter {
         builder: (context, state) => CallScreen(
           role: UserRole.caretaker,
           otherId: session.selectedTraveller!.id,
+          alertId: state.uri.queryParameters['alert'],
         ),
       ),
       GoRoute(
