@@ -1,5 +1,4 @@
 import '../models/account_link.dart';
-import '../models/caretaker_alert.dart';
 import '../models/journey_snapshot.dart';
 import '../models/linked_caretaker.dart';
 import '../models/linked_traveller.dart';
@@ -8,7 +7,6 @@ import '../models/signed_in_account.dart';
 import '../models/travel_route.dart';
 import '../models/trip_record.dart';
 import 'account_link_service.dart';
-import 'alert_service.dart';
 import 'caretaker_link_service.dart';
 import 'journey_monitor_service.dart';
 import 'linked_traveller_service.dart';
@@ -127,6 +125,12 @@ class BackendUnavailablePlaces implements PlacesService {
     required String travellerId,
     required String placeId,
   }) async => const PlaceChangeUnavailable();
+
+  @override
+  Future<List<JourneyStep>> previewRoute({
+    required String travellerId,
+    required PlaceDraft draft,
+  }) => Future.error(const PlacesUnavailableException());
 }
 
 class BackendUnavailablePlaceRequests implements PlaceRequestService {
@@ -198,6 +202,7 @@ class BackendUnavailableJourneys implements JourneyMonitorService {
   Future<JourneySnapshot?> currentJourney({
     required String caretakerId,
     required String travellerId,
+    String? journeyId,
   }) => Future.error(const JourneyUnavailableException());
 
   @override
@@ -209,29 +214,6 @@ class BackendUnavailableJourneys implements JourneyMonitorService {
       Future.error(const JourneyUnavailableException());
 }
 
-class BackendUnavailableAlerts implements AlertService {
-  const BackendUnavailableAlerts();
-
-  @override
-  Future<List<CaretakerAlert>> alerts({
-    required String caretakerId,
-    required String travellerId,
-  }) => Future.error(const AlertsUnavailableException());
-
-  @override
-  Future<AlertAckResult> acknowledge({
-    required String caretakerId,
-    required String alertId,
-  }) async => const AlertAckUnavailable();
-
-  @override
-  Future<CaretakerAlert> raise({
-    required String travellerId,
-    required AlertKind kind,
-    String? lastStep,
-  }) => Future.error(const AlertsUnavailableException());
-}
-
 class BackendUnavailableRoutes implements RouteService {
   const BackendUnavailableRoutes();
 
@@ -239,5 +221,12 @@ class BackendUnavailableRoutes implements RouteService {
   Future<List<TravelRoute>> routesTo({
     required String travellerId,
     required String placeId,
+  }) => Future.error(const RoutesUnavailableException());
+
+  @override
+  Future<TravelRoute> resolveCurrentOrigin({
+    required String routeId,
+    required String placeId,
+    required GeoPoint position,
   }) => Future.error(const RoutesUnavailableException());
 }

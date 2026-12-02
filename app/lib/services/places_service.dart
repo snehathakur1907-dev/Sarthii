@@ -1,4 +1,5 @@
 import '../models/saved_place.dart';
+import '../models/travel_route.dart';
 
 /// Thrown when saved places cannot be loaded (for example no connection).
 class PlacesUnavailableException implements Exception {
@@ -64,6 +65,11 @@ final class PlaceChangeUnavailable extends PlaceChangeResult {
 /// uses the backend once its API is defined; until then the app uses
 /// `MockPlacesService` from `lib/mock/`.
 abstract interface class PlacesService {
+  Future<List<JourneyStep>> previewRoute({
+    required String travellerId,
+    required PlaceDraft draft,
+  });
+
   /// Places saved for [travellerId] only, in display order.
   Future<List<SavedPlace>> savedPlaces(String travellerId);
 

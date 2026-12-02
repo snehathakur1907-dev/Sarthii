@@ -1,4 +1,5 @@
 import '../models/travel_route.dart';
+import '../models/saved_place.dart';
 import 'api_client.dart';
 import 'route_service.dart';
 
@@ -24,18 +25,27 @@ class ApiRouteService implements RouteService {
       final items = destinations['items'];
       if (items is! List) throw const ApiFailure(ApiErrorKind.serviceFailed);
       Map? home;
+      Map? destination;
       for (final value in items) {
-        if (value is Map && value['name'] == 'home' && value['id'] != placeId) {
+        if (value is Map && value['id'] == placeId) destination = value;
+        if (value is Map &&
+            value['name'] is String &&
+            (value['name'] as String).trim().toLowerCase() == 'home' &&
+            value['id'] != placeId) {
           home = value;
           break;
         }
       }
-      if (home == null || home['id'] is! String) return const [];
+      final configuredOriginId = destination?['originPlaceId'];
+      final originId = configuredOriginId is String
+          ? configuredOriginId
+          : home?['id'];
+      if (originId is! String) return const [];
 
       final options = await _client.get(
         '/api/routes',
         query: {
-          'originPlaceId': home['id'] as String,
+          'originPlaceId': originId,
           'destinationPlaceId': placeId,
           'limit': 50,
         },
@@ -47,12 +57,33 @@ class ApiRouteService implements RouteService {
         if (option is! Map || option['id'] is! String) {
           throw const ApiFailure(ApiErrorKind.serviceFailed);
         }
+        if (option['routeType'] != 'walking' &&
+            option['routeType'] != 'walking_bus') {
+          continue;
+        }
         final details = await _client.get('/api/routes/${option['id']}');
         routes.add(_route(details['route'], placeId));
       }
       return routes;
     } on ApiFailure catch (failure) {
       if (failure.kind == ApiErrorKind.notFound) return const [];
+      throw const RoutesUnavailableException();
+    }
+  }
+
+  @override
+  Future<TravelRoute> resolveCurrentOrigin({
+    required String routeId,
+    required String placeId,
+    required GeoPoint position,
+  }) async {
+    try {
+      final data = await _client.post(
+        '/api/routes/$routeId/current-origin',
+        body: {'latitude': position.latitude, 'longitude': position.longitude},
+      );
+      return _route(data['route'], placeId);
+    } on ApiFailure {
       throw const RoutesUnavailableException();
     }
   }
@@ -71,6 +102,8 @@ class ApiRouteService implements RouteService {
       'easiest' => RouteKind.easiest,
       'fastest' => RouteKind.fastest,
       'less_walking' => RouteKind.lessWalking,
+      'walking' => RouteKind.walking,
+      'walking_bus' => RouteKind.walkingBus,
       _ => throw const ApiFailure(ApiErrorKind.serviceFailed),
     };
     final rawSteps = (value['steps'] as List).cast<Object?>();
@@ -98,7 +131,16 @@ class ApiRouteService implements RouteService {
         _ => throw const ApiFailure(ApiErrorKind.serviceFailed),
       };
       steps.add(
-        JourneyStep(kind: stepKind, instruction: step[language] as String),
+        JourneyStep(
+          kind: stepKind,
+          instruction: step[language] as String,
+          position: step['latitude'] is num && step['longitude'] is num
+              ? GeoPoint(
+                  (step['latitude'] as num).toDouble(),
+                  (step['longitude'] as num).toDouble(),
+                )
+              : null,
+        ),
       );
     }
     return TravelRoute(
@@ -107,6 +149,23 @@ class ApiRouteService implements RouteService {
       kind: kind,
       steps: steps,
       durationMinutes: value['estimatedMinutes'] as int?,
+      busCount: kind == RouteKind.walkingBus ? 1 : 0,
+      geometry: value['geometry'] is List
+          ? (value['geometry'] as List)
+                .whereType<Map>()
+                .map(
+                  (point) => GeoPoint(
+                    (point['latitude'] as num).toDouble(),
+                    (point['longitude'] as num).toDouble(),
+                  ),
+                )
+                .toList()
+          : const [],
+      originMode:
+          value['origin'] is Map &&
+              (value['origin'] as Map)['currentLocation'] == true
+          ? PlaceOriginMode.travellerCurrent
+          : PlaceOriginMode.savedPlace,
     );
   }
 }

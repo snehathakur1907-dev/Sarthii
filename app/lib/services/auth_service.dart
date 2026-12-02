@@ -51,6 +51,12 @@ final class RegisterUnavailable extends RegisterResult {
   const RegisterUnavailable();
 }
 
+/// The backend rejected one or more registration fields. This is distinct
+/// from a network/service failure and sends the person back to review them.
+final class RegisterInvalidDetails extends RegisterResult {
+  const RegisterInvalidDetails();
+}
+
 enum RegistrationPasswordProblem { tooShort, tooLong, compromised }
 
 final class RegisterPasswordRejected extends RegisterResult {
@@ -97,7 +103,8 @@ abstract interface class AuthService {
   Future<RegisterResult> register({
     required UserRole role,
     required String name,
-    required String identifier,
+    required String email,
+    required String mobile,
     required String password,
   });
 
