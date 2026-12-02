@@ -136,6 +136,8 @@ abstract final class AppRoutePaths {
   static String travellerCallCaretaker(String caretakerId) =>
       '/traveller/call/${Uri.encodeComponent(caretakerId)}';
   static const caretakerCall = '/caretaker/call';
+  static String caretakerCallForAlert(String alertId) =>
+      '$caretakerCall?alert=${Uri.encodeQueryComponent(alertId)}';
 
   /// L02 caretaker profile and C07 caretaker tools.
   static const caretakerProfile = '/caretaker/profile';
