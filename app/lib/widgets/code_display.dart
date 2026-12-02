@@ -21,7 +21,7 @@ class CodeDisplay extends StatelessWidget {
   final String code;
   final String? note;
 
-  /// "SAR-7K3M-P9Q2" → "S A R, 7 K 3 M, P 9 Q 2".
+  /// "SAR-482913" → "S A R, 4 8 2 9 1 3".
   static String spoken(String code) =>
       code.split('-').map((part) => part.split('').join(' ')).join(', ');
 

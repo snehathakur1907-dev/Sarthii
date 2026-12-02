@@ -116,6 +116,15 @@ class SarthiScreenLayout extends StatelessWidget {
                     if (showListenHelp) ...[
                       const SizedBox(height: AppSpacing.section),
                       ListenHelpRow(
+                        // HELP appears only after sign-in, unless the screen
+                        // sets its own action.
+                        showHelp:
+                            onHelp != null ||
+                            (Provider.of<HelpLauncher?>(
+                                  context,
+                                  listen: false,
+                                )?.signedIn ??
+                                true),
                         listening:
                             onListen == null &&
                             (Provider.of<SpeechController?>(context)

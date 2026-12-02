@@ -15,43 +15,10 @@ class EditDisplayNameButton extends StatelessWidget {
     final session = context.read<SessionState>();
     final account = session.account;
     if (account == null) return;
-    final controller = TextEditingController(text: account.name);
     final name = await showDialog<String>(
       context: context,
-      builder: (dialogContext) {
-        final l10n = AppLocalizations.of(dialogContext);
-        return AlertDialog(
-          title: Text(l10n.editDisplayNameTitle),
-          content: TextField(
-            key: const Key('display-name-field'),
-            controller: controller,
-            autofocus: true,
-            maxLength: 100,
-            decoration: InputDecoration(labelText: l10n.nameLabel),
-          ),
-          actions: [
-            TextButton.icon(
-              onPressed: () => Navigator.pop(dialogContext),
-              icon: const Icon(Icons.close),
-              label: Text(l10n.cancelAction),
-              style: TextButton.styleFrom(
-                minimumSize: const Size(0, AppSpacing.secondaryButtonHeight),
-              ),
-            ),
-            TextButton.icon(
-              key: const Key('save-display-name'),
-              onPressed: () => Navigator.pop(dialogContext, controller.text),
-              icon: const Icon(Icons.check),
-              label: Text(l10n.saveChangesAction),
-              style: TextButton.styleFrom(
-                minimumSize: const Size(0, AppSpacing.secondaryButtonHeight),
-              ),
-            ),
-          ],
-        );
-      },
+      builder: (_) => _EditDisplayNameDialog(initialName: account.name),
     );
-    controller.dispose();
     if (name == null || name.trim().isEmpty || !context.mounted) return;
     try {
       final updated = await context
@@ -77,6 +44,61 @@ class EditDisplayNameButton extends StatelessWidget {
       icon: Icons.edit_outlined,
       variant: SarthiButtonVariant.secondary,
       onPressed: () => _edit(context),
+    );
+  }
+}
+
+class _EditDisplayNameDialog extends StatefulWidget {
+  const _EditDisplayNameDialog({required this.initialName});
+
+  final String initialName;
+
+  @override
+  State<_EditDisplayNameDialog> createState() => _EditDisplayNameDialogState();
+}
+
+class _EditDisplayNameDialogState extends State<_EditDisplayNameDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialName,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.editDisplayNameTitle),
+      content: TextField(
+        key: const Key('display-name-field'),
+        controller: _controller,
+        autofocus: true,
+        maxLength: 100,
+        decoration: InputDecoration(labelText: l10n.nameLabel),
+      ),
+      actions: [
+        TextButton.icon(
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.close),
+          label: Text(l10n.cancelAction),
+          style: TextButton.styleFrom(
+            minimumSize: const Size(0, AppSpacing.secondaryButtonHeight),
+          ),
+        ),
+        TextButton.icon(
+          key: const Key('save-display-name'),
+          onPressed: () => Navigator.pop(context, _controller.text),
+          icon: const Icon(Icons.check),
+          label: Text(l10n.saveChangesAction),
+          style: TextButton.styleFrom(
+            minimumSize: const Size(0, AppSpacing.secondaryButtonHeight),
+          ),
+        ),
+      ],
     );
   }
 }

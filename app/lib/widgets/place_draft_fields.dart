@@ -8,9 +8,8 @@ import '../utils/place_draft_validator.dart';
 import 'labelled_text_field.dart';
 import 'place_kind_picker.dart';
 
-/// The fields of C13 "Add a place" and X01 "Edit": picture choice and
-/// place name, then a note that map location and the familiar route come
-/// later. Validation messages come from [issue].
+/// The shared name and picture fields for C13 and X01. Map and route fields
+/// are rendered by [PlaceRouteConfigurationFields].
 class PlaceDraftFields extends StatelessWidget {
   const PlaceDraftFields({
     super.key,
@@ -57,12 +56,6 @@ class PlaceDraftFields extends StatelessWidget {
           errorText: error,
           textInputAction: TextInputAction.done,
           onSubmitted: onSubmitted,
-        ),
-        const SizedBox(height: AppSpacing.medium),
-        Text(
-          l10n.placeMapLater,
-          key: const Key('place-map-later'),
-          style: AppTypography.fieldValue,
         ),
       ],
     );

@@ -24,9 +24,10 @@ class JourneyUpdateLine extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
     final current = now ?? DateTime.now();
+    final localUpdate = journey.updatedAt.toLocal();
     final when = l10n.tripSummary(
-      tripDay(l10n, locale, journey.updatedAt, current),
-      tripTime(locale, journey.updatedAt),
+      tripDay(l10n, locale, localUpdate, current),
+      tripTime(locale, localUpdate),
     );
     if (journey.isStale(current)) {
       return InlineNotice(

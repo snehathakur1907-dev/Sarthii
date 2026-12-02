@@ -24,7 +24,12 @@ class PlaceKindPicker extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return PictureCardGrid(
       cards: [
-        for (final kind in PlaceKind.values)
+        for (final kind in const [
+          PlaceKind.home,
+          PlaceKind.work,
+          PlaceKind.market,
+          PlaceKind.other,
+        ])
           PictureCard(
             key: ValueKey('kind-${kind.name}'),
             artwork: kind.artwork,
