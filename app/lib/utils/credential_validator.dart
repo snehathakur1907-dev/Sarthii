@@ -5,16 +5,21 @@ enum CredentialIssue {
   nameMissing,
   identifierMissing,
   identifierInvalid,
+  emailMissing,
+  emailInvalid,
+  mobileMissing,
+  mobileInvalid,
   passwordMissing,
   passwordTooShort,
+  passwordMismatch,
   codeMissing,
 }
 
 /// Client-side checks only; the server remains responsible for real
 /// validation.
 abstract final class CredentialValidator {
-  /// Backend Phase 4 contract: count Unicode characters, minimum 15.
-  static const minimumPasswordLength = 15;
+  /// Backend contract: count Unicode characters, minimum 8 (DECISIONS.md).
+  static const minimumPasswordLength = 8;
 
   static CredentialIssue? checkName(String value) =>
       value.trim().isEmpty ? CredentialIssue.nameMissing : null;
@@ -26,6 +31,29 @@ abstract final class CredentialValidator {
         ? CredentialIssue.identifierInvalid
         : null;
   }
+
+  /// Registration email: must be an email, not a mobile number.
+  static CredentialIssue? checkEmail(String value) {
+    if (value.trim().isEmpty) return CredentialIssue.emailMissing;
+    return IdentifierNormalizer.normalize(value) is EmailIdentifier
+        ? null
+        : CredentialIssue.emailInvalid;
+  }
+
+  /// Registration mobile: must be a mobile number the API accepts.
+  static CredentialIssue? checkMobile(String value) {
+    if (value.trim().isEmpty) return CredentialIssue.mobileMissing;
+    return !value.contains('@') &&
+            IdentifierNormalizer.normalize(value) is MobileIdentifier
+        ? null
+        : CredentialIssue.mobileInvalid;
+  }
+
+  /// The second password field must repeat the first exactly.
+  static CredentialIssue? checkConfirmPassword(
+    String password,
+    String confirm,
+  ) => password == confirm ? null : CredentialIssue.passwordMismatch;
 
   /// For signing in: any existing password is accepted as typed.
   static CredentialIssue? checkPassword(String value) =>
