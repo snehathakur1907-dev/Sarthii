@@ -1,5 +1,6 @@
 import '../models/caretaker_alert.dart';
 import '../services/alert_service.dart';
+import '../services/account_link_service.dart';
 import '../services/linked_traveller_service.dart';
 import 'link_check.dart';
 
@@ -59,6 +60,10 @@ class MockAlertService implements AlertService {
     return const AlertNotFound();
   }
 
+  @override
+  Future<ContactResult> contactForAlert({required String alertId}) async =>
+      const ContactNoNumber();
+
   int _nextId = 1;
 
   @override
@@ -66,6 +71,7 @@ class MockAlertService implements AlertService {
     required String travellerId,
     required AlertKind kind,
     String? lastStep,
+    bool shareContact = false,
   }) async {
     final alert = CaretakerAlert(
       id: 'alert-${_nextId++}',
