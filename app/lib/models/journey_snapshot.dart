@@ -1,3 +1,6 @@
+import 'saved_place.dart';
+import 'travel_route.dart';
+
 /// Where a shared journey stands, as the traveller reported it.
 enum JourneyStatus {
   active,
@@ -29,6 +32,9 @@ class JourneySnapshot {
     required this.currentStep,
     required this.updatedAt,
     this.status = JourneyStatus.active,
+    this.geometry = const [],
+    this.stepPositions = const [],
+    this.navigationMode = JourneyNavigationMode.realGps,
   });
 
   final String id;
@@ -42,6 +48,9 @@ class JourneySnapshot {
   final int currentStep;
   final DateTime updatedAt;
   final JourneyStatus status;
+  final List<GeoPoint> geometry;
+  final List<GeoPoint?> stepPositions;
+  final JourneyNavigationMode navigationMode;
 
   /// After this long without an update, the snapshot may be out of date.
   static const staleAfter = Duration(minutes: 10);

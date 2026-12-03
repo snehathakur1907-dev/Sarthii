@@ -49,7 +49,8 @@ class RequestToClose {
 
 /// Carried to C10 only after the alert service confirmed the alert is seen.
 class AlertSeenOutcome {
-  const AlertSeenOutcome(this.travellerName);
+  const AlertSeenOutcome(this.travellerName, this.alertId);
 
   final String travellerName;
+  final String alertId;
 }

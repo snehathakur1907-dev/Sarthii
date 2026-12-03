@@ -1,7 +1,9 @@
 import 'saved_place.dart';
 
 /// The kinds of route J01 offers (Figma: Easiest, Fastest, Less walking).
-enum RouteKind { easiest, fastest, lessWalking }
+enum RouteKind { easiest, fastest, lessWalking, walking, walkingBus }
+
+enum JourneyNavigationMode { realGps, simulation }
 
 /// What one journey step asks the traveller to do. A complete route walks
 /// to a stop, boards, may ride and change buses, gets off (repeated for each
@@ -24,10 +26,15 @@ enum StepKind {
 /// text comes from route data (verified routes later); the app never makes
 /// up directions.
 class JourneyStep {
-  const JourneyStep({required this.kind, required this.instruction});
+  const JourneyStep({
+    required this.kind,
+    required this.instruction,
+    this.position,
+  });
 
   final StepKind kind;
   final String instruction;
+  final GeoPoint? position;
 }
 
 /// Why a route cannot be started.
@@ -59,6 +66,8 @@ class TravelRoute {
     this.transferCount,
     this.walkMinutes,
     this.isPractice = false,
+    this.geometry = const [],
+    this.originMode = PlaceOriginMode.savedPlace,
   });
 
   final String id;
@@ -72,6 +81,8 @@ class TravelRoute {
 
   /// Practice data, not real directions; screens say so.
   final bool isPractice;
+  final List<GeoPoint> geometry;
+  final PlaceOriginMode originMode;
 
   /// Problems that stop this route from being started, in order.
   List<RouteIssue> get issues {
@@ -116,6 +127,7 @@ class JourneyPlan {
     required this.place,
     required this.route,
     required this.destinationName,
+    this.navigationMode = JourneyNavigationMode.realGps,
   });
 
   final SavedPlace place;
@@ -124,6 +136,7 @@ class JourneyPlan {
   /// The place's name as the traveller saw it when starting, kept in the
   /// journey updates and trip record.
   final String destinationName;
+  final JourneyNavigationMode navigationMode;
 
   /// Practice journeys are made up; they are never saved as trips or sent
   /// to a caretaker (FD39).
