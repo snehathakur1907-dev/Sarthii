@@ -239,7 +239,7 @@ void main() {
       go(tester, AppRoutePaths.travellerSharingSettings);
       await tester.pumpAndSettle();
       expect(find.textContaining('Linking makes someone'), findsOneWidget);
-      expect(find.textContaining('cannot see where you are'), findsOneWidget);
+      expect(find.textContaining('live GPS location'), findsOneWidget);
       expect(
         find.textContaining('Practice trips are never shared'),
         findsOneWidget,

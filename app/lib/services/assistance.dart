@@ -40,6 +40,7 @@ Future<HelpRequestResult> requestHelp({
       travellerId: travellerId,
       kind: kind,
       lastStep: lastStep,
+      shareContact: true,
     );
     return const HelpRequestSent();
   } on Exception {

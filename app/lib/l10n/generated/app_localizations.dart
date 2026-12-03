@@ -536,6 +536,66 @@ abstract class AppLocalizations {
   /// **'Enter email or mobile'**
   String get identifierHint;
 
+  /// Email field label on T04/C02.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// Email field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get emailHint;
+
+  /// Mobile field label on T04/C02.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileLabel;
+
+  /// Mobile field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example 98XXXXXXXX'**
+  String get mobileHint;
+
+  /// Second password field on T04/C02.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// Email field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email.'**
+  String get emailMissing;
+
+  /// Email is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your email.'**
+  String get emailInvalid;
+
+  /// Mobile field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your mobile number.'**
+  String get mobileMissing;
+
+  /// Mobile number is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your mobile number.'**
+  String get mobileInvalid;
+
+  /// Confirm password does not match.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are not the same.'**
+  String get passwordMismatch;
+
   /// Password field label.
   ///
   /// In en, this message translates to:
@@ -647,7 +707,7 @@ abstract class AppLocalizations {
   /// Supporting text on T04/C02.
   ///
   /// In en, this message translates to:
-  /// **'Enter your name, email or mobile, and a password.'**
+  /// **'Enter your name, email, mobile number and a password.'**
   String get registerIntro;
 
   /// Name field label.
@@ -659,7 +719,7 @@ abstract class AppLocalizations {
   /// Hint under a new password field.
   ///
   /// In en, this message translates to:
-  /// **'Use a memorable passphrase with at least {count} characters. A few unrelated words can be easier to remember.'**
+  /// **'Use at least {count} characters.'**
   String passwordRule(String count);
 
   /// Moves to the next step.
@@ -704,11 +764,17 @@ abstract class AppLocalizations {
   /// **'Name: {name}'**
   String reviewName(String name);
 
-  /// Identifier line on T05.
+  /// Email on T05.
   ///
   /// In en, this message translates to:
-  /// **'Email or mobile: {value}'**
-  String reviewIdentifier(String value);
+  /// **'Email: {value}'**
+  String reviewEmail(String value);
+
+  /// Mobile number on T05.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile: {value}'**
+  String reviewMobile(String value);
 
   /// Password line on T05; the password is never shown.
   ///
@@ -733,6 +799,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account could not be created right now. Please try again later.'**
   String get registerUnavailable;
+
+  /// The backend rejected registration fields rather than being unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details were not accepted. Choose Edit details and check your email, mobile number and password.'**
+  String get registerInvalidDetails;
 
   /// Registration confirmation title.
   ///
@@ -1652,6 +1724,18 @@ abstract class AppLocalizations {
   /// **'There is a new alert.'**
   String get newAlertNotice;
 
+  /// C06 status-card progress message while alerts load independently.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking alerts…'**
+  String get alertsLoading;
+
+  /// C06 notice when alerts fail but journey status remains available.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are not available right now. Journey information is still shown.'**
+  String get alertsUnavailableJourneyStillShown;
+
   /// Journey, alerts or history after the link was removed.
   ///
   /// In en, this message translates to:
@@ -2015,7 +2099,7 @@ abstract class AppLocalizations {
   /// T10 list item.
   ///
   /// In en, this message translates to:
-  /// **'see your journey steps while you travel'**
+  /// **'see your journey steps and live GPS location while you travel'**
   String get shareJourney;
 
   /// T10 list item.
@@ -2027,7 +2111,7 @@ abstract class AppLocalizations {
   /// T10: what is not shared.
   ///
   /// In en, this message translates to:
-  /// **'{name} cannot see your password. Your exact location is not shared.'**
+  /// **'{name} cannot see your password. Location is shared only during journeys you choose to share.'**
   String shareNot(String name);
 
   /// T10: unlinking is not built yet.
@@ -2639,13 +2723,13 @@ abstract class AppLocalizations {
   /// Sharing screen explanation.
   ///
   /// In en, this message translates to:
-  /// **'While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.'**
+  /// **'While sharing is on, your linked caretakers can see your live GPS location, confirmed step, and when you pause, report a delay, end or arrive. Turn sharing off at any time to stop location updates.'**
   String get sharingExplain;
 
   /// Sharing on (Figma 1:1760).
   ///
   /// In en, this message translates to:
-  /// **'Sharing is on. Your caretakers can see your journey steps.'**
+  /// **'Sharing is on. Your caretakers can see your journey steps and live GPS location.'**
   String get sharingOnStatus;
 
   /// Sharing off (Figma 1:1796).
@@ -2729,13 +2813,13 @@ abstract class AppLocalizations {
   /// C08: progress is traveller-confirmed.
   ///
   /// In en, this message translates to:
-  /// **'Steps are marked when {name} taps them. Sarthi does not track location.'**
+  /// **'Steps are marked only when {name} taps them. GPS location never advances a step.'**
   String journeyConfirmedNote(String name);
 
   /// J02: sharing status before starting (FD40).
   ///
   /// In en, this message translates to:
-  /// **'Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.'**
+  /// **'Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.'**
   String get sharingBeforeStartOn;
 
   /// H02 title (Figma 1:1269).
@@ -2857,6 +2941,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your current step will be included.'**
   String get stepIncludedNote;
+
+  /// Explicit, time-limited contact consent for an assistance alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending lets linked caretakers use your saved mobile number to call you about this request for 24 hours. If you have no saved number, they cannot call.'**
+  String get alertContactConsentNote;
 
   /// Help request failed.
   ///
@@ -3002,6 +3092,12 @@ abstract class AppLocalizations {
   /// **'{name} has no phone number in Sarthi, so they cannot be called from here.'**
   String callNoNumber(String name);
 
+  /// Honest call-screen state when alert-scoped contact lookup fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact information could not be checked. Please try again.'**
+  String get callContactUnavailable;
+
   /// Call screen in practice mode.
   ///
   /// In en, this message translates to:
@@ -3125,7 +3221,7 @@ abstract class AppLocalizations {
   /// Sharing setting explanation.
   ///
   /// In en, this message translates to:
-  /// **'Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.'**
+  /// **'Linking makes someone your caretaker. This setting decides whether new trips share confirmed steps, journey status and live GPS location. You can stop sharing at any time during a trip. Practice trips are never shared.'**
   String get sharingDefaultExplain;
 
   /// Sharing setting on.
@@ -3409,6 +3505,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The traveller will no longer see this request. You can ask again with a new code.'**
   String get cancelLinkRequestMessage;
+
+  /// No description provided for @liveLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location'**
+  String get liveLocationTitle;
+
+  /// No description provided for @trackingActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live tracking is connected'**
+  String get trackingActive;
+
+  /// No description provided for @trackingStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to live tracking'**
+  String get trackingStarting;
+
+  /// No description provided for @trackingDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. Trying again.'**
+  String get trackingDisconnected;
+
+  /// No description provided for @trackingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS location is unavailable'**
+  String get trackingUnavailable;
+
+  /// No description provided for @trackingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location sharing is off'**
+  String get trackingOff;
+
+  /// No description provided for @travellerGpsConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting live GPS sharing. No location has been delivered yet.'**
+  String get travellerGpsConnecting;
+
+  /// No description provided for @travellerGpsSharingActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS location sharing is active.'**
+  String get travellerGpsSharingActive;
+
+  /// No description provided for @travellerGpsPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS cannot start because location permission was denied. Allow location access in your phone settings.'**
+  String get travellerGpsPermissionDenied;
+
+  /// No description provided for @travellerGpsServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS cannot start because your phone\'s location service is unavailable.'**
+  String get travellerGpsServiceUnavailable;
+
+  /// No description provided for @travellerGpsConnectionLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS is not reaching your caretakers because its connection was lost. Reconnecting now.'**
+  String get travellerGpsConnectionLost;
+
+  /// No description provided for @travellerGpsUpdateRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest GPS location was not accepted by the server. Live location is not being delivered.'**
+  String get travellerGpsUpdateRejected;
+
+  /// No description provided for @noLiveLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No GPS location has been received yet.'**
+  String get noLiveLocation;
+
+  /// No description provided for @liveLocationStale.
+  ///
+  /// In en, this message translates to:
+  /// **'This location is old. The traveller may be offline.'**
+  String get liveLocationStale;
+
+  /// No description provided for @liveLocationUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last location update: {time}'**
+  String liveLocationUpdated(String time);
+
+  /// No description provided for @mapMarkerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s latest GPS location'**
+  String mapMarkerLabel(String name);
+
+  /// No description provided for @openStreetMapAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenStreetMap contributors'**
+  String get openStreetMapAttribution;
+
+  /// No description provided for @trackingNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SARTHI journey sharing'**
+  String get trackingNotificationTitle;
+
+  /// No description provided for @trackingNotificationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your live location is shared with linked caretakers.'**
+  String get trackingNotificationText;
+
+  /// No description provided for @trackingNotificationChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey location sharing'**
+  String get trackingNotificationChannel;
+
+  /// No description provided for @journeySyncOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online. Your journey progress is saved.'**
+  String get journeySyncOnline;
+
+  /// No description provided for @journeySyncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. You can keep following the saved steps. Progress will send later, but HELP alerts and live location cannot reach your caretakers now.'**
+  String get journeySyncOffline;
+
+  /// No description provided for @journeySyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Back online. Sending your saved journey progress in order.'**
+  String get journeySyncing;
+
+  /// No description provided for @journeySyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is safe on this phone, but it could not be sent. Try again when the connection is ready.'**
+  String get journeySyncFailed;
+
+  /// No description provided for @journeySyncConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is safe on this phone, but it does not match the journey on the server. Do not start another trip; try again or ask a trusted person for help.'**
+  String get journeySyncConflict;
+
+  /// No description provided for @journeySyncSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is safe on this phone, but your session ended. Sign in again before it can be sent.'**
+  String get journeySyncSessionExpired;
+
+  /// No description provided for @retrySyncAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Try sending progress again'**
+  String get retrySyncAction;
+
+  /// No description provided for @offlineHelpUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. HELP requests and live location cannot reach your caretakers. You can still call with the phone app if a number is available.'**
+  String get offlineHelpUnavailable;
+
+  /// No description provided for @placeWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get placeWork;
+
+  /// No description provided for @routeKindWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking'**
+  String get routeKindWalking;
+
+  /// No description provided for @routeKindWalkingBus.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking + Bus'**
+  String get routeKindWalkingBus;
+
+  /// No description provided for @destinationLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination on map'**
+  String get destinationLocationTitle;
+
+  /// No description provided for @moveMapPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map, then place the pin at the exact point.'**
+  String get moveMapPinHint;
+
+  /// No description provided for @placePinAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Place pin here'**
+  String get placePinAction;
+
+  /// No description provided for @startingPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting point'**
+  String get startingPointTitle;
+
+  /// No description provided for @savedStartingPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved place'**
+  String get savedStartingPoint;
+
+  /// No description provided for @mapStartingPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a starting point on the map'**
+  String get mapStartingPoint;
+
+  /// No description provided for @travellerCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller\'s current location'**
+  String get travellerCurrentLocation;
+
+  /// No description provided for @currentLocationExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The Traveller\'s GPS position is resolved when navigation starts, after permission is granted.'**
+  String get currentLocationExplain;
+
+  /// No description provided for @routeTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route type'**
+  String get routeTypeTitle;
+
+  /// No description provided for @boardingPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus boarding point'**
+  String get boardingPointTitle;
+
+  /// No description provided for @exitPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus exit point'**
+  String get exitPointTitle;
+
+  /// No description provided for @routePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview instructions'**
+  String get routePreviewTitle;
+
+  /// No description provided for @routePreviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking directions could not be generated. Check the points and try again.'**
+  String get routePreviewFailed;
+
+  /// No description provided for @realGpsMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Real GPS navigation'**
+  String get realGpsMode;
+
+  /// No description provided for @simulationMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation simulation'**
+  String get simulationMode;
+
+  /// No description provided for @chooseNavigationMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose navigation mode'**
+  String get chooseNavigationMode;
+
+  /// No description provided for @simulationNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation uses configured waypoints. It is not the Traveller\'s actual location.'**
+  String get simulationNotice;
+
+  /// No description provided for @liveGpsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS'**
+  String get liveGpsLabel;
+
+  /// No description provided for @simulationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation'**
+  String get simulationLabel;
+
+  /// No description provided for @routeProgressLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Light route: completed. Dark route: remaining.'**
+  String get routeProgressLegend;
+
+  /// No description provided for @confirmedProgressMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Last confirmed journey waypoint'**
+  String get confirmedProgressMarker;
+
+  /// No description provided for @currentLocationNeedsRealGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller\'s current location requires Real GPS navigation.'**
+  String get currentLocationNeedsRealGps;
 }
 
 class _AppLocalizationsDelegate

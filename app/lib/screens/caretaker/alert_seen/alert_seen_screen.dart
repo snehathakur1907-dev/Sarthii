@@ -35,7 +35,9 @@ class AlertSeenScreen extends StatelessWidget {
             key: const Key('alert-seen-call'),
             label: l10n.callTravellerAction(outcome.travellerName),
             icon: Icons.phone_outlined,
-            onPressed: () => context.push(AppRoutePaths.caretakerCall),
+            onPressed: () => context.push(
+              AppRoutePaths.caretakerCallForAlert(outcome.alertId),
+            ),
           ),
           SarthiButton(
             key: const Key('back-to-alerts'),

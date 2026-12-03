@@ -47,17 +47,23 @@ class MockAuthService implements AuthService {
   Future<RegisterResult> register({
     required UserRole role,
     required String name,
-    required String identifier,
+    required String email,
+    required String mobile,
     required String password,
   }) async {
-    final key = _key(role, identifier);
-    if (_accounts.containsKey(key)) return const RegisterDuplicate();
-    _accounts[key] = MockAccount(
+    // Either the email or the mobile number signs in to the same account.
+    final emailKey = _key(role, email);
+    final mobileKey = _key(role, mobile);
+    if (_accounts.containsKey(emailKey) || _accounts.containsKey(mobileKey)) {
+      return const RegisterDuplicate();
+    }
+    _accounts[emailKey] = MockAccount(
       role: role,
-      identifier: identifier,
+      identifier: email,
       password: password,
       name: name.trim(),
     );
+    _accounts[mobileKey] = _accounts[emailKey]!;
     return const RegisterSuccess();
   }
 

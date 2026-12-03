@@ -87,7 +87,7 @@ class _AlertDetailScreenState extends State<AlertDetailScreen> {
     if (result is AlertAcknowledged) {
       context.go(
         AppRoutePaths.caretakerAlertSeen,
-        extra: AlertSeenOutcome(scope.traveller.name),
+        extra: AlertSeenOutcome(scope.traveller.name, widget.alertId),
       );
       return;
     }
@@ -230,7 +230,9 @@ class _AlertDetailScreenState extends State<AlertDetailScreen> {
               key: const Key('alert-call'),
               label: l10n.callTravellerAction(name),
               icon: Icons.phone_outlined,
-              onPressed: () => context.push(AppRoutePaths.caretakerCall),
+              onPressed: () => context.push(
+                AppRoutePaths.caretakerCallForAlert(widget.alertId),
+              ),
             ),
             if (alert.isOpen)
               SarthiButton(

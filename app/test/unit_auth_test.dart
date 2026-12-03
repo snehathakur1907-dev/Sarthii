@@ -67,22 +67,69 @@ void main() {
     );
   });
 
-  test('new passwords need at least 15 characters', () {
+  test('new passwords need at least 8 characters', () {
     expect(
       CredentialValidator.checkNewPassword(''),
       CredentialIssue.passwordMissing,
     );
     expect(
-      CredentialValidator.checkNewPassword('12345678901234'),
+      CredentialValidator.checkNewPassword('1234567'),
       CredentialIssue.passwordTooShort,
     );
-    expect(CredentialValidator.checkNewPassword('123456789012345'), isNull);
+    expect(CredentialValidator.checkNewPassword('12345678'), isNull);
+    // Characters are counted, not bytes.
     expect(
-      CredentialValidator.checkNewPassword('😀😀😀😀😀😀😀😀'),
+      CredentialValidator.checkNewPassword('😀😀😀😀😀😀😀'),
       CredentialIssue.passwordTooShort,
+    );
+    expect(CredentialValidator.checkNewPassword('😀😀😀😀😀😀😀😀'), isNull);
+    expect(
+      CredentialValidator.checkConfirmPassword('12345678', '12345679'),
+      CredentialIssue.passwordMismatch,
+    );
+    expect(
+      CredentialValidator.checkConfirmPassword('12345678', '12345678'),
+      isNull,
     );
     expect(CredentialValidator.checkName('  '), CredentialIssue.nameMissing);
     expect(CredentialValidator.checkCode(' '), CredentialIssue.codeMissing);
+  });
+
+  test('registration email and mobile are checked separately', () {
+    expect(CredentialValidator.checkEmail(''), CredentialIssue.emailMissing);
+    expect(
+      CredentialValidator.checkEmail('9800001234'),
+      CredentialIssue.emailInvalid,
+    );
+    expect(CredentialValidator.checkEmail('me@example.com'), isNull);
+    expect(CredentialValidator.checkMobile(''), CredentialIssue.mobileMissing);
+    expect(
+      CredentialValidator.checkMobile('me@example.com'),
+      CredentialIssue.mobileInvalid,
+    );
+    expect(CredentialValidator.checkMobile('98 0000 1234'), isNull);
+    for (final valid in [
+      '9600000000',
+      '9720000000',
+      '9740000000',
+      '9820000000',
+      '9840000000',
+      '9880000000',
+    ]) {
+      expect(CredentialValidator.checkMobile(valid), isNull, reason: valid);
+    }
+    for (final invalid in [
+      '9300000000',
+      '9730000000',
+      '9830000000',
+      '9898000000',
+    ]) {
+      expect(
+        CredentialValidator.checkMobile(invalid),
+        CredentialIssue.mobileInvalid,
+        reason: invalid,
+      );
+    }
   });
 
   test('review hides the middle of a mobile number only', () {
@@ -96,14 +143,35 @@ void main() {
 
   test('mock registration enables sign in and rejects duplicates', () async {
     final auth = MockAuthService();
-    Future<RegisterResult> register(String id) => auth.register(
-      role: UserRole.traveller,
-      name: 'Test Person',
-      identifier: id,
-      password: 'long enough',
+    Future<RegisterResult> register(String email, String mobile) =>
+        auth.register(
+          role: UserRole.traveller,
+          name: 'Test Person',
+          email: email,
+          mobile: mobile,
+          password: 'long enough',
+        );
+    expect(
+      await register('Me@Example.com', '9800001234'),
+      isA<RegisterSuccess>(),
     );
-    expect(await register('Me@Example.com'), isA<RegisterSuccess>());
-    expect(await register('me@example.com'), isA<RegisterDuplicate>());
+    expect(
+      await register('me@example.com', '9800009999'),
+      isA<RegisterDuplicate>(),
+    );
+    expect(
+      await register('other@example.com', '9800001234'),
+      isA<RegisterDuplicate>(),
+    );
+    // The mobile number signs in to the same account.
+    expect(
+      await auth.signIn(
+        role: UserRole.traveller,
+        identifier: '9800001234',
+        password: 'long enough',
+      ),
+      isA<SignInSuccess>(),
+    );
     expect(
       await auth.signIn(
         role: UserRole.traveller,

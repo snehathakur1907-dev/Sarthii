@@ -19,6 +19,7 @@ abstract interface class JourneyMonitorService {
   Future<JourneySnapshot?> currentJourney({
     required String caretakerId,
     required String travellerId,
+    String? journeyId,
   });
 
   /// The traveller's latest journey state (replaces the previous one).

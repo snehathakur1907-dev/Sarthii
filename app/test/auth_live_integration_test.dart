@@ -38,7 +38,8 @@ void main() {
       await service.register(
         role: UserRole.traveller,
         name: 'Flutter Integration Traveller',
-        identifier: email,
+        email: email,
+        mobile: '98${'$stamp'.substring('$stamp'.length - 8)}',
         password: passphrase,
       ),
       isA<RegisterSuccess>(),

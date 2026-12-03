@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +11,7 @@ import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/places_service.dart';
+import '../../../services/realtime_sync_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/place_labels.dart';
@@ -33,11 +36,34 @@ class TravellerHomeScreen extends StatefulWidget {
 
 class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
   Future<List<SavedPlace>>? _places;
+  StreamSubscription<String>? _destinationUpdates;
+  String? _watchedTravellerId;
+  RealtimeSyncService? _realtime;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _places ??= _load();
+    final travellerId = context.read<SessionState>().account?.id;
+    if (travellerId != null && _watchedTravellerId != travellerId) {
+      _watchedTravellerId = travellerId;
+      final realtime = _realtime = context.read<RealtimeSyncService>();
+      _destinationUpdates?.cancel();
+      _destinationUpdates = realtime.destinationChanges.listen((changedId) {
+        if (mounted && changedId == _watchedTravellerId) _retry();
+      });
+      unawaited(realtime.watchDestinations(travellerId));
+    }
+  }
+
+  @override
+  void dispose() {
+    _destinationUpdates?.cancel();
+    final travellerId = _watchedTravellerId;
+    if (travellerId != null) {
+      unawaited(_realtime!.stopWatchingDestinations(travellerId));
+    }
+    super.dispose();
   }
 
   Future<List<SavedPlace>> _load() {

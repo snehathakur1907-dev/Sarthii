@@ -142,6 +142,11 @@ final class ContactNoNumber extends ContactResult {
   const ContactNoNumber();
 }
 
+/// Contact permission or availability could not be checked right now.
+final class ContactUnavailable extends ContactResult {
+  const ContactUnavailable();
+}
+
 /// No active link with that person (never linked, or unlinked).
 final class ContactNotLinked extends ContactResult {
   const ContactNotLinked();

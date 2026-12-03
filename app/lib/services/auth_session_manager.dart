@@ -50,17 +50,21 @@ class AuthSessionManager {
 
   AuthTokens? _tokens;
   Future<AuthTokens?>? _refreshing;
+  String? _lastEndedUserId;
 
   AuthTokens? get tokens => _tokens;
   bool get hasSession => _tokens != null;
+  String? get lastEndedUserId => _lastEndedUserId;
 
-  /// Reads a stored session after the app restarts. The caller must then
-  /// confirm it with `GET /api/auth/me` before showing account data.
+  /// Reads a stored session after the app restarts. The caller confirms it
+  /// with `GET /api/auth/me`, or may expose only the matching locally cached
+  /// account while a still-valid refresh session is temporarily offline.
   Future<AuthTokens?> restore() async {
     final stored = await _store.readSession();
     if (stored == null) return null;
     if (stored.refreshExpired(_clock())) {
-      await _store.deleteSession();
+      _tokens = stored;
+      await _end(SessionEndReason.expired);
       return null;
     }
     return _tokens = stored;
@@ -104,6 +108,7 @@ class AuthSessionManager {
   /// phone), then delete them from secure storage.
   Future<void> signOut({SessionRevoker? revoke}) async {
     final tokens = _tokens;
+    _lastEndedUserId = tokens?.userId;
     _tokens = null;
     if (tokens != null && revoke != null) {
       try {
@@ -146,6 +151,7 @@ class AuthSessionManager {
 
   Future<void> _end(SessionEndReason reason) async {
     if (_tokens == null) return;
+    _lastEndedUserId = _tokens!.userId;
     _tokens = null;
     await _store.deleteSession();
     onEnded?.call(reason);

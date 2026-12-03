@@ -18,12 +18,19 @@ Finder field(String key) =>
 Future<void> fillRegistration(
   WidgetTester tester, {
   String name = 'Test Person',
-  String identifier = '9800005678',
+  String email = 'test@example.com',
+  String mobile = '9800005678',
   String password = 'long enough passphrase',
+  String? confirm,
 }) async {
   await tester.enterText(field('register-name'), name);
-  await tester.enterText(field('register-identifier'), identifier);
+  await tester.enterText(field('register-email'), email);
+  await tester.enterText(field('register-mobile'), mobile);
   await tester.enterText(field('register-password'), password);
+  await tester.enterText(
+    field('register-confirm-password'),
+    confirm ?? password,
+  );
 }
 
 void main() {
@@ -58,16 +65,43 @@ void main() {
     );
     await tapVisible(tester, find.byKey(const Key('register-continue')));
     expect(find.text('Please enter your name.'), findsOneWidget);
-    expect(
-      find.text('Please enter your email or mobile number.'),
-      findsOneWidget,
-    );
+    expect(find.text('Please enter your email.'), findsOneWidget);
+    expect(find.text('Please enter your mobile number.'), findsOneWidget);
     expect(find.text('Please enter your password.'), findsOneWidget);
 
     await fillRegistration(tester, password: 'short');
     await tapVisible(tester, find.byKey(const Key('register-continue')));
-    expect(find.text('Please use at least 15 characters.'), findsOneWidget);
+    expect(find.text('Please use at least 8 characters.'), findsOneWidget);
     expect(find.byType(RegisterScreen), findsOneWidget);
+
+    // An email in the mobile field and a different second password.
+    await fillRegistration(
+      tester,
+      mobile: 'me@example.com',
+      password: 'eight ch',
+      confirm: 'eight cx',
+    );
+    await tapVisible(tester, find.byKey(const Key('register-continue')));
+    expect(find.text('Please check your mobile number.'), findsOneWidget);
+    expect(find.text('The two passwords are not the same.'), findsOneWidget);
+    expect(find.byType(RegisterScreen), findsOneWidget);
+  });
+
+  testWidgets('Caretaker registration rejects unallocated Nepal prefixes', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      AppRoutePaths.auth(UserRole.caretaker, AuthStep.register),
+    );
+    await fillRegistration(tester, mobile: '9898000000');
+    await tapVisible(tester, find.byKey(const Key('register-continue')));
+    expect(find.text('Please check your mobile number.'), findsOneWidget);
+    expect(find.text('Check your details'), findsNothing);
+
+    await tester.enterText(field('register-mobile'), '9800000000');
+    await tapVisible(tester, find.byKey(const Key('register-continue')));
+    expect(find.text('Check your details'), findsOneWidget);
   });
 
   testWidgets('register, review, edit, create, then sign in with the mock', (
@@ -81,7 +115,8 @@ void main() {
 
     expect(find.text('Check your details'), findsOneWidget);
     expect(find.text('Name: Test Person'), findsOneWidget);
-    expect(find.text('Email or mobile: 98••••5678'), findsOneWidget);
+    expect(find.text('Email: test@example.com'), findsOneWidget);
+    expect(find.text('Mobile: 98••••5678'), findsOneWidget);
     expect(find.text('Password: ••••••••'), findsOneWidget);
     expect(find.textContaining('long enough passphrase'), findsNothing);
 
@@ -120,7 +155,7 @@ void main() {
       AppRoutePaths.auth(UserRole.caretaker, AuthStep.register),
       authService: auth,
     );
-    await fillRegistration(tester, identifier: 'CARER@example.com');
+    await fillRegistration(tester, email: 'CARER@example.com');
     await tapVisible(tester, find.byKey(const Key('register-continue')));
     await tapVisible(tester, find.byKey(const Key('register-create')));
     expect(
@@ -130,7 +165,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('Email or mobile: CARER@example.com'), findsOneWidget);
+    expect(find.text('Email: CARER@example.com'), findsOneWidget);
   });
 
   testWidgets('registration unavailable is shown calmly in Nepali', (
@@ -152,6 +187,29 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'backend field rejection is distinct from an unavailable service',
+    (tester) async {
+      await pumpApp(
+        tester,
+        AppRoutePaths.auth(UserRole.caretaker, AuthStep.register),
+        authService: FakeAuthService()
+          ..registerResult = const RegisterInvalidDetails(),
+      );
+      await fillRegistration(tester, mobile: '9800000000');
+      await tapVisible(tester, find.byKey(const Key('register-continue')));
+      await tapVisible(tester, find.byKey(const Key('register-create')));
+      expect(
+        find.textContaining('Some details were not accepted.'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('could not be created right now'),
+        findsNothing,
+      );
+    },
+  );
 
   testWidgets('review opened without details returns to the form', (
     tester,

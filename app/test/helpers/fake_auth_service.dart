@@ -29,10 +29,11 @@ class FakeAuthService implements AuthService {
   Future<RegisterResult> register({
     required UserRole role,
     required String name,
-    required String identifier,
+    required String email,
+    required String mobile,
     required String password,
   }) async {
-    calls.add('register:${role.name}:$name:$identifier');
+    calls.add('register:${role.name}:$name:$email:$mobile');
     return registerResult;
   }
 

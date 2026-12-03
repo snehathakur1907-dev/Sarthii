@@ -1,4 +1,5 @@
 import '../models/caretaker_alert.dart';
+import 'account_link_service.dart';
 
 /// Thrown when a caretaker asks about a traveller not linked to them.
 class AlertsAccessDeniedException implements Exception {
@@ -42,7 +43,8 @@ final class AlertAckUnavailable extends AlertAckResult {
 /// traveller's app (HELP in 3H, late alerts in 3G); the caretaker can only
 /// read them and mark them as seen. Acknowledging records that the
 /// caretaker saw it; it does not by itself tell the traveller. The link is
-/// checked on every call. No endpoints are assumed here.
+/// checked on every call. Backend mode implements this through the Phase 9
+/// REST and Socket.IO contract; prototype mode remains in memory.
 abstract interface class AlertService {
   /// Newest first.
   Future<List<CaretakerAlert>> alerts({
@@ -55,12 +57,17 @@ abstract interface class AlertService {
     required String alertId,
   });
 
+  /// The Traveller's number only when this Caretaker is an authorized
+  /// recipient and the alert's explicit, time-limited contact consent is live.
+  Future<ContactResult> contactForAlert({required String alertId});
+
   /// An alert the traveller raised (for example "Bus is late"). It is kept
-  /// for linked caretakers to read in Sarthi; nothing is sent outside the
-  /// app until notifications exist (3H).
+  /// for linked caretakers to read in Sarthi. Realtime delivery is in-app only;
+  /// this does not send SMS, push notifications or emergency-service requests.
   Future<CaretakerAlert> raise({
     required String travellerId,
     required AlertKind kind,
     String? lastStep,
+    bool shareContact = false,
   });
 }

@@ -1,4 +1,5 @@
 import '../models/travel_route.dart';
+import '../models/saved_place.dart';
 
 /// Thrown when routes cannot be loaded (for example no connection).
 class RoutesUnavailableException implements Exception {
@@ -14,5 +15,11 @@ abstract interface class RouteService {
   Future<List<TravelRoute>> routesTo({
     required String travellerId,
     required String placeId,
+  });
+
+  Future<TravelRoute> resolveCurrentOrigin({
+    required String routeId,
+    required String placeId,
+    required GeoPoint position,
   });
 }

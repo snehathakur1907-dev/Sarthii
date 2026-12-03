@@ -14,6 +14,7 @@ class ApiAuthService implements AuthService, BackendSessionService {
   ApiAuthService(ApiClient client, SecureTokenStore store)
     : _client = client,
       _api = AuthApi(client),
+      _store = store,
       _session = AuthSessionManager(
         store: store,
         refresh: AuthApi(client).refresh,
@@ -23,7 +24,12 @@ class ApiAuthService implements AuthService, BackendSessionService {
 
   final ApiClient _client;
   final AuthApi _api;
+  final SecureTokenStore _store;
   final AuthSessionManager _session;
+
+  set onSessionEnded(void Function(SessionEndReason reason)? callback) =>
+      _session.onEnded = callback;
+  String? get lastEndedUserId => _session.lastEndedUserId;
 
   @override
   Future<SignInResult> signIn({
@@ -45,6 +51,7 @@ class ApiAuthService implements AuthService, BackendSessionService {
         return SignInWrongRole(account.role);
       }
       await _session.start(tokens);
+      await _store.saveAccount(account);
       return SignInSuccess(account);
     } on ApiFailure catch (failure) {
       if (failure.code == 'AUTHENTICATION_FAILED' ||
@@ -63,17 +70,22 @@ class ApiAuthService implements AuthService, BackendSessionService {
   Future<RegisterResult> register({
     required UserRole role,
     required String name,
-    required String identifier,
+    required String email,
+    required String mobile,
     required String password,
   }) async {
-    final normalized = IdentifierNormalizer.normalize(identifier);
-    if (normalized is InvalidIdentifier) return const RegisterUnavailable();
+    final normalizedEmail = IdentifierNormalizer.normalize(email);
+    final normalizedMobile = IdentifierNormalizer.normalize(mobile);
+    if (normalizedEmail is! EmailIdentifier ||
+        normalizedMobile is! MobileIdentifier) {
+      return const RegisterInvalidDetails();
+    }
     final body = <String, Object?>{
       'role': role.name,
       'displayName': name.trim(),
       'password': password,
-      if (normalized is EmailIdentifier) 'email': normalized.email,
-      if (normalized is MobileIdentifier) 'mobile': normalized.e164,
+      'email': normalizedEmail.email,
+      'mobile': normalizedMobile.e164,
     };
     try {
       final reply = await _api.register(body);
@@ -94,6 +106,7 @@ class ApiAuthService implements AuthService, BackendSessionService {
         'PASSWORD_COMPROMISED' => const RegisterPasswordRejected(
           RegistrationPasswordProblem.compromised,
         ),
+        'VALIDATION_ERROR' => const RegisterInvalidDetails(),
         _ => const RegisterUnavailable(),
       };
     }
@@ -110,11 +123,18 @@ class ApiAuthService implements AuthService, BackendSessionService {
         await _session.sessionRejected();
         return const NoStoredSession();
       }
+      await _store.saveAccount(account);
       return SessionRestored(account);
     } on ApiFailure catch (failure) {
       if (failure.kind == ApiErrorKind.unauthorized) {
         await _session.sessionRejected();
         return const NoStoredSession();
+      }
+      final cached = await _store.readAccount();
+      if (cached != null &&
+          cached.id == stored.userId &&
+          cached.role == stored.role) {
+        return SessionRestored(cached);
       }
       return const SessionRestoreUnavailable();
     }

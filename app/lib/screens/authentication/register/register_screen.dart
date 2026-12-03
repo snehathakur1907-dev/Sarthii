@@ -29,18 +29,24 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _name = TextEditingController();
-  final _identifier = TextEditingController();
+  final _email = TextEditingController();
+  final _mobile = TextEditingController();
   final _password = TextEditingController();
+  final _confirmPassword = TextEditingController();
   CredentialIssue? _nameIssue;
-  CredentialIssue? _identifierIssue;
+  CredentialIssue? _emailIssue;
+  CredentialIssue? _mobileIssue;
   CredentialIssue? _passwordIssue;
+  CredentialIssue? _confirmIssue;
   bool _continuing = false;
 
   @override
   void dispose() {
     _name.dispose();
-    _identifier.dispose();
+    _email.dispose();
+    _mobile.dispose();
     _password.dispose();
+    _confirmPassword.dispose();
     super.dispose();
   }
 
@@ -49,12 +55,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (_continuing) return;
     setState(() {
       _nameIssue = CredentialValidator.checkName(_name.text);
-      _identifierIssue = CredentialValidator.checkIdentifier(_identifier.text);
+      _emailIssue = CredentialValidator.checkEmail(_email.text);
+      _mobileIssue = CredentialValidator.checkMobile(_mobile.text);
       _passwordIssue = CredentialValidator.checkNewPassword(_password.text);
+      // Only compare once the first password itself is acceptable.
+      _confirmIssue = _passwordIssue == null
+          ? CredentialValidator.checkConfirmPassword(
+              _password.text,
+              _confirmPassword.text,
+            )
+          : null;
     });
     if (_nameIssue != null ||
-        _identifierIssue != null ||
-        _passwordIssue != null) {
+        _emailIssue != null ||
+        _mobileIssue != null ||
+        _passwordIssue != null ||
+        _confirmIssue != null) {
       return;
     }
     // The form stays below the review screen, so "Edit details" returns to
@@ -65,7 +81,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       extra: RegistrationDraft(
         role: widget.role,
         name: _name.text.trim(),
-        identifier: _identifier.text.trim(),
+        email: _email.text.trim(),
+        mobile: _mobile.text.trim(),
         password: _password.text,
       ),
     );
@@ -105,17 +122,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: AppSpacing.section),
             LabelledTextField(
-              key: const Key('register-identifier'),
-              label: l10n.identifierLabel,
-              hint: l10n.identifierHint,
-              controller: _identifier,
+              key: const Key('register-email'),
+              label: l10n.emailLabel,
+              hint: l10n.emailHint,
+              controller: _email,
               keyboardType: TextInputType.emailAddress,
-              autofillHints: const [
-                AutofillHints.email,
-                AutofillHints.telephoneNumber,
-              ],
+              autofillHints: const [AutofillHints.email],
               textInputAction: TextInputAction.next,
-              errorText: credentialMessage(l10n, _identifierIssue),
+              errorText: credentialMessage(l10n, _emailIssue),
+            ),
+            const SizedBox(height: AppSpacing.section),
+            LabelledTextField(
+              key: const Key('register-mobile'),
+              label: l10n.mobileLabel,
+              hint: l10n.mobileHint,
+              controller: _mobile,
+              keyboardType: TextInputType.phone,
+              autofillHints: const [AutofillHints.telephoneNumber],
+              textInputAction: TextInputAction.next,
+              errorText: credentialMessage(l10n, _mobileIssue),
             ),
             const SizedBox(height: AppSpacing.section),
             LabelledTextField(
@@ -127,9 +152,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
               controller: _password,
               isPassword: true,
               autofillHints: const [AutofillHints.newPassword],
+              textInputAction: TextInputAction.next,
+              errorText: credentialMessage(l10n, _passwordIssue),
+            ),
+            const SizedBox(height: AppSpacing.section),
+            LabelledTextField(
+              key: const Key('register-confirm-password'),
+              label: l10n.confirmPasswordLabel,
+              controller: _confirmPassword,
+              isPassword: true,
+              autofillHints: const [AutofillHints.newPassword],
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _continue(),
-              errorText: credentialMessage(l10n, _passwordIssue),
+              errorText: credentialMessage(l10n, _confirmIssue),
             ),
           ],
         ),

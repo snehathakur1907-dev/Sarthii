@@ -82,7 +82,7 @@ void main() {
 
     await tester.enterText(field('new-password'), 'short');
     await tapVisible(tester, find.byKey(const Key('new-password-continue')));
-    expect(find.text('Please use at least 15 characters.'), findsOneWidget);
+    expect(find.text('Please use at least 8 characters.'), findsOneWidget);
 
     await tester.enterText(field('new-password'), 'a new secure password');
     await tapVisible(tester, find.byKey(const Key('new-password-continue')));

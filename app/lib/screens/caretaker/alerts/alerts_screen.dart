@@ -8,6 +8,7 @@ import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/alert_service.dart';
+import '../../../services/alert_updates.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/caretaker_navigation.dart';
@@ -29,11 +30,18 @@ class AlertsScreen extends StatefulWidget {
 
 class _AlertsScreenState extends State<AlertsScreen> {
   Future<List<CaretakerAlert>>? _alerts;
+  int? _alertRevision;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _alerts ??= _load();
+    final travellerId =
+        context.read<SessionState>().selectedTraveller?.id ?? '';
+    final revision = context.watch<AlertUpdates>().revisionFor(travellerId);
+    if (_alertRevision != revision) {
+      _alertRevision = revision;
+      _alerts = _load();
+    }
   }
 
   Future<List<CaretakerAlert>> _load() {

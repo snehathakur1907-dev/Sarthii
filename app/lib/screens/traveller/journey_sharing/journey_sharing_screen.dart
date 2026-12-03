@@ -9,6 +9,7 @@ import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/caretaker_link_service.dart';
+import '../../../services/offline_journey_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../widgets/illustration_panel.dart';
@@ -58,6 +59,7 @@ class _JourneySharingScreenState extends State<JourneySharingScreen> {
       builder: (context, snapshot) {
         final linked = snapshot.data?.isNotEmpty ?? false;
         final practice = plan?.isPractice ?? false;
+        final offline = journey.syncStatus == JourneySyncStatus.offline;
         final canShare = plan != null && !practice && linked;
         return SarthiScreenLayout(
           title: l10n.sharingTitle,
@@ -68,6 +70,13 @@ class _JourneySharingScreenState extends State<JourneySharingScreen> {
                 InlineNotice(
                   key: const Key('practice-banner'),
                   message: l10n.practiceBanner,
+                ),
+                const SizedBox(height: AppSpacing.medium),
+              ],
+              if (offline && !practice) ...[
+                InlineNotice(
+                  key: const Key('offline-sharing-notice'),
+                  message: l10n.offlineHelpUnavailable,
                 ),
                 const SizedBox(height: AppSpacing.medium),
               ],
@@ -85,8 +94,10 @@ class _JourneySharingScreenState extends State<JourneySharingScreen> {
                       ? l10n.sharingPractice
                       : !linked
                       ? l10n.sharingNoCaretaker
-                      : journey.sharing
+                      : journey.sharing && !offline
                       ? l10n.sharingOnStatus
+                      : journey.sharing
+                      ? l10n.journeySyncOffline
                       : l10n.sharingOffStatus,
                   key: const Key('sharing-status'),
                   style: AppTypography.personName,

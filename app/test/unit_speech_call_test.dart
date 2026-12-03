@@ -25,6 +25,10 @@ class _FakeTts extends FlutterTts {
   }
 
   @override
+  Future<dynamic> isLanguageInstalled(String language) async =>
+      languages.contains(language);
+
+  @override
   Future<dynamic> setLanguage(String language) async =>
       calls.add('lang:$language');
 

@@ -10,6 +10,7 @@ import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/caretaker_link_service.dart';
+import '../../../services/offline_journey_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../widgets/call_caretaker_button.dart';
@@ -33,6 +34,7 @@ class HelpScreen extends StatelessWidget {
     );
     final journey = context.watch<JourneyState>();
     final practice = journey.inProgress && journey.plan!.isPractice;
+    final offline = journey.syncStatus == JourneySyncStatus.offline;
     final back = SarthiButton(
       key: const Key('help-back'),
       label: journey.inProgress ? l10n.backToStepAction : l10n.backAction,
@@ -50,8 +52,10 @@ class HelpScreen extends StatelessWidget {
       builder: (context, snapshot) {
         final caretakers = snapshot.data ?? const <LinkedCaretaker>[];
         final loading = snapshot.connectionState != ConnectionState.done;
-        final canAsk = caretakers.isNotEmpty || practice;
-        final message = loading
+        final canAsk = (!offline && caretakers.isNotEmpty) || practice;
+        final message = offline && !practice
+            ? l10n.offlineHelpUnavailable
+            : loading
             ? l10n.loadingMessage
             : caretakers.length == 1
             ? l10n.helpOneCaretaker(caretakers.single.name)

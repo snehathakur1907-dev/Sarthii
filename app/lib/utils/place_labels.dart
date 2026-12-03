@@ -10,6 +10,7 @@ String placeLabel(AppLocalizations l10n, SavedPlace place) {
   if (name != null && name.isNotEmpty) return name;
   return switch (place.kind) {
     PlaceKind.home => l10n.placeHome,
+    PlaceKind.work => l10n.placeWork,
     PlaceKind.centre => l10n.placeCentre,
     PlaceKind.market => l10n.placeMarket,
     PlaceKind.other => l10n.placeOther,
@@ -25,6 +26,7 @@ String placeKindLabel(AppLocalizations l10n, PlaceKind kind) =>
 /// Small icon for list rows; the picture cards use the kind's artwork.
 IconData placeIcon(PlaceKind kind) => switch (kind) {
   PlaceKind.home => Icons.home_outlined,
+  PlaceKind.work => Icons.work_outline,
   PlaceKind.centre => Icons.school_outlined,
   PlaceKind.market => Icons.storefront_outlined,
   PlaceKind.other => Icons.place_outlined,

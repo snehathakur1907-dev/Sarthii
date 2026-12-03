@@ -11,6 +11,8 @@ String routeKindLabel(AppLocalizations l10n, RouteKind kind) => switch (kind) {
   RouteKind.easiest => l10n.routeKindEasiest,
   RouteKind.fastest => l10n.routeKindFastest,
   RouteKind.lessWalking => l10n.routeKindLessWalking,
+  RouteKind.walking => l10n.routeKindWalking,
+  RouteKind.walkingBus => l10n.routeKindWalkingBus,
 };
 
 /// "Easiest · 35 min", or just "Easiest" when no duration is supplied.

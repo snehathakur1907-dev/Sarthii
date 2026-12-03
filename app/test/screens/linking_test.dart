@@ -130,10 +130,7 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('link-caretaker')));
     expect(find.byType(LinkCodeScreen), findsOneWidget);
     final code = shownCode(tester);
-    expect(
-      code,
-      matches(RegExp(r'^SAR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$')),
-    );
+    expect(code, matches(RegExp(r'^SAR-[0-9]{6}$')));
     expect(code, isNot('SAR-4827'));
     expect(find.textContaining('Works until $until.'), findsOneWidget);
     expect(find.byKey(const Key('link-local-only')), findsOneWidget);
@@ -221,7 +218,7 @@ void main() {
     for (final line in [
       'see and change your saved places',
       'see your finished trips',
-      'see your journey steps while you travel',
+      'see your journey steps and live GPS location while you travel',
       'get your help alerts',
     ]) {
       expect(find.text(line), findsOneWidget, reason: line);

@@ -53,13 +53,15 @@ void main() {
       final stamp = DateTime.now().microsecondsSinceEpoch;
       final travellerEmail = 'features-traveller-$stamp@example.com';
       final caretakerEmail = 'features-caretaker-$stamp@example.com';
+      final mobileDigits = '$stamp'.substring('$stamp'.length - 8);
       const password = 'calm river bus journey 2026';
 
       expect(
         await travellerAuth.register(
           role: UserRole.traveller,
           name: 'Live Traveller',
-          identifier: travellerEmail,
+          email: travellerEmail,
+          mobile: '98$mobileDigits',
           password: password,
         ),
         isA<RegisterSuccess>(),
@@ -68,7 +70,8 @@ void main() {
         await caretakerAuth.register(
           role: UserRole.caretaker,
           name: 'Live Caretaker',
-          identifier: caretakerEmail,
+          email: caretakerEmail,
+          mobile: '97$mobileDigits',
           password: password,
         ),
         isA<RegisterSuccess>(),

@@ -31,10 +31,14 @@ abstract final class IdentifierNormalizer {
   static final _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
   static final _e164 = RegExp(r'^\+[1-9][0-9]{1,14}$');
 
-  /// Approved A2 contract: Nepali mobile numbers are ten digits starting
-  /// 96, 97 or 98. Local, 977, +977 and 00977 forms are accepted; harmless
-  /// spaces, dashes and parentheses may separate digits.
-  static final _nepalMobile = RegExp(r'^9[678][0-9]{8}$');
+  /// Nepal mobile allocations accepted by the backend's libphonenumber
+  /// metadata. A broad `96/97/98` check is not enough: for example `989…`
+  /// is not currently a valid mobile prefix and the server rejects it.
+  /// Local, 977, +977 and 00977 forms are accepted; harmless separators may
+  /// appear between digits.
+  static final _nepalMobile = RegExp(
+    r'^(?:96[0-3]|97[0-2]|97[4-6]|98[0-2]|98[4-6]|988)[0-9]{7}$',
+  );
 
   static NormalizedIdentifier normalize(String raw) {
     final trimmed = raw.trim();

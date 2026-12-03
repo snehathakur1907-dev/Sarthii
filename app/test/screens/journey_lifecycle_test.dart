@@ -201,11 +201,13 @@ void main() {
     await tap(tester, 'journey-sharing');
     expect(find.text('Share your journey'), findsOneWidget);
     expect(
-      find.textContaining('They cannot see where you are.'),
+      find.textContaining('linked caretakers can see your live GPS location'),
       findsOneWidget,
     );
     expect(
-      find.text('Sharing is on. Your caretakers can see your journey steps.'),
+      find.text(
+        'Sharing is on. Your caretakers can see your journey steps and live GPS location.',
+      ),
       findsOneWidget,
     );
     await expectAccessibleGuidelines(tester);
@@ -262,7 +264,7 @@ void main() {
     expect(
       find.text(
         'Journey sharing will be on: your caretaker will see your journey '
-        'steps in Sarthi. You can turn it off during the trip.',
+        'steps and live GPS location. You can turn it off during the trip.',
       ),
       findsOneWidget,
     );
@@ -358,8 +360,8 @@ void main() {
     await tap(tester, 'view-progress');
     expect(
       find.text(
-        'Steps are marked when Asha taps them. Sarthi does not track '
-        'location.',
+        'Steps are marked only when Asha taps them. GPS location never '
+        'advances a step.',
       ),
       findsOneWidget,
     );

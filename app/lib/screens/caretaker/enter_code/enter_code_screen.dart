@@ -92,7 +92,7 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
           LabelledTextField(
             key: const Key('link-code-field'),
             label: l10n.linkCodeFieldLabel,
-            hint: 'SAR-ABCD-1234',
+            hint: 'SAR-123456',
             controller: _code,
             errorText: _error,
             textInputAction: TextInputAction.send,

@@ -13,6 +13,7 @@ import '../../../routes/app_route_names.dart';
 import '../../../services/alert_service.dart';
 import '../../../services/assistance.dart';
 import '../../../services/caretaker_link_service.dart';
+import '../../../services/offline_journey_service.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
@@ -111,6 +112,7 @@ class _AssistScreenState extends State<AssistScreen> {
     final l10n = AppLocalizations.of(context);
     final journey = context.watch<JourneyState>();
     final practice = journey.inProgress && journey.plan!.isPractice;
+    final offline = journey.syncStatus == JourneySyncStatus.offline;
     final (title, message) = switch (widget.kind) {
       AssistKind.lost => (l10n.assistLostTitle, l10n.assistLostMessage),
       AssistKind.missedStop => (
@@ -140,7 +142,7 @@ class _AssistScreenState extends State<AssistScreen> {
       builder: (context, snapshot) {
         final loaded = snapshot.connectionState == ConnectionState.done;
         final linked = snapshot.data?.isNotEmpty ?? false;
-        final canSend = practice || (loaded && linked);
+        final canSend = practice || (!offline && loaded && linked);
         return SarthiScreenLayout(
           title: title,
           autoHelp: false,
@@ -170,11 +172,25 @@ class _AssistScreenState extends State<AssistScreen> {
                 key: const Key('emergency-note'),
                 message: l10n.emergencyNote,
               ),
-              if (loaded && !linked && !practice) ...[
+              if (offline && !practice) ...[
+                const SizedBox(height: AppSpacing.medium),
+                InlineNotice(
+                  key: const Key('offline-help-unavailable'),
+                  message: l10n.offlineHelpUnavailable,
+                ),
+              ],
+              if (loaded && !linked && !practice && !offline) ...[
                 const SizedBox(height: AppSpacing.medium),
                 InlineNotice(
                   key: const Key('assist-no-caretaker'),
                   message: l10n.helpNoCaretaker,
+                ),
+              ],
+              if (canSend && !practice) ...[
+                const SizedBox(height: AppSpacing.medium),
+                InlineNotice(
+                  key: const Key('alert-contact-consent'),
+                  message: l10n.alertContactConsentNote,
                 ),
               ],
               if (canSend && journey.inProgress && !practice) ...[

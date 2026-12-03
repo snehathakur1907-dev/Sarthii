@@ -129,11 +129,11 @@ class MockAccountLinkService implements AccountLinkService {
 
   // --- Linking workflow. ---
 
-  /// Eight random characters in the backend's alphabet (D53).
+  /// Six random digits, as the backend makes them.
   String _newDigits() {
     while (true) {
       final digits = String.fromCharCodes([
-        for (var i = 0; i < 8; i++)
+        for (var i = 0; i < LinkCode.length; i++)
           LinkCode.alphabet.codeUnitAt(
             _random.nextInt(LinkCode.alphabet.length),
           ),
@@ -153,7 +153,7 @@ class MockAccountLinkService implements AccountLinkService {
     _codes.removeWhere((_, c) => c.travellerId == traveller.id);
     final digits = _newDigits();
     final code = LinkCode(
-      code: 'SAR-${digits.substring(0, 4)}-${digits.substring(4)}',
+      code: 'SAR-$digits',
       travellerId: traveller.id,
       expiresAt: _clock().add(LinkCode.lifetime),
     );

@@ -369,7 +369,7 @@ void main() {
         final transport = FakeTransport((request) {
           if (request.path == '/api/auth/register') {
             expect(request.data, containsPair('mobile', '+9779812345678'));
-            expect(request.data, isNot(contains('email')));
+            expect(request.data, containsPair('email', 'test@example.com'));
             return reply(
               201,
               authReply('registration-access', 'unused-refresh'),
@@ -388,7 +388,8 @@ void main() {
           await service.register(
             role: UserRole.traveller,
             name: ' Test Traveller ',
-            identifier: '98 1234 5678',
+            email: 'test@example.com',
+            mobile: '98 1234 5678',
             password: 'a safe test passphrase',
           ),
           isA<RegisterSuccess>(),
@@ -398,6 +399,43 @@ void main() {
           '/api/auth/register',
           '/api/auth/logout',
         ]);
+      },
+    );
+
+    test(
+      'registration validation is not reported as service downtime',
+      () async {
+        final transport = FakeTransport(
+          (_) => failure(422, 'VALIDATION_ERROR'),
+        );
+        final service = ApiAuthService(
+          ApiClient(devConfig(), adapter: transport),
+          SecureTokenStore(backend: FakeSecureStorage()),
+        );
+
+        expect(
+          await service.register(
+            role: UserRole.caretaker,
+            name: 'Test Caretaker',
+            email: 'caretaker@example.com',
+            mobile: '9898000000',
+            password: 'a safe test passphrase',
+          ),
+          isA<RegisterInvalidDetails>(),
+        );
+        expect(transport.requests, isEmpty, reason: 'rejected on the phone');
+
+        expect(
+          await service.register(
+            role: UserRole.caretaker,
+            name: 'Test Caretaker',
+            email: 'caretaker@example.com',
+            mobile: '9800000000',
+            password: 'a safe test passphrase',
+          ),
+          isA<RegisterInvalidDetails>(),
+        );
+        expect(transport.requests.single.path, '/api/auth/register');
       },
     );
 
@@ -465,6 +503,49 @@ void main() {
             entry.$1 == 401 ? isA<SignInRejected>() : isA<SignInRateLimited>(),
           );
         }
+      },
+    );
+
+    test(
+      'a valid stored session reopens its matching account offline',
+      () async {
+        final storage = FakeSecureStorage();
+        final store = SecureTokenStore(backend: storage);
+        final online = ApiAuthService(
+          ApiClient(
+            devConfig(),
+            adapter: FakeTransport((request) {
+              expect(request.path, '/api/auth/login');
+              return reply(200, authReply('access-1', 'refresh-1'));
+            }),
+          ),
+          store,
+        );
+        expect(
+          await online.signIn(
+            role: UserRole.traveller,
+            identifier: 'test@example.com',
+            password: 'a safe test passphrase',
+          ),
+          isA<SignInSuccess>(),
+        );
+
+        final offline = ApiAuthService(
+          ApiClient(
+            devConfig(),
+            adapter: FakeTransport(
+              (request) => throw DioException.connectionError(
+                requestOptions: request,
+                reason: 'offline',
+              ),
+            ),
+          ),
+          store,
+        );
+        final restored = await offline.restoreSession();
+        expect(restored, isA<SessionRestored>());
+        expect((restored as SessionRestored).account.id, '42');
+        expect(restored.account.name, 'Test Traveller');
       },
     );
   });
@@ -610,16 +691,21 @@ void main() {
     test('restore uses a stored session and drops an expired one', () async {
       final storage = FakeSecureStorage();
       final store = SecureTokenStore(backend: storage);
+      final ended = <SessionEndReason>[];
       AuthSessionManager manager(DateTime at) => AuthSessionManager(
         store: store,
         refresh: (_) => throw UnimplementedError(),
         clock: () => at,
+        onEnded: ended.add,
       );
       expect(await manager(now).restore(), isNull);
       await store.saveSession(tokens('access-1', 'refresh-1'));
       expect((await manager(now).restore())!.userId, '42');
       final later = now.add(const Duration(days: 31));
-      expect(await manager(later).restore(), isNull);
+      final expired = manager(later);
+      expect(await expired.restore(), isNull);
+      expect(ended, [SessionEndReason.expired]);
+      expect(expired.lastEndedUserId, '42');
       expect(storage.values, isEmpty);
     });
 

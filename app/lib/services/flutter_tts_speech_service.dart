@@ -1,4 +1,5 @@
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:flutter/foundation.dart';
 
 import 'speech_service.dart';
 
@@ -31,6 +32,13 @@ class FlutterTtsSpeechService implements SpeechService {
       final locale = _locales[languageCode] ?? languageCode;
       final available = await _tts.isLanguageAvailable(locale);
       if (available != true) return SpeechResult.languageUnavailable;
+      // Android distinguishes an installed voice from one that needs a
+      // network download. Navigation speech must keep working offline and
+      // must not claim support for a cloud-only voice.
+      if (defaultTargetPlatform == TargetPlatform.android &&
+          await _tts.isLanguageInstalled(locale) != true) {
+        return SpeechResult.languageUnavailable;
+      }
       await _tts.setLanguage(locale);
       // Slightly slower than normal, for clearer listening.
       await _tts.setSpeechRate(0.45);

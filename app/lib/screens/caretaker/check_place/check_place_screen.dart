@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/place_flow_data.dart';
 import '../../../models/saved_place.dart';
+import '../../../models/travel_route.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/place_request_service.dart';
@@ -32,6 +33,19 @@ class CheckPlaceScreen extends StatefulWidget {
 class _CheckPlaceScreenState extends State<CheckPlaceScreen> {
   var _saving = false;
   String? _notice;
+  Future<List<JourneyStep>>? _preview;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final scope = context.read<SessionState>().caretakerScope;
+    if (scope != null && widget.check.draft.routeConfiguration != null) {
+      _preview ??= context.read<PlacesService>().previewRoute(
+        travellerId: scope.traveller.id,
+        draft: widget.check.draft,
+      );
+    }
+  }
 
   Future<void> _save() async {
     if (_saving) return;
@@ -40,6 +54,17 @@ class _CheckPlaceScreenState extends State<CheckPlaceScreen> {
     if (scope == null) return;
     final places = context.read<PlacesService>();
     final requests = context.read<PlaceRequestService>();
+    if (widget.check.draft.routeConfiguration != null) {
+      try {
+        final steps = await _preview;
+        if (steps == null || steps.isEmpty) {
+          throw const PlacesUnavailableException();
+        }
+      } on Exception {
+        if (mounted) setState(() => _notice = l10n.routePreviewFailed);
+        return;
+      }
+    }
     setState(() {
       _saving = true;
       _notice = null;
@@ -134,6 +159,37 @@ class _CheckPlaceScreenState extends State<CheckPlaceScreen> {
           ),
           const SizedBox(height: AppSpacing.small),
           Text(l10n.toolsForTraveller(name), style: AppTypography.body),
+          if (draft.routeConfiguration != null) ...[
+            const SizedBox(height: AppSpacing.section),
+            Text(l10n.routePreviewTitle, style: AppTypography.personName),
+            const SizedBox(height: AppSpacing.small),
+            FutureBuilder<List<JourneyStep>>(
+              future: _preview,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return Text(l10n.loadingMessage, style: AppTypography.body);
+                }
+                if (snapshot.hasError || (snapshot.data?.isEmpty ?? true)) {
+                  return InlineNotice(message: l10n.routePreviewFailed);
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (index, step) in snapshot.data!.indexed)
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          bottom: AppSpacing.small,
+                        ),
+                        child: Text(
+                          '${index + 1}. ${step.instruction}',
+                          style: AppTypography.fieldValue,
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
           if (_notice case final notice?) ...[
             const SizedBox(height: AppSpacing.medium),
             InlineNotice(key: const Key('check-place-notice'), message: notice),

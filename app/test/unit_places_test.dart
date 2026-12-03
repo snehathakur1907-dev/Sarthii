@@ -45,7 +45,8 @@ void main() {
     await auth.register(
       role: UserRole.traveller,
       name: ' Test Person ',
-      identifier: 'Me@Example.com',
+      email: 'Me@Example.com',
+      mobile: '9800001234',
       password: 'long enough',
     );
     final result = await auth.signIn(

@@ -7,17 +7,23 @@ import '../utils/text_measure.dart';
 import 'sarthi_button.dart';
 
 /// Listen and HELP side by side; stacked when they cannot fit (narrow screen,
-/// large text or longer Nepali labels). HELP is never hidden.
+/// large text or longer Nepali labels). HELP is never squeezed out; it is
+/// left out only before sign-in ([showHelp] false), when there is no
+/// caretaker to reach yet.
 class ListenHelpRow extends StatelessWidget {
   const ListenHelpRow({
     super.key,
     required this.onListen,
     required this.onHelp,
     this.listening = false,
+    this.showHelp = true,
   });
 
   final VoidCallback? onListen;
   final VoidCallback? onHelp;
+
+  /// False before sign-in: Listen is shown on its own, full width.
+  final bool showHelp;
 
   /// While speaking, the Listen button says "Stop" and stops the speech.
   final bool listening;
@@ -35,6 +41,7 @@ class ListenHelpRow extends StatelessWidget {
       variant: SarthiButtonVariant.listen,
       onPressed: onListen,
     );
+    if (!showHelp) return listen;
     final help = SarthiButton(
       key: const Key('help-button'),
       label: l10n.helpAction,
