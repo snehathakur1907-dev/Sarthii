@@ -1,16 +1,18 @@
 const app = require('./app');
-const env = require('./config/env');
-const { closePool } = require('./database/pool');
+const { host, port } = require('./config/env');
 
-const server = app.listen(env.port, env.host, () => {
-  console.log(`Sarthi API running at http://${env.host}:${env.port}`);
+const server = app.listen(port, host);
+
+server.on('listening', () => {
+  const displayHost = host.includes(':') ? `[${host}]` : host;
+  console.log(`Sarthi API listening at http://${displayHost}:${port}`);
 });
 
-async function shutdown() {
-  server.close();
-  await closePool();
-  process.exit(0);
-}
-
-process.on('SIGINT', shutdown);
-process.on('SIGTERM', shutdown);
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`Sarthi API could not start: port ${port} is already in use.`);
+  } else {
+    console.error(`Sarthi API could not start: ${error.message}`);
+  }
+  process.exitCode = 1;
+});
