@@ -6,13 +6,15 @@ class RegistrationDraft {
   const RegistrationDraft({
     required this.role,
     required this.name,
-    required this.identifier,
+    required this.email,
+    required this.mobile,
     required this.password,
   });
 
   final UserRole role;
   final String name;
-  final String identifier;
+  final String email;
+  final String mobile;
   final String password;
 }
 
