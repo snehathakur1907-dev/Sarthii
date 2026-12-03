@@ -9,10 +9,15 @@ import 'app_route_names.dart';
 /// a signed-in traveller gets H02 and can send a help request (3H.1); a
 /// caretaker gets caretaker guidance; before sign-in everyone gets general
 /// guidance with no account data and nothing sent (3I.2A, FD44).
+///
+/// The shared HELP button itself is shown only once someone is signed in
+/// ([signedIn]); the general guidance stays reachable from T03.
 class HelpLauncher {
   const HelpLauncher(this._session);
 
   final SessionState _session;
+
+  bool get signedIn => _session.role != null;
 
   VoidCallback? actionFor(BuildContext context) => switch (_session.role) {
     UserRole.traveller => () => context.push(AppRoutePaths.travellerHelp),
