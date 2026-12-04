@@ -89,6 +89,16 @@ async function listLinks(request, response) {
   return sendSuccess(response, 200, 'Linked accounts retrieved', result);
 }
 
+async function getCaretakerContact(request, response) {
+  const contact = await service.getCaretakerContact(
+    request.auth.userId,
+    request.validatedParams.otherId,
+  );
+  return sendSuccess(response, 200, 'Linked caretaker contact retrieved', {
+    contact,
+  });
+}
+
 async function unlink(request, response) {
   const link = await service.unlink(
     request.validatedParams.linkId,
@@ -103,6 +113,7 @@ module.exports = {
   createConnectionRequest,
   declineRequest,
   generateLinkCode,
+  getCaretakerContact,
   getPreferences,
   getProfile,
   listLinks,

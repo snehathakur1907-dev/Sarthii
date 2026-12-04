@@ -11,6 +11,9 @@ function errorHandler(error, _request, response, next) {
     return sendError(response, 413, 'Request body is too large', 'PAYLOAD_TOO_LARGE');
   }
   if (error instanceof AppError && error.isOperational) {
+    if (Number.isInteger(error.retryAfter) && error.retryAfter > 0) {
+      response.set('Retry-After', String(error.retryAfter));
+    }
     return sendError(response, error.statusCode, error.message, error.code);
   }
 

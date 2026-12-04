@@ -1,7 +1,10 @@
 require('./load-env');
 
-const LINK_CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const LINK_CODE_RANDOM_LENGTH = 8;
+// Short numeric codes ("SAR-482913") are easy to read aloud and type on a
+// number pad; single use, the 10-minute lifetime and rate limits keep them
+// safe (DECISIONS.md).
+const LINK_CODE_ALPHABET = '0123456789';
+const LINK_CODE_RANDOM_LENGTH = 6;
 const LINK_CODE_LIFETIME_MINUTES = 10;
 
 function loadLinkingConfig(environment = process.env) {

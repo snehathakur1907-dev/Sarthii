@@ -10,6 +10,7 @@ const { validateEmptyBody } = require('../validators/auth.validator');
 const {
   validateLinkId,
   validateLinkRequest,
+  validateOtherId,
   validatePagination,
   validatePreferencesUpdate,
   validateProfileUpdate,
@@ -72,6 +73,12 @@ router.post(
   controller.cancelRequest,
 );
 router.get('/links', validatePagination, controller.listLinks);
+router.get(
+  '/links/:otherId/contact',
+  requireRole('traveller'),
+  validateOtherId,
+  controller.getCaretakerContact,
+);
 router.post(
   '/links/:linkId/unlink',
   validateLinkId,

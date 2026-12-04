@@ -24,6 +24,42 @@ function requirePassword(value) {
   return value;
 }
 
+function loadTlsConfig(environment) {
+  const mode = environment.DB_SSL_MODE ?? 'disabled';
+  if (!['disabled', 'required', 'verify_ca', 'verify_identity'].includes(mode)) {
+    throw new Error(
+      'Invalid DB_SSL_MODE: use disabled, required, verify_ca, or verify_identity.',
+    );
+  }
+  const production = environment.NODE_ENV === 'production';
+  if (production && !['verify_ca', 'verify_identity'].includes(mode)) {
+    throw new Error('Production database connections require certificate verification.');
+  }
+  if (mode === 'disabled') return null;
+
+  const encodedCa = environment.DB_SSL_CA_BASE64;
+  if (['verify_ca', 'verify_identity'].includes(mode) && !encodedCa) {
+    throw new Error('DB_SSL_CA_BASE64 is required when database TLS is verified.');
+  }
+  let ca;
+  if (encodedCa) {
+    try {
+      ca = Buffer.from(encodedCa, 'base64').toString('utf8');
+    } catch {
+      throw new Error('DB_SSL_CA_BASE64 must contain a base64-encoded PEM certificate.');
+    }
+    if (!ca.includes('-----BEGIN CERTIFICATE-----')) {
+      throw new Error('DB_SSL_CA_BASE64 must contain a base64-encoded PEM certificate.');
+    }
+  }
+
+  return Object.freeze({
+    rejectUnauthorized: ['verify_ca', 'verify_identity'].includes(mode),
+    ...(ca ? { ca } : {}),
+    mode,
+  });
+}
+
 function loadDatabaseConfig(environment = process.env) {
   const host = requireValue(environment.DB_HOST ?? '127.0.0.1', 'DB_HOST');
   if (/\s|\//.test(host)) throw new Error('Invalid DB_HOST.');
@@ -50,6 +86,7 @@ function loadDatabaseConfig(environment = process.env) {
     connectTimeout: parseInteger(
       environment.DB_CONNECT_TIMEOUT, 'DB_CONNECT_TIMEOUT', 10000, 1, 120000,
     ),
+    tls: loadTlsConfig(environment),
   });
 }
 

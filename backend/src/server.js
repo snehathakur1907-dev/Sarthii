@@ -1,7 +1,11 @@
 const app = require('./app');
-const { host, port } = require('./config/env');
+const http = require('node:http');
+const { host, port, corsOrigins } = require('./config/env');
+const { attachRealtime } = require('./realtime/location.gateway');
 
-const server = app.listen(port, host);
+const server = http.createServer(app);
+attachRealtime(server, corsOrigins);
+server.listen(port, host);
 
 server.on('listening', () => {
   const displayHost = host.includes(':') ? `[${host}]` : host;

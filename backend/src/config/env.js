@@ -23,6 +23,12 @@ if (!/^\d+$/.test(rawPort) || !Number.isInteger(port) || port < 1 || port > 6553
   throw new Error('Invalid PORT: use an integer from 1 to 65535.');
 }
 
+const rawAllowUnverifiedRegistration = process.env.ALLOW_UNVERIFIED_REGISTRATION ?? 'false';
+if (!['true', 'false'].includes(rawAllowUnverifiedRegistration)) {
+  throw new Error('Invalid ALLOW_UNVERIFIED_REGISTRATION: use exactly "true" or "false".');
+}
+const allowUnverifiedRegistration = rawAllowUnverifiedRegistration === 'true';
+
 const rawOrigins = process.env.CORS_ORIGINS ?? '';
 const corsOrigins = rawOrigins === '' ? [] : rawOrigins.split(',').map((value) => value.trim());
 for (const origin of corsOrigins) {
@@ -38,4 +44,10 @@ for (const origin of corsOrigins) {
   }
 }
 
-module.exports = Object.freeze({ nodeEnv, host, port, corsOrigins: Object.freeze([...new Set(corsOrigins)]) });
+module.exports = Object.freeze({
+  nodeEnv,
+  host,
+  port,
+  corsOrigins: Object.freeze([...new Set(corsOrigins)]),
+  allowUnverifiedRegistration,
+});

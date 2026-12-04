@@ -130,6 +130,40 @@ function validateRefresh(body) {
   return { refreshToken: validateRefreshTokenFormat(body.refreshToken) };
 }
 
+function validatePasswordResetRequest(body) {
+  assertBody(body, ['role', 'email', 'locale']);
+  if (!['traveller', 'caretaker'].includes(body.role)) {
+    throw validationError('Role must be traveller or caretaker');
+  }
+  if (!['en', 'ne'].includes(body.locale)) {
+    throw validationError('Locale must be en or ne');
+  }
+  return { role: body.role, email: normalizeEmail(body.email), locale: body.locale };
+}
+
+function validatePasswordResetVerification(body) {
+  assertBody(body, ['role', 'email', 'otp']);
+  if (!['traveller', 'caretaker'].includes(body.role)) {
+    throw validationError('Role must be traveller or caretaker');
+  }
+  if (typeof body.otp !== 'string' || !/^\d{6}$/.test(body.otp)) {
+    throw validationError('Code must contain six digits');
+  }
+  return { role: body.role, email: normalizeEmail(body.email), otp: body.otp };
+}
+
+function validatePasswordResetCompletion(body) {
+  assertBody(body, ['resetAuthorization', 'newPassword']);
+  if (typeof body.resetAuthorization !== 'string' ||
+      !/^[A-Za-z0-9_-]{43}$/.test(body.resetAuthorization)) {
+    throw validationError('Reset authorization is invalid');
+  }
+  return {
+    resetAuthorization: body.resetAuthorization,
+    newPassword: validateNewPassword(body.newPassword),
+  };
+}
+
 function validateEmptyBody(body) {
   if (body === undefined) return {};
   if (
@@ -158,6 +192,9 @@ module.exports = {
   normalizeEmail,
   normalizeMobile,
   validateLogin: validationMiddleware(validateLogin),
+  validatePasswordResetCompletion: validationMiddleware(validatePasswordResetCompletion),
+  validatePasswordResetRequest: validationMiddleware(validatePasswordResetRequest),
+  validatePasswordResetVerification: validationMiddleware(validatePasswordResetVerification),
   validateEmptyBody: validationMiddleware(validateEmptyBody),
   validateRefresh: validationMiddleware(validateRefresh),
   validateRegistration: validationMiddleware(validateRegistration),

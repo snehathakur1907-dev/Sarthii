@@ -2,6 +2,7 @@ const crypto = require('node:crypto');
 const { loadLinkingConfig } = require('../config/linking');
 const { DatabaseAccessError, withTransaction } = require('../database');
 const repository = require('../repositories/profile-linking.repository');
+const locationRepository = require('../repositories/location.repository');
 const AppError = require('../utils/app-error');
 
 function dateToIso(value) {
@@ -62,13 +63,17 @@ function paginated(rows, limit, mapper) {
   };
 }
 
+const LINK_CODE_ATTEMPTS = 10;
+
 function linkCodeInvalid() {
   return new AppError(400, 'Link code is invalid', 'LINK_CODE_INVALID');
 }
 
 function normalizeLinkCode(rawCode) {
   if (rawCode.length < 1 || rawCode.length > 64) throw linkCodeInvalid();
-  const compact = rawCode.replace(/[-\s]/g, '').toUpperCase();
+  const stripped = rawCode.replace(/[-\s]/g, '').toUpperCase();
+  // The six digits alone are accepted too ("482913" = "SAR-482913").
+  const compact = stripped.startsWith('SAR') ? stripped : `SAR${stripped}`;
   const config = loadLinkingConfig();
   const pattern = new RegExp(
     `^SAR[${config.alphabet}]{${config.randomLength}}$`,
@@ -78,8 +83,7 @@ function normalizeLinkCode(rawCode) {
 }
 
 function formatLinkCode(compact) {
-  const random = compact.slice(3);
-  return `SAR-${random.slice(0, 4)}-${random.slice(4)}`;
+  return `SAR-${compact.slice(3)}`;
 }
 
 function hashLinkCode(compact) {
@@ -135,7 +139,9 @@ async function generateLinkCode(travellerId) {
     }
 
     await repository.revokeUnusedLinkCodes(travellerId, connection);
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    // Six digits give fewer possible codes, so allow a few more retries on
+    // the rare clash with an earlier code.
+    for (let attempt = 0; attempt < LINK_CODE_ATTEMPTS; attempt += 1) {
       const compact = generateCompactLinkCode();
       try {
         const row = await repository.createLinkCode(
@@ -152,7 +158,7 @@ async function generateLinkCode(travellerId) {
         if (
           !(error instanceof DatabaseAccessError) ||
           error.code !== 'DATABASE_CONFLICT' ||
-          attempt === 2
+          attempt === LINK_CODE_ATTEMPTS - 1
         ) {
           throw error;
         }
@@ -376,6 +382,17 @@ async function listLinks(auth, pagination) {
   }));
 }
 
+async function getCaretakerContact(travellerId, caretakerId) {
+  const contact = await repository.findActiveCaretakerContact(
+    travellerId,
+    caretakerId,
+  );
+  if (!contact) {
+    throw new AppError(404, 'Linked account not found', 'LINK_NOT_FOUND');
+  }
+  return { phoneNumber: contact.phone_e164 ?? null };
+}
+
 async function unlink(linkId, userId) {
   return withTransaction(async (connection) => {
     const link = await repository.findLinkForParticipantForUpdate(
@@ -398,6 +415,7 @@ async function unlink(linkId, userId) {
       userId,
       connection,
     );
+    await locationRepository.deleteWithoutConsentForLink(linkId, connection);
     const placeRequests = await repository.cancelPendingPlaceRequestsForLink(
       linkId,
       connection,
@@ -418,6 +436,7 @@ module.exports = {
   createConnectionRequest,
   decideRequest,
   generateLinkCode,
+  getCaretakerContact,
   getPreferences,
   getProfile,
   listLinks,

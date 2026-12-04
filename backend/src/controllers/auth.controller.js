@@ -1,6 +1,7 @@
 const { sendSuccess } = require('../utils/api-response');
 const authService = require('../services/auth.service');
 const { recordLoginFailure } = require('../middleware/auth-rate-limit.middleware');
+const passwordRecovery = require('../services/password-recovery.service');
 
 async function register(request, response) {
   const result = await authService.register(request.validatedBody);
@@ -39,11 +40,42 @@ async function getMe(request, response) {
   return sendSuccess(response, 200, 'Authenticated user', { user });
 }
 
+async function requestPasswordReset(request, response) {
+  const result = await passwordRecovery.requestOtp({
+    ...request.validatedBody,
+    ipAddress: request.ip,
+  });
+  return sendSuccess(
+    response,
+    202,
+    'If the account is eligible and email is accepted, a reset code will arrive',
+    result,
+  );
+}
+
+async function resendPasswordReset(request, response) {
+  return requestPasswordReset(request, response);
+}
+
+async function verifyPasswordReset(request, response) {
+  const result = await passwordRecovery.verifyOtp(request.validatedBody);
+  return sendSuccess(response, 200, 'Reset code verified', result);
+}
+
+async function completePasswordReset(request, response) {
+  await passwordRecovery.completeReset(request.validatedBody);
+  return sendSuccess(response, 200, 'Password reset completed');
+}
+
 module.exports = {
   getMe,
+  completePasswordReset,
   login,
   logoutAll,
   logoutCurrent,
   refresh,
   register,
+  requestPasswordReset,
+  resendPasswordReset,
+  verifyPasswordReset,
 };

@@ -98,6 +98,17 @@ function validateLinkId(request, _response, next) {
   }
 }
 
+function validateOtherId(request, _response, next) {
+  try {
+    request.validatedParams = Object.freeze({
+      otherId: validatePositiveId(request.params.otherId, 'Account ID'),
+    });
+    next();
+  } catch (error) {
+    next(error);
+  }
+}
+
 function validatePagination(request, _response, next) {
   try {
     const allowed = ['limit', 'afterId'];
@@ -136,6 +147,7 @@ function validationMiddleware(validator) {
 module.exports = {
   validateLinkId,
   validateLinkRequest: validationMiddleware(validateLinkRequest),
+  validateOtherId,
   validatePagination,
   validatePreferencesUpdate: validationMiddleware(validatePreferencesUpdate),
   validateProfileUpdate: validationMiddleware(validateProfileUpdate),
