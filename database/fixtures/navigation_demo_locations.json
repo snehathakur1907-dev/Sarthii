@@ -1,0 +1,27 @@
+{
+  "fixtureKey": "navigation_demo_v1",
+  "marker": "[SARTHI NAV DEMO V1]",
+  "home": {
+    "name": "Demo Home",
+    "latitude": 27.717245,
+    "longitude": 85.323960
+  },
+  "destinations": [
+    {
+      "name": "Demo Work",
+      "placeKind": "work",
+      "latitude": 27.719000,
+      "longitude": 85.326000,
+      "routeType": "walking"
+    },
+    {
+      "name": "Demo Market",
+      "placeKind": "market",
+      "latitude": 27.720200,
+      "longitude": 85.328000,
+      "routeType": "walking_bus",
+      "boardingPoint": { "latitude": 27.717900, "longitude": 85.324800 },
+      "exitPoint": { "latitude": 27.719500, "longitude": 85.327200 }
+    }
+  ]
+}
