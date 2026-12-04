@@ -17,6 +17,10 @@ const compromisedHashes = new Set(
     .filter(Boolean),
 );
 
+// Kept simple for the app's users (DECISIONS.md); the common-password
+// block-list and the bcrypt byte limit still apply.
+const MINIMUM_PASSWORD_LENGTH = 8;
+
 function passwordFingerprint(password) {
   return crypto
     .createHash('sha256')
@@ -28,10 +32,10 @@ function validateNewPassword(password) {
   if (typeof password !== 'string') {
     throw new AppError(422, 'Password is required', 'VALIDATION_ERROR');
   }
-  if (Array.from(password).length < 15) {
+  if (Array.from(password).length < MINIMUM_PASSWORD_LENGTH) {
     throw new AppError(
       422,
-      'Password must contain at least 15 characters',
+      `Password must contain at least ${MINIMUM_PASSWORD_LENGTH} characters`,
       'PASSWORD_TOO_SHORT',
     );
   }
