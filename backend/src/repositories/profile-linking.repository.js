@@ -318,6 +318,27 @@ async function listActiveLinks(userId, role, afterId, limit, connection) {
   );
 }
 
+async function findActiveCaretakerContact(
+  travellerId,
+  caretakerId,
+  connection,
+) {
+  const rows = await query(
+    `SELECT caretaker.phone_e164
+       FROM traveller_caretaker_links link_record
+       JOIN users caretaker ON caretaker.id = link_record.caretaker_id
+      WHERE link_record.traveller_id = ?
+        AND link_record.caretaker_id = ?
+        AND link_record.active = TRUE
+        AND caretaker.role = 'caretaker'
+        AND caretaker.account_status = 'active'
+      LIMIT 1`,
+    [travellerId, caretakerId],
+    connection,
+  );
+  return rows[0] ?? null;
+}
+
 async function findLinkForParticipantForUpdate(linkId, userId, connection) {
   const rows = await query(
     `SELECT id, traveller_id, caretaker_id, active
@@ -374,6 +395,7 @@ module.exports = {
   createLinkRequest,
   declineRequest,
   findLinkById,
+  findActiveCaretakerContact,
   findLinkCodeForUpdate,
   findLinkForPairForUpdate,
   findLinkForParticipantForUpdate,
