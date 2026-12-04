@@ -1,0 +1,85 @@
+{
+  "fixtureKey": "phase_8_3_emulator_journey",
+  "marker": "[SARTHI Phase 8.3 development fixture]",
+  "provenance": "SARTHI Phase 8.3 fictional emulator-only fixture; not verified live transport data",
+  "origin": {
+    "name": "home",
+    "address": "[SARTHI Phase 8.3 development fixture] Fictional GPS origin",
+    "latitude": "27.717245",
+    "longitude": "85.323960"
+  },
+  "destination": {
+    "name": "Phase 8.3 GPS Test Point",
+    "address": "[SARTHI Phase 8.3 development fixture] Fictional GPS destination",
+    "latitude": "27.718400",
+    "longitude": "85.325300"
+  },
+  "route": {
+    "routeType": "easiest",
+    "displayName": "Phase 8.3 Emulator Test Route",
+    "estimatedMinutes": 8,
+    "transportSummary": "Fictional emulator journey; no live transport service"
+  },
+  "steps": [
+    {
+      "sequence": 1,
+      "stepType": "walk",
+      "instructionEn": "Walk to the test stop.",
+      "instructionNe": "परीक्षण बिसौनीसम्म हिँड्नुहोस्।",
+      "landmarkName": "Fictional test stop",
+      "latitude": "27.717245",
+      "longitude": "85.323960"
+    },
+    {
+      "sequence": 2,
+      "stepType": "wait",
+      "instructionEn": "Wait at the test stop.",
+      "instructionNe": "परीक्षण बिसौनीमा पर्खनुहोस्।",
+      "landmarkName": "Fictional test stop",
+      "latitude": "27.717600",
+      "longitude": "85.324400"
+    },
+    {
+      "sequence": 3,
+      "stepType": "board",
+      "instructionEn": "Get on the fictional test bus.",
+      "instructionNe": "काल्पनिक परीक्षण बस चढ्नुहोस्।",
+      "landmarkName": "Fictional test stop",
+      "latitude": "27.717600",
+      "longitude": "85.324400"
+    },
+    {
+      "sequence": 4,
+      "stepType": "ride",
+      "instructionEn": "Stay on the test bus.",
+      "instructionNe": "परीक्षण बसमै बसिरहनुहोस्।",
+      "landmarkName": "Fictional test street",
+      "latitude": "27.718000",
+      "longitude": "85.324900"
+    },
+    {
+      "sequence": 5,
+      "stepType": "alight",
+      "instructionEn": "Get off at the test point.",
+      "instructionNe": "परीक्षण स्थानमा ओर्लनुहोस्।",
+      "landmarkName": "Fictional GPS test point",
+      "latitude": "27.718400",
+      "longitude": "85.325300"
+    },
+    {
+      "sequence": 6,
+      "stepType": "arrive",
+      "instructionEn": "You have reached the GPS test point.",
+      "instructionNe": "तपाईं GPS परीक्षण स्थानमा पुग्नुभयो।",
+      "landmarkName": "Fictional GPS test point",
+      "latitude": "27.718400",
+      "longitude": "85.325300"
+    }
+  ],
+  "gpsSimulation": [
+    { "label": "Origin", "latitude": "27.717245", "longitude": "85.323960" },
+    { "label": "Test stop", "latitude": "27.717600", "longitude": "85.324400" },
+    { "label": "Test street", "latitude": "27.718000", "longitude": "85.324900" },
+    { "label": "Destination", "latitude": "27.718400", "longitude": "85.325300" }
+  ]
+}
