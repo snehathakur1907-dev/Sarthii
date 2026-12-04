@@ -1,0 +1,164 @@
+{
+  "fixture": "sarthi-phase-2.3-demo-v1",
+  "disclaimer": "Fictional demonstration data only; routes are not verified live transport information.",
+  "users": [
+    {
+      "key": "traveller_asha",
+      "role": "traveller",
+      "display_name": "Demo Traveller Asha",
+      "email": "traveller.asha@sarthi-demo.example",
+      "password_hash": "$2y$12$ilX1yhEWDbH2RPiAMnK0DuetSEjr/6i1xYM1worbKkMO8toA7mz0C",
+      "locale": "en",
+      "large_text_enabled": true,
+      "audio_guidance_enabled": true,
+      "sms_updates_enabled": false
+    },
+    {
+      "key": "traveller_bikash",
+      "role": "traveller",
+      "display_name": "Demo Traveller Bikash",
+      "email": "traveller.bikash@sarthi-demo.example",
+      "password_hash": "$2y$12$WSxGKB/QbZmLxtbRR7X2PeJfjOdSBEGH84SM7ZTwoxnM534RNBYbq",
+      "locale": "ne",
+      "large_text_enabled": false,
+      "audio_guidance_enabled": true,
+      "sms_updates_enabled": false
+    },
+    {
+      "key": "caretaker_maya",
+      "role": "caretaker",
+      "display_name": "Demo Caretaker Maya",
+      "email": "caretaker.maya@sarthi-demo.example",
+      "password_hash": "$2y$12$9dh4R/PHqHSSYTSieDfxLO/pcG4Qo6izp3FzmaoCbK02jpsM4DBe.",
+      "locale": "en",
+      "large_text_enabled": false,
+      "audio_guidance_enabled": true,
+      "sms_updates_enabled": false
+    },
+    {
+      "key": "caretaker_nabin",
+      "role": "caretaker",
+      "display_name": "Demo Caretaker Nabin",
+      "email": "caretaker.nabin@sarthi-demo.example",
+      "password_hash": "$2y$12$sTUuQT6lFo9GMzKcH5ozs.NgCMCTZK1AjgfyM7wMWLv6v5Rm.1MKW",
+      "locale": "ne",
+      "large_text_enabled": false,
+      "audio_guidance_enabled": true,
+      "sms_updates_enabled": false
+    }
+  ],
+  "approved_links": [
+    {
+      "key": "asha_maya",
+      "traveller": "traveller_asha",
+      "caretaker": "caretaker_maya",
+      "code_hash_hex": "f2739e0ec75be6f64136b999c004017f38e02c703275dfe4b97c681a1ab29bf8",
+      "created_at": "2026-11-27 08:00:00.000000",
+      "expires_at": "2026-11-27 08:10:00.000000",
+      "requested_at": "2026-11-27 08:02:00.000000",
+      "approved_at": "2026-11-27 08:03:00.000000"
+    },
+    {
+      "key": "asha_nabin",
+      "traveller": "traveller_asha",
+      "caretaker": "caretaker_nabin",
+      "code_hash_hex": "0e54798e238622d27517b3a404bb5e4b905e20ddc44394499dcedc2610e171d3",
+      "created_at": "2026-11-27 08:20:00.000000",
+      "expires_at": "2026-11-27 08:30:00.000000",
+      "requested_at": "2026-11-27 08:22:00.000000",
+      "approved_at": "2026-11-27 08:23:00.000000"
+    },
+    {
+      "key": "bikash_maya",
+      "traveller": "traveller_bikash",
+      "caretaker": "caretaker_maya",
+      "code_hash_hex": "1e39a5e24d95f1c073b8bb519a60e5295ca2038b70a5200d8f6c673a70837c93",
+      "created_at": "2026-11-27 08:40:00.000000",
+      "expires_at": "2026-11-27 08:50:00.000000",
+      "requested_at": "2026-11-27 08:42:00.000000",
+      "approved_at": "2026-11-27 08:43:00.000000"
+    }
+  ],
+  "places": [
+    { "key": "asha_home", "traveller": "traveller_asha", "name": "Demo Home A", "created_by": "caretaker_maya" },
+    { "key": "asha_centre", "traveller": "traveller_asha", "name": "Demo Support Centre A", "created_by": "caretaker_maya" },
+    { "key": "asha_library", "traveller": "traveller_asha", "name": "Demo Library A", "created_by": "caretaker_nabin" },
+    { "key": "asha_market", "traveller": "traveller_asha", "name": "Demo Market A", "created_by": "caretaker_nabin" },
+    { "key": "bikash_home", "traveller": "traveller_bikash", "name": "Demo Home B", "created_by": "caretaker_maya" },
+    { "key": "bikash_centre", "traveller": "traveller_bikash", "name": "Demo Support Centre B", "created_by": "caretaker_maya" }
+  ],
+  "routes": [
+    {
+      "key": "asha_home_centre_easy",
+      "traveller": "traveller_asha",
+      "origin": "asha_home",
+      "destination": "asha_centre",
+      "route_type": "easiest",
+      "display_name": "Demo easy route to Centre A",
+      "estimated_minutes": 24,
+      "transport_summary": "Fictional demonstration bus journey",
+      "created_by": "caretaker_maya",
+      "steps": [
+        ["walk", "Walk to the demo bus stop.", "डेमो बस बिसौनीसम्म हिँड्नुहोस्।", "Demo bus stop"],
+        ["wait", "Wait in the marked demo waiting area.", "चिन्ह लगाइएको डेमो प्रतीक्षा स्थानमा पर्खनुहोस्।", "Demo waiting area"],
+        ["board", "Board the bus marked Demo A.", "डेमो A लेखिएको बस चढ्नुहोस्।", "Demo A bus"],
+        ["ride", "Stay on the bus until the demo centre stop.", "डेमो केन्द्र बिसौनीसम्म बसमै बस्नुहोस्।", "Demo centre stop"],
+        ["arrive", "You have arrived at Demo Support Centre A.", "तपाईं डेमो सहायता केन्द्र A पुग्नुभयो।", "Demo Support Centre A"]
+      ]
+    },
+    {
+      "key": "asha_home_centre_fast",
+      "traveller": "traveller_asha",
+      "origin": "asha_home",
+      "destination": "asha_centre",
+      "route_type": "fastest",
+      "display_name": "Demo fast route to Centre A",
+      "estimated_minutes": 18,
+      "transport_summary": "Fictional demonstration direct bus journey",
+      "created_by": "caretaker_maya",
+      "steps": [
+        ["walk", "Walk to the demo main stop.", "डेमो मुख्य बिसौनीसम्म हिँड्नुहोस्।", "Demo main stop"],
+        ["board", "Board the bus marked Demo Express.", "डेमो एक्सप्रेस लेखिएको बस चढ्नुहोस्।", "Demo Express bus"],
+        ["ride", "Stay on the bus for the demo direct journey.", "डेमो सिधा यात्राका लागि बसमै बस्नुहोस्।", "Demo direct journey"],
+        ["alight", "Get off at the demo centre stop.", "डेमो केन्द्र बिसौनीमा ओर्लनुहोस्।", "Demo centre stop"],
+        ["arrive", "You have arrived at Demo Support Centre A.", "तपाईं डेमो सहायता केन्द्र A पुग्नुभयो।", "Demo Support Centre A"]
+      ]
+    },
+    {
+      "key": "asha_home_library_walk",
+      "traveller": "traveller_asha",
+      "origin": "asha_home",
+      "destination": "asha_library",
+      "route_type": "less_walking",
+      "display_name": "Demo less-walking route to Library A",
+      "estimated_minutes": 28,
+      "transport_summary": "Fictional demonstration two-stage journey",
+      "created_by": "caretaker_nabin",
+      "steps": [
+        ["walk", "Walk to the demo neighbourhood stop.", "डेमो छिमेक बिसौनीसम्म हिँड्नुहोस्।", "Demo neighbourhood stop"],
+        ["board", "Board the bus marked Demo Library.", "डेमो पुस्तकालय लेखिएको बस चढ्नुहोस्।", "Demo Library bus"],
+        ["ride", "Stay on the bus until the demo library sign.", "डेमो पुस्तकालयको चिन्हसम्म बसमै बस्नुहोस्।", "Demo library sign"],
+        ["alight", "Get off beside the demo library sign.", "डेमो पुस्तकालयको चिन्ह नजिक ओर्लनुहोस्।", "Demo library sign"],
+        ["arrive", "You have arrived at Demo Library A.", "तपाईं डेमो पुस्तकालय A पुग्नुभयो।", "Demo Library A"]
+      ]
+    },
+    {
+      "key": "bikash_home_centre_easy",
+      "traveller": "traveller_bikash",
+      "origin": "bikash_home",
+      "destination": "bikash_centre",
+      "route_type": "easiest",
+      "display_name": "Demo easy route to Centre B",
+      "estimated_minutes": 22,
+      "transport_summary": "Fictional demonstration bus journey",
+      "created_by": "caretaker_maya",
+      "steps": [
+        ["walk", "Walk to the demo corner stop.", "डेमो चोक बिसौनीसम्म हिँड्नुहोस्।", "Demo corner stop"],
+        ["wait", "Wait beside the demo blue sign.", "डेमो निलो चिन्हको छेउमा पर्खनुहोस्।", "Demo blue sign"],
+        ["board", "Board the bus marked Demo B.", "डेमो B लेखिएको बस चढ्नुहोस्।", "Demo B bus"],
+        ["ride", "Stay on the bus until the demo centre stop.", "डेमो केन्द्र बिसौनीसम्म बसमै बस्नुहोस्।", "Demo centre stop"],
+        ["arrive", "You have arrived at Demo Support Centre B.", "तपाईं डेमो सहायता केन्द्र B पुग्नुभयो।", "Demo Support Centre B"]
+      ]
+    }
+  ]
+}
