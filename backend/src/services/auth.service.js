@@ -1,5 +1,5 @@
 const { loadAuthConfig } = require('../config/auth');
-const { nodeEnv } = require('../config/env');
+const { nodeEnv, allowUnverifiedRegistration } = require('../config/env');
 const { DatabaseAccessError, withTransaction } = require('../database');
 const authRepository = require('../repositories/auth.repository');
 const AppError = require('../utils/app-error');
@@ -102,7 +102,7 @@ function tokenResponse(user, session) {
 
 async function register(input) {
   loadAuthConfig();
-  if (nodeEnv === 'production') {
+  if (nodeEnv === 'production' && !allowUnverifiedRegistration) {
     throw new AppError(
       503,
       'Registration is unavailable until contact verification is configured',
