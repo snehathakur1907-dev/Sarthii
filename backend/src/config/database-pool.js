@@ -18,7 +18,20 @@ function getPool() {
       connectionLimit: config.connectionLimit,
       queueLimit: 0,
       connectTimeout: config.connectTimeout,
+      ...(config.tls ? {
+        ssl: {
+          rejectUnauthorized: config.tls.rejectUnauthorized,
+          ...(config.tls.ca ? { ca: config.tls.ca } : {}),
+          ...(config.tls.mode === 'verify_ca'
+            ? { checkServerIdentity: () => undefined }
+            : {}),
+        },
+      } : {}),
       charset: 'utf8mb4',
+      // All schema timestamps are written with UTC_TIMESTAMP. Without an
+      // explicit driver timezone mysql2 interprets DATETIME values as the
+      // Node host's local time and shifts them again during ISO serialization.
+      timezone: 'Z',
     });
   } catch {
     throw new Error('Database pool initialization failed.');
@@ -34,7 +47,12 @@ async function withConnection(operation) {
   let connection;
   try {
     connection = await getPool().getConnection();
+    // MySQL's CURRENT_TIMESTAMP follows the server/session timezone. The
+    // driver `timezone` option only controls JavaScript date conversion, so
+    // explicitly keep every borrowed session on UTC as the schema expects.
+    await connection.query("SET time_zone = '+00:00'");
   } catch {
+    connection?.release();
     throw new Error('Database connection acquisition failed.');
   }
 
