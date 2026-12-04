@@ -13,9 +13,14 @@
     "migrate:verify": "node scripts/migrate-database.js verify",
     "seed": "node scripts/seed-database.js apply",
     "seed:verify": "node scripts/seed-database.js verify",
+    "fixture:journey": "NODE_ENV=development node scripts/manage-journey-test-fixture.js",
+    "fixture:navigation": "NODE_ENV=development node scripts/manage-navigation-demo-fixture.js",
     "test": "jest",
     "test:auth": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.auth.config.cjs --runInBand",
     "test:features": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.features.config.cjs --runInBand",
+    "test:journeys": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.journeys.config.cjs --runInBand",
+    "test:locations": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.locations.config.cjs --runInBand",
+    "test:alerts": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.alerts.config.cjs --runInBand",
     "test:auth:setup": "node scripts/setup-auth-test-database.js",
     "test:auth:revoke": "node scripts/setup-auth-test-database.js revoke",
     "test:db": "node scripts/verify-database.js",
@@ -30,11 +35,17 @@
     "helmet": "^8.3.0",
     "jsonwebtoken": "9.0.3",
     "libphonenumber-js": "1.13.17",
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.24.6",
+    "socket.io": "^4.8.4"
   },
   "devDependencies": {
     "jest": "29.7.0",
     "nodemon": "3.1.11",
+    "socket.io-client": "^4.8.4",
     "supertest": "^7.3.2"
+  },
+  "overrides": {
+    "cross-spawn": "8.0.0",
+    "ws": "8.23.1"
   }
 }
