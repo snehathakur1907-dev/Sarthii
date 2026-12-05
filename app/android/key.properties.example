@@ -1,0 +1,6 @@
+# Copy to ignored android/key.properties and replace every placeholder.
+# Keep the keystore outside Git; storeFile is relative to app/android/.
+storePassword=REPLACE_WITH_UPLOAD_KEYSTORE_PASSWORD
+keyPassword=REPLACE_WITH_UPLOAD_KEY_PASSWORD
+keyAlias=sarthi-upload
+storeFile=REPLACE_WITH_RELATIVE_OR_ABSOLUTE_KEYSTORE_PATH
