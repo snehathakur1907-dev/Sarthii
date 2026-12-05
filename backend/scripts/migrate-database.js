@@ -30,10 +30,18 @@ const EXPECTED_MIGRATIONS = [
   ['015', '015_create_auth_refresh_sessions.sql', 'auth_refresh_sessions', 'create'],
   ['016', '016_require_refresh_session_created_at.sql', 'auth_refresh_sessions', 'alter'],
   ['017', '017_create_place_requests.sql', 'place_requests', 'create'],
+  ['018', '018_create_journey_locations.sql', 'journey_locations', 'create'],
+  ['019', '019_enable_standalone_idempotent_alerts.sql', 'alerts', 'alter'],
+  ['020', '020_finalize_alert_recipient_contact_access.sql', 'alert_recipients', 'alter'],
+  ['021', '021_enhance_navigation_configuration.sql', 'places', 'alter'],
+  ['022', '022_enhance_route_configuration.sql', 'routes', 'alter'],
+  ['023', '023_add_journey_navigation_mode.sql', 'journeys', 'alter'],
+  ['024', '024_create_journey_simulation_locations.sql', 'journey_simulation_locations', 'create'],
+  ['025', '025_add_map_route_origins.sql', 'places', 'alter'],
+  ['026', '026_create_password_reset_requests.sql', 'password_reset_requests', 'create'],
 ];
 const DEFERRED_TABLES = new Set([
   'verification_tokens',
-  'journey_locations',
 ]);
 
 function sha256(value) {
@@ -71,12 +79,44 @@ function loadAdminConfig() {
     throw new Error('DB_ADMIN_PORT in database/.env.admin is invalid.');
   }
 
+  const sslMode = values.DB_ADMIN_SSL_MODE || 'disabled';
+  if (!['disabled', 'required', 'verify_ca', 'verify_identity'].includes(sslMode)) {
+    throw new Error('DB_ADMIN_SSL_MODE in database/.env.admin is invalid.');
+  }
+  const encodedCa = values.DB_ADMIN_SSL_CA_BASE64;
+  if (['verify_ca', 'verify_identity'].includes(sslMode) && !encodedCa) {
+    throw new Error('Verified remote migrations require DB_ADMIN_SSL_CA_BASE64.');
+  }
+  let ssl;
+  if (sslMode !== 'disabled') {
+    const ca = encodedCa ? Buffer.from(encodedCa, 'base64').toString('utf8') : null;
+    if (encodedCa && !ca.includes('-----BEGIN CERTIFICATE-----')) {
+      throw new Error('DB_ADMIN_SSL_CA_BASE64 must contain a base64-encoded PEM certificate.');
+    }
+    ssl = {
+      rejectUnauthorized: ['verify_ca', 'verify_identity'].includes(sslMode),
+      ...(ca ? { ca } : {}),
+      ...(sslMode === 'verify_ca'
+        ? { checkServerIdentity: () => undefined }
+        : {}),
+    };
+  }
+
+  const runtimeUser = values.DB_RUNTIME_USER || 'sarthi_app';
+  const runtimeHost = values.DB_RUNTIME_HOST || '127.0.0.1';
+  if (!/^[A-Za-z0-9_]+$/.test(runtimeUser) || !/^[A-Za-z0-9_.:%-]+$/.test(runtimeHost)) {
+    throw new Error('DB_RUNTIME_USER or DB_RUNTIME_HOST in database/.env.admin is invalid.');
+  }
+
   return {
     host: values.DB_ADMIN_HOST,
     port,
     user: values.DB_ADMIN_USER,
     password: values.DB_ADMIN_PASSWORD,
     connectTimeout: 5000,
+    ...(ssl ? { ssl } : {}),
+    runtimeUser,
+    runtimeHost,
   };
 }
 
@@ -130,8 +170,13 @@ function splitStatements(sql) {
     .filter(Boolean);
 }
 
-async function connectToTarget() {
-  const connection = await mysql.createConnection(loadAdminConfig());
+async function connectToTarget(adminConfig) {
+  const {
+    runtimeUser: _runtimeUser,
+    runtimeHost: _runtimeHost,
+    ...connectionConfig
+  } = adminConfig;
+  const connection = await mysql.createConnection(connectionConfig);
   const [schemas] = await connection.execute(
     `SELECT SCHEMA_NAME, DEFAULT_CHARACTER_SET_NAME, DEFAULT_COLLATION_NAME
        FROM INFORMATION_SCHEMA.SCHEMATA
@@ -405,16 +450,19 @@ async function applyMigrations(connection, migrations) {
           `Migration ${migration.version} failed (${error.code || 'SQL_ERROR'}): ${error.message}`,
         );
       }
-      state = await inspectState(connection, migrations);
+      state = await inspectState(connection, migrations, {
+        allowPendingAlterDrift: true,
+      });
     }
 
+    await inspectState(connection, migrations);
     console.log('All approved migrations are applied.');
   } finally {
     await connection.execute('SELECT RELEASE_LOCK(?) AS released', [MIGRATION_LOCK]);
   }
 }
 
-async function verifySchema(connection, migrations) {
+async function verifySchema(connection, migrations, adminConfig) {
   const state = await inspectState(connection, migrations);
   const pending = migrations.filter(
     (migration) => !state.appliedByVersion.has(migration.version),
@@ -461,12 +509,13 @@ async function verifySchema(connection, migrations) {
   );
 
   const expectedPrivileges = ['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
+  const runtimeGrantee = `'${adminConfig.runtimeUser}'@'${adminConfig.runtimeHost}'`;
   const [schemaPrivileges] = await connection.execute(
     `SELECT PRIVILEGE_TYPE, IS_GRANTABLE
        FROM INFORMATION_SCHEMA.SCHEMA_PRIVILEGES
       WHERE GRANTEE = ? AND TABLE_SCHEMA = ?
       ORDER BY PRIVILEGE_TYPE`,
-    ["'sarthi_app'@'127.0.0.1'", TARGET_DATABASE],
+    [runtimeGrantee, TARGET_DATABASE],
   );
   const actualPrivileges = schemaPrivileges.map((row) => row.PRIVILEGE_TYPE);
   if (
@@ -479,7 +528,7 @@ async function verifySchema(connection, migrations) {
     `SELECT PRIVILEGE_TYPE, IS_GRANTABLE
        FROM INFORMATION_SCHEMA.USER_PRIVILEGES
       WHERE GRANTEE = ?`,
-    ["'sarthi_app'@'127.0.0.1'"],
+    [runtimeGrantee],
   );
   const hasOnlyNonGrantableUsage =
     globalPrivileges.length === 0 ||
@@ -509,17 +558,20 @@ async function main() {
   }
 
   const migrations = readMigrations();
-  const connection = await connectToTarget();
+  const adminConfig = loadAdminConfig();
+  const connection = await connectToTarget(adminConfig);
   try {
     if (command === 'status') {
-      const state = await inspectState(connection, migrations);
+      const state = await inspectState(connection, migrations, {
+        allowPendingAlterDrift: true,
+      });
       await printStatus(connection, migrations, state);
     } else if (command === 'apply') {
       await applyMigrations(connection, migrations);
       const state = await inspectState(connection, migrations);
       await printStatus(connection, migrations, state);
     } else {
-      await verifySchema(connection, migrations);
+      await verifySchema(connection, migrations, adminConfig);
     }
   } finally {
     await connection.end();
