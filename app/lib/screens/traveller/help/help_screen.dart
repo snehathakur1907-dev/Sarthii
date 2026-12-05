@@ -20,9 +20,9 @@ import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
 
 /// H02 "Help is here" (Figma `1:1269`), opened by HELP on any traveller
-/// screen. It names the linked caretaker (from the link store), says Sarthi
-/// is not an emergency service, and offers Call (3H.2), Send help request,
-/// I feel lost and Back. A journey in progress is left exactly as it was.
+/// screen. It names the linked caretaker (from the link store) and offers
+/// Call (3H.2), Send help request, I feel lost and Back. A journey in
+/// progress is left exactly as it was.
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
 
@@ -65,7 +65,7 @@ class HelpScreen extends StatelessWidget {
         return SarthiScreenLayout(
           title: l10n.helpTitle,
           autoHelp: false,
-          listenText: '${l10n.helpTitle}. $message ${l10n.emergencyNote}',
+          listenText: '${l10n.helpTitle}. $message',
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -88,11 +88,6 @@ class HelpScreen extends StatelessWidget {
                   key: const Key('help-message'),
                   style: AppTypography.body,
                 ),
-              ),
-              const SizedBox(height: AppSpacing.medium),
-              InlineNotice(
-                key: const Key('emergency-note'),
-                message: l10n.emergencyNote,
               ),
             ],
           ),

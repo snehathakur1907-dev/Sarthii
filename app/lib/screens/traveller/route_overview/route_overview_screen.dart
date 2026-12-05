@@ -338,25 +338,11 @@ class _SharingBeforeStartState extends State<_SharingBeforeStart> {
             message: l10n.sharingNoCaretaker,
           );
         }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            InlineNotice(
-              key: const Key('sharing-before-start'),
-              message: sharing
-                  ? l10n.sharingBeforeStartOn
-                  : l10n.sharingBeforeStartOff,
-            ),
-            const SizedBox(height: AppSpacing.medium),
-            SarthiButton(
-              key: const Key('sharing-before-start-settings'),
-              label: l10n.sharingSettingsAction,
-              icon: Icons.visibility_outlined,
-              variant: SarthiButtonVariant.secondary,
-              onPressed: () =>
-                  context.push(AppRoutePaths.travellerSharingSettings),
-            ),
-          ],
+        return InlineNotice(
+          key: const Key('sharing-before-start'),
+          message: sharing
+              ? l10n.sharingBeforeStartOn
+              : l10n.sharingBeforeStartOff,
         );
       },
     );

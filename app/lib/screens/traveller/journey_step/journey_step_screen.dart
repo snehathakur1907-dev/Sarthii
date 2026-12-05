@@ -22,6 +22,7 @@ import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
 import '../../../widgets/status_message_layout.dart';
 import '../../../widgets/step_indicator.dart';
+import '../../../widgets/traveller_journey_map.dart';
 
 /// The journey on this phone, drawn from its phase (FD39, FD40):
 /// - active: one step in the J03–J06 layout (Figma `1:873`, `1:924`,
@@ -98,6 +99,7 @@ class JourneyStepScreen extends StatelessWidget {
     final Widget page = switch (journey.phase) {
       JourneyPhase.active => _Step(
         plan: plan,
+        journeyId: journey.backendJourneyId,
         index: journey.step,
         place: place,
         banner: banner,
@@ -306,6 +308,7 @@ class _JourneySyncNotice extends StatelessWidget {
 class _Step extends StatelessWidget {
   const _Step({
     required this.plan,
+    required this.journeyId,
     required this.index,
     required this.place,
     required this.banner,
@@ -315,6 +318,7 @@ class _Step extends StatelessWidget {
   });
 
   final JourneyPlan plan;
+  final String? journeyId;
   final int index;
   final String place;
   final Widget? banner;
@@ -380,7 +384,14 @@ class _Step extends StatelessWidget {
             banner,
             const SizedBox(height: AppSpacing.medium),
           ],
-          IllustrationPanel(artwork: artwork, decorative: true),
+          if (plan.route.geometry.isNotEmpty)
+            TravellerJourneyMap(
+              plan: plan,
+              currentStep: index,
+              journeyId: journeyId,
+            )
+          else
+            IllustrationPanel(artwork: artwork, decorative: true),
           const SizedBox(height: AppSpacing.section),
           StepIndicator(current: index + 1, total: steps.length),
           const SizedBox(height: AppSpacing.small),

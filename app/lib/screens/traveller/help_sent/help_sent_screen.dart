@@ -45,10 +45,7 @@ class HelpSentScreen extends StatelessWidget {
                 key: const Key('practice-banner'),
                 message: l10n.practiceBanner,
               )
-            : InlineNotice(
-                key: const Key('emergency-note'),
-                message: l10n.emergencyNote,
-              ),
+            : null,
         actions: [
           if (!practice) const CallCaretakerButton(),
           SarthiButton(
