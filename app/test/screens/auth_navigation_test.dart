@@ -134,9 +134,13 @@ void main() {
     );
     await tester.enterText(field('reset-identifier'), 'me@example.com');
     await tapVisible(tester, find.byKey(const Key('reset-send')));
-    await tester.enterText(field('reset-code'), '1');
+    await tester.enterText(field('reset-code'), '123456');
     await tapVisible(tester, find.byKey(const Key('reset-code-continue')));
     await tester.enterText(field('new-password'), 'a new secure password');
+    await tester.enterText(
+      field('confirm-new-password'),
+      'a new secure password',
+    );
     await tapVisible(tester, find.byKey(const Key('new-password-continue')));
     expect(find.text('Password changed'), findsOneWidget);
 

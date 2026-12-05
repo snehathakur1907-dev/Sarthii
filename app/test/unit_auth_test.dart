@@ -196,6 +196,7 @@ void main() {
       await auth.requestPasswordReset(
         role: UserRole.traveller,
         identifier: 'me@example.com',
+        locale: 'en',
       ),
       isA<ResetUnavailable>(),
     );
@@ -209,9 +210,7 @@ void main() {
     );
     expect(
       await auth.completePasswordReset(
-        role: UserRole.traveller,
-        identifier: 'me@example.com',
-        code: '1',
+        resetAuthorization: 'test-reset-authorization',
         newPassword: 'long enough',
       ),
       isA<ResetUnavailable>(),

@@ -34,10 +34,7 @@ void main() {
   testWidgets('the mock never claims a code was sent', (tester) async {
     await pumpApp(tester, forgot);
     await tapVisible(tester, find.byKey(const Key('reset-send')));
-    expect(
-      find.text('Please enter your email or mobile number.'),
-      findsOneWidget,
-    );
+    expect(find.text('Please enter your email.'), findsOneWidget);
 
     await tester.enterText(field('reset-identifier'), 'me@example.com');
     await tapVisible(tester, find.byKey(const Key('reset-send')));
@@ -52,21 +49,40 @@ void main() {
     await expectAccessibleGuidelines(tester);
   });
 
+  testWidgets('cooldown is explained instead of reported unavailable', (
+    tester,
+  ) async {
+    final auth = FakeAuthService()
+      ..requestResults = [const ResetRateLimited(Duration(seconds: 45))];
+    await pumpApp(tester, forgot, authService: auth);
+    await tester.enterText(field('reset-identifier'), 'me@example.com');
+    await tapVisible(tester, find.byKey(const Key('reset-send')));
+
+    expect(
+      find.text('Please wait before asking for another code.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('No code was sent.'), findsNothing);
+  });
+
   testWidgets('accepted request: code, resend, new password, confirmation', (
     tester,
   ) async {
     final auth = FakeAuthService()
-      ..verifyResults = [const ResetInvalidCode(), const ResetAccepted()];
+      ..verifyResults = [
+        const ResetInvalidCode(),
+        const ResetVerified('test-reset-authorization'),
+      ];
     await pumpApp(tester, forgot, authService: auth);
 
-    await tester.enterText(field('reset-identifier'), '98 1111 2222');
+    await tester.enterText(field('reset-identifier'), 'me@example.com');
     await tapVisible(tester, find.byKey(const Key('reset-send')));
-    expect(find.text('Check your phone'), findsOneWidget);
+    expect(find.text('Check your email'), findsOneWidget);
 
     await tapVisible(tester, find.byKey(const Key('reset-code-continue')));
     expect(find.text('Please enter the code.'), findsOneWidget);
 
-    await tester.enterText(field('reset-code'), '111');
+    await tester.enterText(field('reset-code'), '111111');
     await tapVisible(tester, find.byKey(const Key('reset-code-continue')));
     expect(
       find.text('That code did not match. Please check it and try again.'),
@@ -76,7 +92,7 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('reset-code-resend')));
     expect(find.text('A new code was requested.'), findsOneWidget);
 
-    await tester.enterText(field('reset-code'), '222');
+    await tester.enterText(field('reset-code'), '222222');
     await tapVisible(tester, find.byKey(const Key('reset-code-continue')));
     expect(find.byType(NewPasswordScreen), findsOneWidget);
 
@@ -85,14 +101,18 @@ void main() {
     expect(find.text('Please use at least 8 characters.'), findsOneWidget);
 
     await tester.enterText(field('new-password'), 'a new secure password');
+    await tester.enterText(
+      field('confirm-new-password'),
+      'a new secure password',
+    );
     await tapVisible(tester, find.byKey(const Key('new-password-continue')));
     expect(find.text('Password changed'), findsOneWidget);
     expect(auth.calls, [
-      'request:traveller:98 1111 2222',
-      'verify:98 1111 2222:111',
-      'request:traveller:98 1111 2222',
-      'verify:98 1111 2222:222',
-      'complete:98 1111 2222:222:a new secure password',
+      'request:traveller:me@example.com',
+      'verify:me@example.com:111111',
+      'resend:traveller:me@example.com',
+      'verify:me@example.com:222222',
+      'complete:test-reset-authorization:a new secure password',
     ]);
 
     await tapVisible(tester, find.byKey(const Key('password-changed-sign-in')));
@@ -103,7 +123,10 @@ void main() {
     tester,
   ) async {
     final auth = FakeAuthService()
-      ..requestResults = [const ResetAccepted(), const ResetUnavailable()];
+      ..requestResults = [
+        const ResetAccepted(cooldownSeconds: 0),
+        const ResetUnavailable(),
+      ];
     await pumpApp(tester, forgot, authService: auth);
     await tester.enterText(field('reset-identifier'), 'me@example.com');
     await tapVisible(tester, find.byKey(const Key('reset-send')));
@@ -116,18 +139,19 @@ void main() {
 
   testWidgets('expired code at the last step is explained', (tester) async {
     final auth = FakeAuthService()
-      ..completeResults = [const ResetInvalidCode()];
+      ..completeResults = [const ResetAuthorizationExpired()];
     await pumpApp(tester, forgot, authService: auth);
     await tester.enterText(field('reset-identifier'), 'me@example.com');
     await tapVisible(tester, find.byKey(const Key('reset-send')));
-    await tester.enterText(field('reset-code'), '1');
+    await tester.enterText(field('reset-code'), '123456');
     await tapVisible(tester, find.byKey(const Key('reset-code-continue')));
     await tester.enterText(field('new-password'), 'a new secure password');
-    await tapVisible(tester, find.byKey(const Key('new-password-continue')));
-    expect(
-      find.text('That code did not match. Please check it and try again.'),
-      findsOneWidget,
+    await tester.enterText(
+      field('confirm-new-password'),
+      'a new secure password',
     );
+    await tapVisible(tester, find.byKey(const Key('new-password-continue')));
+    expect(find.textContaining('expired or was already used'), findsOneWidget);
     await tapVisible(tester, find.byKey(const Key('new-password-back')));
     expect(find.byType(ResetCodeScreen), findsOneWidget);
   });
@@ -204,7 +228,7 @@ void main() {
   testWidgets('unavailable reset reads calmly in Nepali', (tester) async {
     await pumpApp(tester, forgot, language: 'ne');
     expect(find.text('आफ्नो पासवर्ड रिसेट गर्नुहोस्'), findsOneWidget);
-    await tester.enterText(field('reset-identifier'), '9800000000');
+    await tester.enterText(field('reset-identifier'), 'me@example.com');
     await tapVisible(tester, find.byKey(const Key('reset-send')));
     expect(find.textContaining('कुनै कोड पठाइएको छैन।'), findsOneWidget);
   });
