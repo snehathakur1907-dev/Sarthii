@@ -203,11 +203,14 @@ class ApiLiveLocationService extends LiveLocationService {
         'accuracyMetres': position.accuracy,
         'observedAt': position.timestamp.toUtc().toIso8601String(),
       },
-      ack: (value) => _set(
-        value is Map && value['success'] == true
-            ? TrackingStatus.active
-            : TrackingStatus.unavailable,
-      ),
+      ack: (value) {
+        final accepted = value is Map && value['success'] == true;
+        if (accepted) {
+          final location = _parse(value['location']);
+          if (location != null) _locations.add(location);
+        }
+        _set(accepted ? TrackingStatus.active : TrackingStatus.unavailable);
+      },
     );
   }
 
@@ -297,7 +300,12 @@ class ApiLiveLocationService extends LiveLocationService {
         {'journeyId': journeyId, 'stepIndex': stepIndex},
         ack: (value) {
           if (!acknowledged.isCompleted) {
-            acknowledged.complete(value is Map && value['success'] == true);
+            final accepted = value is Map && value['success'] == true;
+            if (accepted) {
+              final location = _parse(value['location']);
+              if (location != null) _locations.add(location);
+            }
+            acknowledged.complete(accepted);
           }
         },
       );

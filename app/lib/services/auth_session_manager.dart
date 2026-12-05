@@ -99,9 +99,13 @@ class AuthSessionManager {
     return (await _refreshOnce())?.accessToken;
   }
 
-  /// A request was refused even with a freshly refreshed token: stop, do
-  /// not refresh again (no loops), and sign out.
-  Future<void> sessionRejected() => _end(SessionEndReason.revoked);
+  /// A request was refused even with a freshly refreshed token. End the
+  /// session only when that exact token is still current: another concurrent
+  /// request may already have rotated it while this response was in flight.
+  Future<void> sessionRejected(String rejectedAccessToken) async {
+    if (_tokens?.accessToken != rejectedAccessToken) return;
+    await _end(SessionEndReason.revoked);
+  }
 
   /// Sign out: forget the tokens at once, ask the server to revoke the
   /// session (best effort; a failure does not keep anyone signed in on this

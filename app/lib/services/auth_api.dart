@@ -24,6 +24,43 @@ class AuthApi {
     authenticated: false,
   );
 
+  Future<Map<String, dynamic>> requestPasswordReset({
+    required String role,
+    required String email,
+    required String locale,
+    bool resend = false,
+  }) => _client.post(
+    resend
+        ? '/api/auth/password-reset/resend'
+        : '/api/auth/password-reset/request',
+    body: {'role': role, 'email': email, 'locale': locale},
+    authenticated: false,
+  );
+
+  Future<Map<String, dynamic>> verifyPasswordReset({
+    required String role,
+    required String email,
+    required String otp,
+  }) => _client.post(
+    '/api/auth/password-reset/verify',
+    body: {'role': role, 'email': email, 'otp': otp},
+    authenticated: false,
+  );
+
+  Future<void> completePasswordReset({
+    required String resetAuthorization,
+    required String newPassword,
+  }) async {
+    await _client.post(
+      '/api/auth/password-reset/complete',
+      body: {
+        'resetAuthorization': resetAuthorization,
+        'newPassword': newPassword,
+      },
+      authenticated: false,
+    );
+  }
+
   Future<Map<String, dynamic>> me() => _client.get('/api/auth/me');
 
   /// `POST /api/auth/refresh`: rotates the pair. 401
