@@ -14,6 +14,11 @@ const config = {
   password: 'synthetic-test-password',
   connectionLimit: 7,
   connectTimeout: 4500,
+  tls: {
+    rejectUnauthorized: true,
+    ca: '-----BEGIN CERTIFICATE-----\nsynthetic\n-----END CERTIFICATE-----',
+    mode: 'verify_ca',
+  },
 };
 
 let mockPool;
@@ -53,7 +58,13 @@ test('creates one lazy pool with the validated configuration', () => {
     connectionLimit: 7,
     queueLimit: 0,
     connectTimeout: 4500,
+    ssl: {
+      rejectUnauthorized: true,
+      ca: '-----BEGIN CERTIFICATE-----\nsynthetic\n-----END CERTIFICATE-----',
+      checkServerIdentity: expect.any(Function),
+    },
     charset: 'utf8mb4',
+    timezone: 'Z',
   });
 });
 
@@ -63,20 +74,40 @@ test('reuses the same pool instance', () => {
 });
 
 test('acquires and always releases a connection', async () => {
-  const connection = { release: jest.fn() };
+  const connection = {
+    query: jest.fn().mockResolvedValue(undefined),
+    release: jest.fn(),
+  };
   mockPool.getConnection.mockResolvedValue(connection);
   await expect(withConnection(async (received) => {
     expect(received).toBe(connection);
     return 'result';
   })).resolves.toBe('result');
+  expect(connection.query).toHaveBeenCalledWith("SET time_zone = '+00:00'");
   expect(connection.release).toHaveBeenCalledTimes(1);
 });
 
 test('releases a connection when an operation fails', async () => {
-  const connection = { release: jest.fn() };
+  const connection = {
+    query: jest.fn().mockResolvedValue(undefined),
+    release: jest.fn(),
+  };
   mockPool.getConnection.mockResolvedValue(connection);
   await expect(withConnection(async () => { throw new Error('operation failed'); }))
     .rejects.toThrow('operation failed');
+  expect(connection.release).toHaveBeenCalledTimes(1);
+});
+
+test('releases and sanitizes a connection whose UTC setup fails', async () => {
+  const connection = {
+    query: jest.fn().mockRejectedValue(new Error(config.password)),
+    release: jest.fn(),
+  };
+  mockPool.getConnection.mockResolvedValue(connection);
+
+  await expect(withConnection(() => {})).rejects.toThrow(
+    'Database connection acquisition failed.',
+  );
   expect(connection.release).toHaveBeenCalledTimes(1);
 });
 
