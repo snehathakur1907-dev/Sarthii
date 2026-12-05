@@ -110,7 +110,8 @@ void main() {
   test('offline progress is restored after reopening', () async {
     final store = _MemoryStore();
     final network = _Network(false);
-    final remote = _Remote();
+    final remote = _Remote()
+      ..failure = const ApiFailure(ApiErrorKind.noConnection);
     var account = '5';
     final first = OfflineJourneyService(
       remote,
@@ -136,7 +137,8 @@ void main() {
       idempotencyKey: 'pause-key',
     );
     expect(first.status, JourneySyncStatus.offline);
-    expect(remote.calls, isEmpty);
+    expect(remote.calls, isNotEmpty);
+    expect(remote.calls, everyElement('start:start-key'));
 
     final reopened = OfflineJourneyService(
       remote,
@@ -166,7 +168,8 @@ void main() {
   test('reconnection preserves event order and idempotency keys', () async {
     final store = _MemoryStore();
     final network = _Network(false);
-    final remote = _Remote();
+    final remote = _Remote()
+      ..failure = const ApiFailure(ApiErrorKind.noConnection);
     final service = OfflineJourneyService(
       remote,
       store,
@@ -191,6 +194,8 @@ void main() {
     );
     await service.setSharing(started.id, false);
 
+    remote.failure = null;
+    remote.calls.clear();
     network.setOnline(true);
     await service.synchronize();
     expect(remote.calls, [
@@ -203,6 +208,31 @@ void main() {
     expect(service.serverJourneyId, '91');
     expect((store.rows['5']!['operations'] as List), isEmpty);
   });
+
+  test(
+    'a reachable ADB backend overrides an offline interface signal',
+    () async {
+      final store = _MemoryStore();
+      final remote = _Remote();
+      final service = OfflineJourneyService(
+        remote,
+        store,
+        () => '5',
+        network: _Network(false),
+      );
+
+      final started = await service.start(
+        plan: _plan(),
+        sharing: true,
+        idempotencyKey: 'adb-start',
+      );
+
+      expect(started.id, '91');
+      expect(remote.calls, ['start:adb-start']);
+      expect(service.serverJourneyId, '91');
+      expect(service.status, JourneySyncStatus.online);
+    },
+  );
 
   test(
     'ambiguous failure retries the same key and does not lose the event',
@@ -244,7 +274,8 @@ void main() {
   test('conflict keeps local progress and account clear removes it', () async {
     final store = _MemoryStore();
     final network = _Network(false);
-    final remote = _Remote();
+    final remote = _Remote()
+      ..failure = const ApiFailure(ApiErrorKind.noConnection);
     final service = OfflineJourneyService(
       remote,
       store,
@@ -274,7 +305,7 @@ void main() {
   test('a new trip cannot overwrite an older pending journey', () async {
     final store = _MemoryStore();
     final service = OfflineJourneyService(
-      _Remote(),
+      _Remote()..failure = const ApiFailure(ApiErrorKind.noConnection),
       store,
       () => '5',
       network: _Network(false),
