@@ -73,12 +73,38 @@ sealed class ResetResult {
 /// The service accepted the step (for a request: it reports that a code was
 /// sent; screens only say so after receiving this).
 final class ResetAccepted extends ResetResult {
-  const ResetAccepted();
+  const ResetAccepted({this.cooldownSeconds = 60});
+
+  final int cooldownSeconds;
+}
+
+final class ResetVerified extends ResetResult {
+  const ResetVerified(this.resetAuthorization);
+
+  final String resetAuthorization;
 }
 
 /// The code was wrong or has expired.
 final class ResetInvalidCode extends ResetResult {
   const ResetInvalidCode();
+}
+
+final class ResetExpiredCode extends ResetResult {
+  const ResetExpiredCode();
+}
+
+final class ResetAttemptsExceeded extends ResetResult {
+  const ResetAttemptsExceeded();
+}
+
+final class ResetRateLimited extends ResetResult {
+  const ResetRateLimited(this.retryAfter);
+
+  final Duration retryAfter;
+}
+
+final class ResetAuthorizationExpired extends ResetResult {
+  const ResetAuthorizationExpired();
 }
 
 /// Recovery cannot be done now (for example no server connection).
@@ -112,6 +138,8 @@ abstract interface class AuthService {
   Future<ResetResult> requestPasswordReset({
     required UserRole role,
     required String identifier,
+    required String locale,
+    bool resend = false,
   });
 
   Future<ResetResult> verifyResetCode({
@@ -121,9 +149,7 @@ abstract interface class AuthService {
   });
 
   Future<ResetResult> completePasswordReset({
-    required UserRole role,
-    required String identifier,
-    required String code,
+    required String resetAuthorization,
     required String newPassword,
   });
 }

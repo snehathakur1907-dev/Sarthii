@@ -316,7 +316,6 @@ class ApiPlacesService implements PlacesService {
 
   static bool _valid(PlaceDraft draft) {
     final name = draft.trimmedName;
-    return !(draft.kind == PlaceKind.other && name == null) &&
-        (name == null || name.runes.length <= PlaceDraft.maxNameLength);
+    return name != null && name.runes.length <= PlaceDraft.maxNameLength;
   }
 }

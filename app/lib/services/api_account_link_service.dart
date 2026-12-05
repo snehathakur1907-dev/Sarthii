@@ -296,7 +296,22 @@ class ApiAccountLinkService implements AccountLinkService {
   Future<ContactResult> contactFor({
     required SignedInAccount account,
     required String otherId,
-  }) async => const ContactNoNumber();
+  }) async {
+    if (account.role != UserRole.traveller) return const ContactNoNumber();
+    try {
+      final reply = await _client.get('/api/links/$otherId/contact');
+      final contact = _map(reply['contact']);
+      final number = contact['phoneNumber'];
+      if (number == null) return const ContactNoNumber();
+      if (number is! String || number.trim().isEmpty) {
+        return const ContactUnavailable();
+      }
+      return ContactNumber(number);
+    } on ApiFailure catch (failure) {
+      if (failure.code == 'LINK_NOT_FOUND') return const ContactNotLinked();
+      return const ContactUnavailable();
+    }
+  }
 
   Future<List<Map>> _allPages(String path) async {
     final all = <Map>[];

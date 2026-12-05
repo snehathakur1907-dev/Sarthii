@@ -120,14 +120,18 @@ class ApiAuthService implements AuthService, BackendSessionService {
       final reply = await _api.me();
       final account = _accountFrom(reply);
       if (account.id != stored.userId || account.role != stored.role) {
-        await _session.sessionRejected();
+        await _session.sessionRejected(
+          _session.tokens?.accessToken ?? stored.accessToken,
+        );
         return const NoStoredSession();
       }
       await _store.saveAccount(account);
       return SessionRestored(account);
     } on ApiFailure catch (failure) {
       if (failure.kind == ApiErrorKind.unauthorized) {
-        await _session.sessionRejected();
+        await _session.sessionRejected(
+          _session.tokens?.accessToken ?? stored.accessToken,
+        );
         return const NoStoredSession();
       }
       final cached = await _store.readAccount();
@@ -147,22 +151,80 @@ class ApiAuthService implements AuthService, BackendSessionService {
   Future<ResetResult> requestPasswordReset({
     required UserRole role,
     required String identifier,
-  }) async => const ResetUnavailable();
+    required String locale,
+    bool resend = false,
+  }) async {
+    final normalized = IdentifierNormalizer.normalize(identifier);
+    if (normalized is! EmailIdentifier) return const ResetUnavailable();
+    try {
+      final reply = await _api.requestPasswordReset(
+        role: role.name,
+        email: normalized.email,
+        locale: locale,
+        resend: resend,
+      );
+      final cooldown = reply['cooldownSeconds'];
+      return ResetAccepted(
+        cooldownSeconds: cooldown is int && cooldown > 0 ? cooldown : 60,
+      );
+    } on ApiFailure catch (failure) {
+      if (failure.kind == ApiErrorKind.rateLimited) {
+        return ResetRateLimited(
+          failure.retryAfter ?? const Duration(minutes: 1),
+        );
+      }
+      return const ResetUnavailable();
+    }
+  }
 
   @override
   Future<ResetResult> verifyResetCode({
     required UserRole role,
     required String identifier,
     required String code,
-  }) async => const ResetUnavailable();
+  }) async {
+    final normalized = IdentifierNormalizer.normalize(identifier);
+    if (normalized is! EmailIdentifier) return const ResetInvalidCode();
+    try {
+      final reply = await _api.verifyPasswordReset(
+        role: role.name,
+        email: normalized.email,
+        otp: code,
+      );
+      final authorization = reply['resetAuthorization'];
+      if (authorization is! String || authorization.isEmpty) {
+        return const ResetUnavailable();
+      }
+      return ResetVerified(authorization);
+    } on ApiFailure catch (failure) {
+      return switch (failure.code) {
+        'PASSWORD_RESET_CODE_EXPIRED' => const ResetExpiredCode(),
+        'PASSWORD_RESET_ATTEMPTS_EXCEEDED' => const ResetAttemptsExceeded(),
+        'PASSWORD_RESET_CODE_INVALID' => const ResetInvalidCode(),
+        _ => const ResetUnavailable(),
+      };
+    }
+  }
 
   @override
   Future<ResetResult> completePasswordReset({
-    required UserRole role,
-    required String identifier,
-    required String code,
+    required String resetAuthorization,
     required String newPassword,
-  }) async => const ResetUnavailable();
+  }) async {
+    try {
+      await _api.completePasswordReset(
+        resetAuthorization: resetAuthorization,
+        newPassword: newPassword,
+      );
+      return const ResetAccepted();
+    } on ApiFailure catch (failure) {
+      return switch (failure.code) {
+        'PASSWORD_RESET_AUTHORIZATION_INVALID' =>
+          const ResetAuthorizationExpired(),
+        _ => const ResetUnavailable(),
+      };
+    }
+  }
 
   Future<void> _bestEffortLogout(String accessToken) async {
     try {

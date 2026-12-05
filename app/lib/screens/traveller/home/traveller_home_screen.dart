@@ -37,6 +37,8 @@ class TravellerHomeScreen extends StatefulWidget {
 class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
   Future<List<SavedPlace>>? _places;
   StreamSubscription<String>? _destinationUpdates;
+  StreamSubscription<bool>? _connectionUpdates;
+  Timer? _fallbackTimer;
   String? _watchedTravellerId;
   RealtimeSyncService? _realtime;
 
@@ -52,6 +54,14 @@ class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
       _destinationUpdates = realtime.destinationChanges.listen((changedId) {
         if (mounted && changedId == _watchedTravellerId) _retry();
       });
+      _connectionUpdates?.cancel();
+      _connectionUpdates = realtime.connectionChanges.listen((connected) {
+        if (mounted && connected) _retry();
+      });
+      _fallbackTimer?.cancel();
+      _fallbackTimer = Timer.periodic(const Duration(seconds: 15), (_) {
+        if (mounted && !realtime.connected) _retry();
+      });
       unawaited(realtime.watchDestinations(travellerId));
     }
   }
@@ -59,6 +69,8 @@ class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
   @override
   void dispose() {
     _destinationUpdates?.cancel();
+    _connectionUpdates?.cancel();
+    _fallbackTimer?.cancel();
     final travellerId = _watchedTravellerId;
     if (travellerId != null) {
       unawaited(_realtime!.stopWatchingDestinations(travellerId));
@@ -182,6 +194,11 @@ class _PlaceCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final grouped = <PlaceKind, List<SavedPlace>>{};
+    for (final place in places) {
+      grouped.putIfAbsent(place.kind, () => []).add(place);
+    }
+    final renderedGroups = <PlaceKind>{};
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -196,13 +213,33 @@ class _PlaceCards extends StatelessWidget {
         PictureCardGrid(
           cards: [
             for (final place in places)
-              PictureCard(
-                key: ValueKey('place-${place.id}'),
-                artwork: place.kind.artwork,
-                label: placeLabel(l10n, place),
-                onTap: () =>
-                    context.push(AppRoutePaths.travellerDestination(place.id)),
-              ),
+              if (!(_groupsCategory(place.kind) &&
+                      (grouped[place.kind]?.length ?? 0) > 1) ||
+                  renderedGroups.add(place.kind))
+                PictureCard(
+                  key: ValueKey(
+                    _groupsCategory(place.kind) &&
+                            (grouped[place.kind]?.length ?? 0) > 1
+                        ? 'place-group-${place.kind.name}'
+                        : 'place-${place.id}',
+                  ),
+                  artwork: place.kind.artwork,
+                  label:
+                      _groupsCategory(place.kind) &&
+                          (grouped[place.kind]?.length ?? 0) > 1
+                      ? placeKindLabel(l10n, place.kind)
+                      : placeLabel(l10n, place),
+                  onTap: () {
+                    final groupedCategory =
+                        _groupsCategory(place.kind) &&
+                        (grouped[place.kind]?.length ?? 0) > 1;
+                    context.push(
+                      groupedCategory
+                          ? AppRoutePaths.travellerPlaceGroup(place.kind)
+                          : AppRoutePaths.travellerDestination(place.id),
+                    );
+                  },
+                ),
             PictureCard(
               key: const Key('new-place-card'),
               artwork: AppArtwork.place,
@@ -214,4 +251,12 @@ class _PlaceCards extends StatelessWidget {
       ],
     );
   }
+
+  static bool _groupsCategory(PlaceKind kind) => switch (kind) {
+    PlaceKind.home ||
+    PlaceKind.work ||
+    PlaceKind.centre ||
+    PlaceKind.market => true,
+    PlaceKind.other => false,
+  };
 }

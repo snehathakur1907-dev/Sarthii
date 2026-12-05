@@ -36,13 +36,16 @@ class NewPasswordScreen extends StatefulWidget {
 
 class _NewPasswordScreenState extends State<NewPasswordScreen> {
   final _password = TextEditingController();
+  final _confirmPassword = TextEditingController();
   CredentialIssue? _issue;
+  CredentialIssue? _confirmIssue;
   ResetResult? _failure;
   bool _submitting = false;
 
   @override
   void dispose() {
     _password.dispose();
+    _confirmPassword.dispose();
     super.dispose();
   }
 
@@ -50,15 +53,17 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
     if (_submitting) return;
     setState(() {
       _issue = CredentialValidator.checkNewPassword(_password.text);
+      _confirmIssue = CredentialValidator.checkConfirmPassword(
+        _password.text,
+        _confirmPassword.text,
+      );
       _failure = null;
     });
-    if (_issue != null) return;
+    if (_issue != null || _confirmIssue != null) return;
 
     setState(() => _submitting = true);
     final result = await context.read<AuthService>().completePasswordReset(
-      role: widget.role,
-      identifier: widget.progress.identifier,
-      code: widget.progress.code ?? '',
+      resetAuthorization: widget.progress.resetAuthorization ?? '',
       newPassword: _password.text,
     );
     if (!mounted) return;
@@ -81,6 +86,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
     final l10n = AppLocalizations.of(context);
     final failure = switch (_failure) {
       ResetInvalidCode() => l10n.codeInvalid,
+      ResetAuthorizationExpired() => l10n.resetAuthorizationExpired,
       ResetUnavailable() => l10n.resetUnavailable,
       _ => null,
     };
@@ -106,6 +112,17 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _save(),
             errorText: credentialMessage(l10n, _issue),
+          ),
+          const SizedBox(height: AppSpacing.medium),
+          LabelledTextField(
+            key: const Key('confirm-new-password'),
+            label: l10n.confirmPasswordLabel,
+            controller: _confirmPassword,
+            isPassword: true,
+            autofillHints: const [AutofillHints.newPassword],
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _save(),
+            errorText: credentialMessage(l10n, _confirmIssue),
           ),
           if (failure != null) ...[
             const SizedBox(height: AppSpacing.medium),

@@ -4,13 +4,16 @@ import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/linked_caretaker.dart';
+import '../../../models/signed_in_account.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/account_link_service.dart';
 import '../../../services/caretaker_link_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../widgets/menu_row.dart';
+import '../../../widgets/call_caretaker_button.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
 
@@ -21,9 +24,17 @@ class CallChoiceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final id = context.select<SessionState, String>((s) => s.account?.id ?? '');
+    final account = context.select<SessionState, SignedInAccount?>(
+      (s) => s.account,
+    );
     return FutureBuilder<List<LinkedCaretaker>>(
-      future: context.read<CaretakerLinkService>().linkedCaretakers(id),
+      future: account == null
+          ? Future.value(const <LinkedCaretaker>[])
+          : loadCallableCaretakers(
+              account: account,
+              caretakerLinks: context.read<CaretakerLinkService>(),
+              accountLinks: context.read<AccountLinkService>(),
+            ),
       builder: (context, snapshot) {
         final caretakers = snapshot.data ?? const <LinkedCaretaker>[];
         return SarthiScreenLayout(

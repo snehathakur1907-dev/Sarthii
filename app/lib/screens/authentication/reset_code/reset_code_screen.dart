@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -41,9 +43,28 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
   CredentialIssue? _issue;
   ResetResult? _notice;
   bool _busy = false;
+  Timer? _timer;
+  late DateTime _resendAvailableAt;
+
+  @override
+  void initState() {
+    super.initState();
+    _resendAvailableAt = widget.progress.resendAvailableAt ?? DateTime.now();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted && _secondsRemaining > 0) setState(() {});
+    });
+  }
+
+  int get _secondsRemaining {
+    final milliseconds = _resendAvailableAt
+        .difference(DateTime.now())
+        .inMilliseconds;
+    return milliseconds <= 0 ? 0 : (milliseconds / 1000).ceil();
+  }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _code.dispose();
     super.dispose();
   }
@@ -64,12 +85,12 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
       code: code,
     );
     if (!mounted) return;
-    if (result is ResetAccepted) {
+    if (result is ResetVerified) {
       await context.push(
         AppRoutePaths.auth(widget.role, AuthStep.newPassword),
         extra: PasswordResetProgress(
           identifier: widget.progress.identifier,
-          code: code,
+          resetAuthorization: result.resetAuthorization,
         ),
       );
       if (mounted) setState(() => _busy = false);
@@ -90,11 +111,21 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
     final result = await context.read<AuthService>().requestPasswordReset(
       role: widget.role,
       identifier: widget.progress.identifier,
+      locale: Localizations.localeOf(context).languageCode == 'ne'
+          ? 'ne'
+          : 'en',
+      resend: true,
     );
     if (!mounted) return;
     setState(() {
       _busy = false;
       _notice = result;
+      if (result is ResetAccepted) {
+        _resendAvailableAt = DateTime.now().add(
+          Duration(seconds: result.cooldownSeconds),
+        );
+        _code.clear();
+      }
     });
   }
 
@@ -104,14 +135,16 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
     final notice = switch (_notice) {
       ResetAccepted() => l10n.codeResent,
       ResetInvalidCode() => l10n.codeInvalid,
+      ResetExpiredCode() => l10n.codeExpired,
+      ResetAttemptsExceeded() => l10n.codeAttemptsExceeded,
+      ResetRateLimited() => l10n.resetRateLimited,
+      ResetAuthorizationExpired() || ResetVerified() => null,
       ResetUnavailable() => l10n.resetUnavailable,
       null => null,
     };
 
     return SarthiScreenLayout(
-      title: CredentialValidator.isEmail(widget.progress.identifier)
-          ? l10n.codeTitleEmail
-          : l10n.codeTitlePhone,
+      title: l10n.codeTitleEmail,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -144,10 +177,12 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
         ),
         SarthiButton(
           key: const Key('reset-code-resend'),
-          label: l10n.resendCodeAction,
+          label: _secondsRemaining > 0
+              ? l10n.resendCodeCountdown('$_secondsRemaining')
+              : l10n.resendCodeAction,
           icon: Icons.refresh,
           variant: SarthiButtonVariant.secondary,
-          onPressed: _busy ? null : _resend,
+          onPressed: _busy || _secondsRemaining > 0 ? null : _resend,
         ),
         SarthiButton(
           key: const Key('reset-code-back'),

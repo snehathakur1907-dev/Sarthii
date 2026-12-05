@@ -104,7 +104,7 @@ class ApiClient {
         );
       } on ApiFailure catch (again) {
         if (again.kind == ApiErrorKind.unauthorized) {
-          await session.sessionRejected();
+          await session.sessionRejected(retry);
         }
         rethrow;
       }

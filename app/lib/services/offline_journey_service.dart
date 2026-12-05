@@ -159,16 +159,12 @@ class OfflineJourneyService extends ChangeNotifier
   Future<void> _initialize() async {
     await _network.initialize();
     if (_disposed) return;
-    _status = _network.online
-        ? JourneySyncStatus.online
-        : JourneySyncStatus.offline;
-    notifyListeners();
-    _networkSubscription = _network.changes.listen((online) {
-      if (!online) {
-        _setStatus(JourneySyncStatus.offline);
-      } else {
-        unawaited(synchronize());
-      }
+    // ConnectivityResult describes a device interface, not whether Sarthi's
+    // API is reachable. In local development the emulator can reach the API
+    // through ADB reverse even while Android reports no external network.
+    // Use changes only as a retry hint and let the API request decide status.
+    _networkSubscription = _network.changes.listen((_) {
+      unawaited(synchronize());
     });
   }
 
@@ -273,10 +269,6 @@ class OfflineJourneyService extends ChangeNotifier
     var cached = await _store.read(account);
     _hasStoredJourney = cached != null;
     if (cached == null) {
-      if (!_network.online) {
-        _setStatus(JourneySyncStatus.offline);
-        return null;
-      }
       try {
         final remote = await _remote.restoreCurrent();
         if (remote == null) {
@@ -373,10 +365,6 @@ class OfflineJourneyService extends ChangeNotifier
   );
 
   Future<void> _synchronize() async {
-    if (!_network.online) {
-      _setStatus(JourneySyncStatus.offline);
-      return;
-    }
     final account = _accountId();
     if (account == null) return;
     _lastAccountId = account;

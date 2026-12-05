@@ -26,8 +26,8 @@ import '../../../widgets/sarthi_screen_layout.dart';
 /// One assistance screen for every situation (3H.1): H01 "Stay in a safe
 /// place" (Figma `1:1230`) for feeling lost, and the same layout for a missed
 /// stop (J05), not finding the place (J06) and asking for help (H02). Calm
-/// guidance without directions, the emergency note, then Send help request
-/// (only with a linked caretaker) and Back to my step. The journey is not
+/// guidance without directions, then Send help request (only with a linked
+/// caretaker) and Back to my step. The journey is not
 /// paused, moved on or rerouted. While sharing is off, the current step goes
 /// with the request only if the traveller ticks "Also send my current step".
 class AssistScreen extends StatefulWidget {
@@ -146,7 +146,7 @@ class _AssistScreenState extends State<AssistScreen> {
         return SarthiScreenLayout(
           title: title,
           autoHelp: false,
-          listenText: '$title. $message ${l10n.emergencyNote}',
+          listenText: '$title. $message',
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -167,11 +167,6 @@ class _AssistScreenState extends State<AssistScreen> {
                 key: const Key('assist-message'),
                 style: AppTypography.body,
               ),
-              const SizedBox(height: AppSpacing.medium),
-              InlineNotice(
-                key: const Key('emergency-note'),
-                message: l10n.emergencyNote,
-              ),
               if (offline && !practice) ...[
                 const SizedBox(height: AppSpacing.medium),
                 InlineNotice(
@@ -184,13 +179,6 @@ class _AssistScreenState extends State<AssistScreen> {
                 InlineNotice(
                   key: const Key('assist-no-caretaker'),
                   message: l10n.helpNoCaretaker,
-                ),
-              ],
-              if (canSend && !practice) ...[
-                const SizedBox(height: AppSpacing.medium),
-                InlineNotice(
-                  key: const Key('alert-contact-consent'),
-                  message: l10n.alertContactConsentNote,
                 ),
               ],
               if (canSend && journey.inProgress && !practice) ...[
