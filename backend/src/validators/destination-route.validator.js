@@ -58,16 +58,49 @@ function pagination(query, additionalFields = []) {
 }
 
 function destinationFields(body, requireName) {
-  assertBody(body, ['travellerId', 'name', 'address']);
-  const supplied = ['name', 'address'].filter((field) => body[field] !== undefined);
+  assertBody(body, ['travellerId', 'name', 'address', 'placeKind', 'latitude', 'longitude', 'originMode', 'originPlaceId', 'originPoint', 'routeType', 'boardingPoint', 'exitPoint', 'developmentDemo']);
+  const supplied = ['name', 'address', 'placeKind', 'latitude', 'longitude', 'originMode', 'originPlaceId', 'originPoint', 'routeType', 'boardingPoint', 'exitPoint', 'developmentDemo'].filter((field) => body[field] !== undefined);
   if ((requireName && body.name === undefined) || (!requireName && supplied.length === 0)) {
     throw validationError(requireName ? 'Destination name is required' : 'No update fields supplied');
   }
+  const routeType = enumValue(body.routeType, ['walking', 'walking_bus'], 'Route type', true);
+  const latitude = coordinate(body.latitude, 'Latitude', -90, 90, routeType === undefined);
+  const longitude = coordinate(body.longitude, 'Longitude', -180, 180, routeType === undefined);
+  if ((latitude === undefined) !== (longitude === undefined)) throw validationError('Both coordinates are required');
+  const originMode = enumValue(body.originMode, ['saved_place', 'traveller_current', 'map_point'], 'Origin mode', routeType === undefined);
+  const boardingPoint = point(body.boardingPoint, 'Boarding point', !requireName || routeType !== 'walking_bus');
+  const exitPoint = point(body.exitPoint, 'Exit point', !requireName || routeType !== 'walking_bus');
   return {
     travellerId: positiveId(body.travellerId, 'Traveller ID', true),
     name: text(body.name, 'Destination name', 100, !requireName),
     address: text(body.address, 'Address', 255, true, true),
+    placeKind: enumValue(body.placeKind, ['home', 'work', 'market', 'custom'], 'Place kind', true),
+    latitude, longitude, originMode,
+    originPlaceId: positiveId(body.originPlaceId, 'Origin place ID', originMode !== 'saved_place'),
+    originPoint: point(body.originPoint, 'Origin point', originMode !== 'map_point'),
+    routeType, boardingPoint, exitPoint,
+    developmentDemo: body.developmentDemo === undefined
+      ? (requireName ? false : undefined)
+      : body.developmentDemo === true,
   };
+}
+
+function coordinate(value, label, minimum, maximum, optional = false) {
+  if (optional && value === undefined) return undefined;
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < minimum || value > maximum) throw validationError(`${label} is invalid`);
+  return value;
+}
+
+function enumValue(value, values, label, optional = false) {
+  if (optional && value === undefined) return undefined;
+  if (typeof value !== 'string' || !values.includes(value)) throw validationError(`${label} is invalid`);
+  return value;
+}
+
+function point(value, label, optional = false) {
+  if (optional && value === undefined) return undefined;
+  if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some((key) => !['latitude', 'longitude'].includes(key))) throw validationError(`${label} is invalid`);
+  return { latitude: coordinate(value.latitude, `${label} latitude`, -90, 90), longitude: coordinate(value.longitude, `${label} longitude`, -180, 180) };
 }
 
 function validateDestinationCreate(body) {
@@ -79,7 +112,23 @@ function validateDestinationUpdate(body) {
   if (result.travellerId !== undefined) {
     throw validationError('Traveller ID cannot be changed');
   }
-  return { name: result.name, address: result.address };
+  return { ...result, travellerId: undefined };
+}
+
+function validateRoutePreview(body) {
+  const result = destinationFields(body, true);
+  if (result.travellerId === undefined) throw validationError('Traveller ID is required');
+  if (!result.routeType || !result.originMode) throw validationError('Route configuration is required');
+  return result;
+}
+
+function validateCurrentOrigin(body) {
+  assertBody(body, ['latitude', 'longitude']);
+  if (Object.keys(body).length !== 2) throw validationError('Current coordinates are required');
+  return {
+    latitude: coordinate(body.latitude, 'Latitude', -90, 90),
+    longitude: coordinate(body.longitude, 'Longitude', -180, 180),
+  };
 }
 
 function validatePlaceRequestCreate(body) {
@@ -97,11 +146,11 @@ function validatePlaceRequestCreate(body) {
 }
 
 function validateFulfilment(body) {
-  const result = destinationFields(body, true);
-  if (result.travellerId !== undefined) {
-    throw validationError('Traveller ID is determined by the request');
-  }
-  return { name: result.name, address: result.address };
+  assertBody(body, ['name', 'address']);
+  return {
+    name: text(body.name, 'Destination name', 100),
+    address: text(body.address, 'Address', 255, true, true),
+  };
 }
 
 function bodyMiddleware(validator) {
@@ -199,5 +248,7 @@ module.exports = {
   validatePlaceRequestId: idParam('placeRequestId', 'Place request ID'),
   validatePlaceRequestList,
   validateRouteId: idParam('routeId', 'Route ID'),
+  validateCurrentOrigin: bodyMiddleware(validateCurrentOrigin),
   validateRouteList,
+  validateRoutePreview: bodyMiddleware(validateRoutePreview),
 };

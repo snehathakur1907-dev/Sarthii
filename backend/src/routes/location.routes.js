@@ -1,0 +1,11 @@
+const express = require('express');
+const controller = require('../controllers/location.controller');
+const { authenticate, requireRole } = require('../middleware/auth.middleware');
+const noStore = require('../middleware/no-store.middleware');
+const { validateJourneyId, validateScope } = require('../validators/journey.validator');
+const { validateLocation } = require('../validators/location.validator');
+const router = express.Router();
+router.use('/locations', noStore, authenticate);
+router.post('/locations/journeys/:journeyId', requireRole('traveller'), validateJourneyId, validateLocation, controller.submit);
+router.get('/locations/current', requireRole('caretaker'), validateScope, controller.current);
+module.exports = router;

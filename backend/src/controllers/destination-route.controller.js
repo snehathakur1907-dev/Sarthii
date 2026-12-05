@@ -1,4 +1,5 @@
 const service = require('../services/destination-route.service');
+const { notifyDestinationsChanged } = require('../realtime/location.gateway');
 const { sendSuccess } = require('../utils/api-response');
 
 async function createDestination(request, response) {
@@ -6,6 +7,7 @@ async function createDestination(request, response) {
     request.auth,
     request.validatedBody,
   );
+  await notifyDestinationsChanged(destination.travellerId).catch(() => {});
   return sendSuccess(response, 201, 'Destination created', { destination });
 }
 
@@ -28,6 +30,7 @@ async function updateDestination(request, response) {
     request.validatedParams.destinationId,
     request.validatedBody,
   );
+  await notifyDestinationsChanged(destination.travellerId).catch(() => {});
   return sendSuccess(response, 200, 'Destination updated', { destination });
 }
 
@@ -36,6 +39,7 @@ async function removeDestination(request, response) {
     request.auth,
     request.validatedParams.destinationId,
   );
+  await notifyDestinationsChanged(destination.travellerId).catch(() => {});
   return sendSuccess(response, 200, 'Destination removed', { destination });
 }
 
@@ -69,6 +73,7 @@ async function fulfilPlaceRequest(request, response) {
     request.auth.userId,
     request.validatedBody,
   );
+  await notifyDestinationsChanged(result.destination.travellerId).catch(() => {});
   return sendSuccess(response, 200, 'Place request fulfilled', result);
 }
 
@@ -85,6 +90,20 @@ async function getRouteDetails(request, response) {
   return sendSuccess(response, 200, 'Route details retrieved', { route });
 }
 
+async function previewRoute(request, response) {
+  const preview = await service.previewRoute(request.auth, request.validatedBody);
+  return sendSuccess(response, 200, 'Route preview generated', { preview });
+}
+
+async function resolveCurrentOrigin(request, response) {
+  const route = await service.resolveCurrentOrigin(
+    request.auth,
+    request.validatedParams.routeId,
+    request.validatedBody,
+  );
+  return sendSuccess(response, 201, 'Current-location route generated', { route });
+}
+
 module.exports = {
   cancelPlaceRequest,
   createDestination,
@@ -94,6 +113,8 @@ module.exports = {
   listDestinations,
   listPlaceRequests,
   listRouteOptions,
+  previewRoute,
+  resolveCurrentOrigin,
   removeDestination,
   searchDestinations,
   updateDestination,
