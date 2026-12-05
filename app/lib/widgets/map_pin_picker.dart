@@ -8,6 +8,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import 'sarthi_button.dart';
+import 'sarthi_map_tile_layer.dart';
 
 class MapPinPicker extends StatefulWidget {
   const MapPinPicker({
@@ -53,17 +54,7 @@ class _MapPinPickerState extends State<MapPinPicker> {
                       initialZoom: 16,
                       onPositionChanged: (camera, _) => _centre = camera.center,
                     ),
-                    children: [
-                      TileLayer(
-                        urlTemplate:
-                            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                        userAgentPackageName: 'com.sarthi.sarthi',
-                        tileProvider: NetworkTileProvider(
-                          cachingProvider: const DisabledMapCachingProvider(),
-                          silenceExceptions: true,
-                        ),
-                      ),
-                    ],
+                    children: [const SarthiMapTileLayer()],
                   ),
                 ),
                 const IgnorePointer(

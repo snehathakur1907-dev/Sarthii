@@ -183,6 +183,31 @@ void main() {
     },
   );
 
+  testWidgets('duplicate categories use one card and short-name choices', (
+    tester,
+  ) async {
+    final places = MockPlacesService(
+      seedSamplePlaces: false,
+      places: const {
+        't1': [
+          SavedPlace(id: 'asan', kind: PlaceKind.market, name: 'Asan Market'),
+          SavedPlace(
+            id: 'kalimati',
+            kind: PlaceKind.market,
+            name: 'Kalimati Market',
+          ),
+        ],
+      },
+    );
+    await openHome(tester, places: places);
+    expect(find.text('Market'), findsOneWidget);
+
+    await tapVisible(tester, find.byKey(const ValueKey('place-group-market')));
+    expect(find.text('Choose a place'), findsOneWidget);
+    expect(find.text('Asan Market'), findsOneWidget);
+    expect(find.text('Kalimati Market'), findsOneWidget);
+  });
+
   testWidgets('choosing a place opens J01; no route is ready by default', (
     tester,
   ) async {

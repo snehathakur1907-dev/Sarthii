@@ -278,20 +278,24 @@ void main() {
       expect(await w.seen(), isNull);
     });
 
-    testWidgets('J02 can change the setting before starting', (tester) async {
+    testWidgets('J02 cannot change sharing before starting', (tester) async {
       final w = World();
       final state = await open(tester, w);
       await signIn(tester, w, traveller);
       await state.setJourneySharingDefault('t1', false);
       go(tester, AppRoutePaths.travellerRoute('t1-centre', 'easy'));
       await tester.pumpAndSettle();
-      await tap(tester, 'sharing-before-start-settings');
-      await tap(tester, 'sharing-default-toggle');
-      await tap(tester, 'sharing-default-back');
-      expect(find.textContaining('Journey sharing will be on'), findsOneWidget);
+      expect(
+        find.byKey(const Key('sharing-before-start-settings')),
+        findsNothing,
+      );
+      expect(
+        find.textContaining('Journey sharing will be off'),
+        findsOneWidget,
+      );
       await tap(tester, 'start-trip');
-      expect(read<JourneyState>(tester).sharing, isTrue);
-      expect(await w.seen(), isNotNull);
+      expect(read<JourneyState>(tester).sharing, isFalse);
+      expect(await w.seen(), isNull);
     });
 
     testWidgets('sharing can still be stopped during a trip', (tester) async {

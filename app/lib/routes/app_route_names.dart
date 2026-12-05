@@ -1,3 +1,4 @@
+import '../models/saved_place.dart';
 import '../models/user_role.dart';
 
 /// Names and paths for the routes that currently have working views.
@@ -69,6 +70,10 @@ abstract final class AppRoutePaths {
   /// J01 route choice for one of the traveller's saved places (3G.1).
   static String travellerDestination(String placeId) =>
       '/traveller/places/${Uri.encodeComponent(placeId)}';
+
+  /// A category containing more than one saved destination.
+  static String travellerPlaceGroup(PlaceKind kind) =>
+      '/traveller/place-groups/${kind.name}';
 
   /// J02 overview of one route to that place.
   static String travellerRoute(String placeId, String routeId) =>

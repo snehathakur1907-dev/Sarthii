@@ -20,10 +20,15 @@ class RegistrationDraft {
 
 /// Password-recovery progress carried between T06, T07 and T09.
 class PasswordResetProgress {
-  const PasswordResetProgress({required this.identifier, this.code});
+  const PasswordResetProgress({
+    required this.identifier,
+    this.resetAuthorization,
+    this.resendAvailableAt,
+  });
 
   final String identifier;
-  final String? code;
+  final String? resetAuthorization;
+  final DateTime? resendAvailableAt;
 }
 
 /// Marks that a confirmation or error screen was reached through its flow.

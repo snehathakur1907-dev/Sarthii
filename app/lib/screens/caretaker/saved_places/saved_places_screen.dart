@@ -126,12 +126,19 @@ class _SavedPlacesScreenState extends State<SavedPlacesScreen> {
                   style: AppTypography.body,
                 ),
               for (final place in places) ...[
-                MenuRow(
-                  key: ValueKey('place-${place.id}'),
-                  icon: placeIcon(place.kind),
-                  label: placeLabel(l10n, place),
-                  onTap: () =>
-                      _open(AppRoutePaths.caretakerEditPlace(place.id)),
+                Builder(
+                  builder: (context) {
+                    final label = placeLabel(l10n, place);
+                    final category = placeKindLabel(l10n, place.kind);
+                    return MenuRow(
+                      key: ValueKey('place-${place.id}'),
+                      icon: placeIcon(place.kind),
+                      label: label,
+                      detail: label == category ? null : category,
+                      onTap: () =>
+                          _open(AppRoutePaths.caretakerEditPlace(place.id)),
+                    );
+                  },
                 ),
                 const SizedBox(height: AppSpacing.medium),
               ],

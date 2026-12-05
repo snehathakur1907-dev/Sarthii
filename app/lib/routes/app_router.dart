@@ -76,6 +76,7 @@ import '../screens/traveller/practice_intro/practice_intro_screen.dart';
 import '../screens/traveller/route_choice/route_choice_screen.dart';
 import '../screens/traveller/route_overview/route_overview_screen.dart';
 import '../screens/traveller/home/traveller_home_screen.dart';
+import '../screens/traveller/place_group/place_group_screen.dart';
 import '../screens/traveller/new_place/new_place_screen.dart';
 import '../screens/traveller/place_request/place_request_screen.dart';
 import '../screens/traveller/profile/traveller_profile_screen.dart';
@@ -128,6 +129,20 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutePaths.home(UserRole.traveller),
         builder: (context, state) => const TravellerHomeScreen(),
+      ),
+      GoRoute(
+        path: '/traveller/place-groups/:kind',
+        redirect: (context, state) =>
+            PlaceKind.values.any(
+              (kind) => kind.name == state.pathParameters['kind'],
+            )
+            ? null
+            : AppRoutePaths.home(UserRole.traveller),
+        builder: (context, state) => PlaceGroupScreen(
+          kind: PlaceKind.values.firstWhere(
+            (kind) => kind.name == state.pathParameters['kind'],
+          ),
+        ),
       ),
       GoRoute(
         path: '/traveller/places/:placeId',

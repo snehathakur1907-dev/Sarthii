@@ -6,8 +6,10 @@ import 'package:sarthi/services/auth_service.dart';
 class FakeAuthService implements AuthService {
   SignInResult signInResult = const SignInRejected();
   RegisterResult registerResult = const RegisterSuccess();
-  List<ResetResult> requestResults = [const ResetAccepted()];
-  List<ResetResult> verifyResults = [const ResetAccepted()];
+  List<ResetResult> requestResults = [const ResetAccepted(cooldownSeconds: 0)];
+  List<ResetResult> verifyResults = [
+    const ResetVerified('test-reset-authorization'),
+  ];
   List<ResetResult> completeResults = [const ResetAccepted()];
 
   final calls = <String>[];
@@ -41,8 +43,10 @@ class FakeAuthService implements AuthService {
   Future<ResetResult> requestPasswordReset({
     required UserRole role,
     required String identifier,
+    required String locale,
+    bool resend = false,
   }) async {
-    calls.add('request:${role.name}:$identifier');
+    calls.add('${resend ? 'resend' : 'request'}:${role.name}:$identifier');
     return _next(requestResults);
   }
 
@@ -58,12 +62,10 @@ class FakeAuthService implements AuthService {
 
   @override
   Future<ResetResult> completePasswordReset({
-    required UserRole role,
-    required String identifier,
-    required String code,
+    required String resetAuthorization,
     required String newPassword,
   }) async {
-    calls.add('complete:$identifier:$code:$newPassword');
+    calls.add('complete:$resetAuthorization:$newPassword');
     return _next(completeResults);
   }
 }

@@ -13,6 +13,7 @@ enum CredentialIssue {
   passwordTooShort,
   passwordMismatch,
   codeMissing,
+  codeInvalid,
 }
 
 /// Client-side checks only; the server remains responsible for real
@@ -67,8 +68,13 @@ abstract final class CredentialValidator {
         : null;
   }
 
-  static CredentialIssue? checkCode(String value) =>
-      value.trim().isEmpty ? CredentialIssue.codeMissing : null;
+  static CredentialIssue? checkCode(String value) {
+    final code = value.trim();
+    if (code.isEmpty) return CredentialIssue.codeMissing;
+    return RegExp(r'^\d{6}$').hasMatch(code)
+        ? null
+        : CredentialIssue.codeInvalid;
+  }
 
   static bool isEmail(String identifier) => identifier.contains('@');
 

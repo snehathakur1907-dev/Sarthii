@@ -364,6 +364,160 @@ void main() {
 
   group('authentication adapter (mocked HTTP)', () {
     test(
+      'password recovery uses OTP authorization without storing secrets',
+      () async {
+        final transport = FakeTransport((request) {
+          switch (request.path) {
+            case '/api/auth/password-reset/request':
+              expect(request.data, {
+                'role': 'traveller',
+                'email': 'test@example.com',
+                'locale': 'ne',
+              });
+              return reply(202, {
+                'success': true,
+                'message': 'Conditional request accepted',
+                'cooldownSeconds': 60,
+                'expiresInSeconds': 300,
+              });
+            case '/api/auth/password-reset/resend':
+              return reply(202, {
+                'success': true,
+                'message': 'Conditional request accepted',
+                'cooldownSeconds': 60,
+                'expiresInSeconds': 300,
+              });
+            case '/api/auth/password-reset/verify':
+              expect(request.data, containsPair('otp', '123456'));
+              return reply(200, {
+                'success': true,
+                'message': 'Reset code verified',
+                'resetAuthorization': 'server-reset-authorization',
+                'expiresInSeconds': 600,
+              });
+            case '/api/auth/password-reset/complete':
+              expect(request.data, {
+                'resetAuthorization': 'server-reset-authorization',
+                'newPassword': 'a new secure passphrase',
+              });
+              return reply(200, {
+                'success': true,
+                'message': 'Password reset completed',
+              });
+          }
+          throw StateError('Unexpected request ${request.path}');
+        });
+        final storage = FakeSecureStorage();
+        final service = ApiAuthService(
+          ApiClient(devConfig(), adapter: transport),
+          SecureTokenStore(backend: storage),
+        );
+        final requested = await service.requestPasswordReset(
+          role: UserRole.traveller,
+          identifier: ' TEST@EXAMPLE.COM ',
+          locale: 'ne',
+        );
+        expect(requested, isA<ResetAccepted>());
+        expect((requested as ResetAccepted).cooldownSeconds, 60);
+        expect(
+          await service.requestPasswordReset(
+            role: UserRole.traveller,
+            identifier: 'test@example.com',
+            locale: 'en',
+            resend: true,
+          ),
+          isA<ResetAccepted>(),
+        );
+        final verified = await service.verifyResetCode(
+          role: UserRole.traveller,
+          identifier: 'test@example.com',
+          code: '123456',
+        );
+        expect(verified, isA<ResetVerified>());
+        expect(
+          await service.completePasswordReset(
+            resetAuthorization: (verified as ResetVerified).resetAuthorization,
+            newPassword: 'a new secure passphrase',
+          ),
+          isA<ResetAccepted>(),
+        );
+        expect(storage.values, isEmpty);
+        expect(transport.requests.map((request) => request.path), [
+          '/api/auth/password-reset/request',
+          '/api/auth/password-reset/resend',
+          '/api/auth/password-reset/verify',
+          '/api/auth/password-reset/complete',
+        ]);
+      },
+    );
+
+    test(
+      'password recovery maps expiry, lockout, rate, and network failures',
+      () async {
+        for (final entry in [
+          (422, 'PASSWORD_RESET_CODE_EXPIRED', isA<ResetExpiredCode>()),
+          (
+            429,
+            'PASSWORD_RESET_ATTEMPTS_EXCEEDED',
+            isA<ResetAttemptsExceeded>(),
+          ),
+        ]) {
+          final service = ApiAuthService(
+            ApiClient(
+              devConfig(),
+              adapter: FakeTransport((_) => failure(entry.$1, entry.$2)),
+            ),
+            SecureTokenStore(backend: FakeSecureStorage()),
+          );
+          expect(
+            await service.verifyResetCode(
+              role: UserRole.caretaker,
+              identifier: 'test@example.com',
+              code: '123456',
+            ),
+            entry.$3,
+          );
+        }
+        final limited = ApiAuthService(
+          ApiClient(
+            devConfig(),
+            adapter: FakeTransport(
+              (_) => failure(429, 'PASSWORD_RESET_COOLDOWN', retryAfter: '42'),
+            ),
+          ),
+          SecureTokenStore(backend: FakeSecureStorage()),
+        );
+        final limitedResult = await limited.requestPasswordReset(
+          role: UserRole.traveller,
+          identifier: 'test@example.com',
+          locale: 'en',
+        );
+        expect(limitedResult, isA<ResetRateLimited>());
+        expect((limitedResult as ResetRateLimited).retryAfter.inSeconds, 42);
+        final offline = ApiAuthService(
+          ApiClient(
+            devConfig(),
+            adapter: FakeTransport(
+              (request) => throw DioException.connectionError(
+                requestOptions: request,
+                reason: 'offline',
+              ),
+            ),
+          ),
+          SecureTokenStore(backend: FakeSecureStorage()),
+        );
+        expect(
+          await offline.requestPasswordReset(
+            role: UserRole.caretaker,
+            identifier: 'test@example.com',
+            locale: 'en',
+          ),
+          isA<ResetUnavailable>(),
+        );
+      },
+    );
+
+    test(
       'registration normalizes a mobile and revokes its server session',
       () async {
         final transport = FakeTransport((request) {
@@ -626,6 +780,46 @@ void main() {
       expect(api.transport.requests, hasLength(3));
       expect(api.ended, [SessionEndReason.revoked]);
     });
+
+    test(
+      'a stale second 401 cannot revoke a newer concurrent session',
+      () async {
+        final staleRetryStarted = Completer<void>();
+        final releaseStaleRetry = Completer<void>();
+        var refreshes = 0;
+        final api = connected((request) async {
+          if (request.path == '/api/auth/refresh') {
+            refreshes++;
+            return refreshes == 1
+                ? reply(200, tokenReply('access-2', 'refresh-2'))
+                : reply(200, tokenReply('access-3', 'refresh-3'));
+          }
+          final bearer = bearerOf(request);
+          if (bearer == 'Bearer access-1') {
+            return failure(401, 'ACCESS_TOKEN_INVALID');
+          }
+          if (bearer == 'Bearer access-2') {
+            if (!staleRetryStarted.isCompleted) staleRetryStarted.complete();
+            await releaseStaleRetry.future;
+            return failure(401, 'ACCESS_TOKEN_INVALID');
+          }
+          return reply(200, {'success': true});
+        });
+        await api.session.start(tokens('access-1', 'refresh-1'));
+        final stale = api.client.get('/api/profile');
+        await staleRetryStarted.future;
+        expect(
+          await api.session.accessTokenAfterRejection('access-2'),
+          'access-3',
+        );
+        releaseStaleRetry.complete();
+        await expectLater(stale, throwsA(isA<ApiFailure>()));
+
+        expect(api.session.hasSession, isTrue);
+        expect(api.ended, isEmpty);
+        await expectLater(api.client.get('/api/profile'), completes);
+      },
+    );
 
     test('a network failure while refreshing keeps the session', () async {
       final api = connected(

@@ -267,6 +267,7 @@ void main() {
       expect(find.text('Call Carer'), findsWidgets);
       expect(find.text('Number: 98••••5678'), findsOneWidget);
       expect(find.textContaining('You press call yourself.'), findsOneWidget);
+      expect(find.text('Call on phone'), findsOneWidget);
       await expectAccessibleGuidelines(tester);
 
       w.calls.hold = Completer<void>();
@@ -302,6 +303,8 @@ void main() {
       final w = World(links: fixtureLinks(phones: false));
       await open(tester, w);
       await signIn(tester, w, traveller);
+      await tap(tester, 'help-button');
+      expect(find.byKey(const Key('call-caretaker')), findsNothing);
       go(tester, AppRoutePaths.travellerCallCaretaker('c1'));
       await tester.pumpAndSettle();
       expect(
@@ -313,6 +316,7 @@ void main() {
       );
       expect(find.byKey(const Key('open-phone-app')), findsNothing);
       expect(find.byKey(const Key('call-send-help')), findsOneWidget);
+      expect(find.byKey(const Key('emergency-note')), findsNothing);
     });
 
     testWidgets('several caretakers: choose who to call', (tester) async {
@@ -323,6 +327,31 @@ void main() {
       expect(find.text('Call a caretaker'), findsOneWidget);
       await tap(tester, 'call-caretaker');
       await tap(tester, 'call-c2');
+      await tap(tester, 'open-phone-app');
+      expect(w.calls.dialled, ['9811112222']);
+    });
+
+    testWidgets('only caretakers with a saved number are offered', (
+      tester,
+    ) async {
+      final w = World(
+        links: MockAccountLinkService.byTraveller(
+          const {
+            't1': [
+              LinkedCaretaker(id: 'c1', name: 'No number'),
+              LinkedCaretaker(id: 'c2', name: 'Callable'),
+            ],
+          },
+          travellerNames: const {'t1': 'Asha'},
+          phones: const {'c2': '9811112222'},
+        ),
+      );
+      await open(tester, w);
+      await signIn(tester, w, traveller);
+      await tap(tester, 'help-button');
+      expect(find.text('Call Callable'), findsOneWidget);
+      expect(find.textContaining('No number'), findsNothing);
+      await tap(tester, 'call-caretaker');
       await tap(tester, 'open-phone-app');
       expect(w.calls.dialled, ['9811112222']);
     });

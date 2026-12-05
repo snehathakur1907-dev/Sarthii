@@ -201,11 +201,14 @@ void main() {
         expect(find.text(line), findsOneWidget, reason: line);
       }
       expect(find.byKey(const Key('route-incomplete')), findsNothing);
+      expect(find.text('Sharing settings'), findsNothing);
+      expect(find.textContaining('turn it off during the trip'), findsNothing);
       await expectAccessibleGuidelines(tester);
 
       await tapVisible(tester, find.byKey(const Key('start-trip')));
       expect(find.text('Walk to the bus stop'), findsOneWidget);
       expect(find.text('STEP 1 OF 4'), findsOneWidget);
+      expect(find.byKey(const Key('traveller-journey-map')), findsOneWidget);
       // Leaving from the first step asks first, then shows Trip ended.
       await systemBack(tester);
       await tapVisible(tester, find.byKey(const Key('confirm-end-trip')));

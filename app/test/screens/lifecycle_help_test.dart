@@ -6,9 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/providers/speech_controller.dart';
 import 'package:sarthi/routes/app_route_names.dart';
-import 'package:sarthi/screens/authentication/sign_in/sign_in_screen.dart';
 import 'package:sarthi/screens/caretaker/help/caretaker_help_screen.dart';
-import 'package:sarthi/screens/common/general_help/general_help_screen.dart';
 import 'package:sarthi/screens/traveller/help/help_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
 
@@ -162,40 +160,17 @@ void main() {
       });
     }
 
-    testWidgets('T03 Ask a caretaker for help: guidance only, nothing sent', (
-      tester,
-    ) async {
-      final auth = FakeAuthService()..signInResult = const SignInRejected();
-      await pumpApp(tester, AppRoutePaths.travellerSignIn, authService: auth);
-      await tester.enterText(field('sign-in-identifier'), 'me@example.com');
-      await tester.enterText(field('sign-in-password'), 'wrong pass 123');
-      FocusManager.instance.primaryFocus?.unfocus();
-      await tester.pumpAndSettle();
-      await tapVisible(tester, find.byKey(const Key('sign-in-submit')));
-      expect(find.text('Try your password again'), findsOneWidget);
-      expect(find.text('Ask a caretaker for help'), findsOneWidget);
-      await tapVisible(tester, find.byKey(const Key('sign-in-failed-help')));
-
-      expect(find.byType(GeneralHelpScreen), findsOneWidget);
-      // No account details, contacts or numbers before sign-in.
-      expect(find.textContaining('me@example.com'), findsNothing);
-      expect(find.textContaining(RegExp(r'\d{6,}')), findsNothing);
-      expect(find.textContaining('sent'), findsNothing);
-      expect(find.byKey(const Key('call-caretaker')), findsNothing);
-      // No HELP button before sign-in, on the help screen either.
-      expect(find.byKey(const Key('help-button')), findsNothing);
-
-      await tapVisible(tester, find.byKey(const Key('general-help-sign-in')));
-      expect(find.byType(SignInScreen), findsOneWidget);
-    });
-
-    testWidgets('T03 still offers password recovery', (tester) async {
-      await failSignIn(tester, UserRole.caretaker);
-      expect(find.byKey(const Key('sign-in-failed-forgot')), findsOneWidget);
-      await tapVisible(tester, find.byKey(const Key('sign-in-failed-help')));
-      await tapVisible(tester, find.byKey(const Key('general-help-forgot')));
-      expect(find.byType(GeneralHelpScreen), findsNothing);
-    });
+    for (final role in UserRole.values) {
+      testWidgets('T03 for ${role.name} has retry and recovery only', (
+        tester,
+      ) async {
+        await failSignIn(tester, role);
+        expect(find.byKey(const Key('sign-in-failed-retry')), findsOneWidget);
+        expect(find.byKey(const Key('sign-in-failed-forgot')), findsOneWidget);
+        expect(find.byKey(const Key('sign-in-failed-help')), findsNothing);
+        expect(find.text('Ask a caretaker for help'), findsNothing);
+      });
+    }
   });
 
   group('HELP by role', () {
@@ -220,8 +195,14 @@ void main() {
       await tap(tester, 'help-button');
       expect(find.byType(CaretakerHelpScreen), findsOneWidget);
       expect(find.text('Help for caretakers'), findsOneWidget);
-      expect(find.textContaining('does not send SMS'), findsOneWidget);
-      expect(find.textContaining('not an emergency service'), findsOneWidget);
+      expect(
+        find.text(
+          'Help requests and updates from your travellers appear in Sarthi, '
+          'under Alerts and on the journey screen.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('caretaker-help-safety')), findsNothing);
       await expectAccessibleGuidelines(tester);
       await tap(tester, 'caretaker-help-alerts');
       expect(find.byType(CaretakerHelpScreen), findsNothing);
@@ -276,8 +257,13 @@ void main() {
           size: narrowPhone,
           textScale: 2,
         );
-        await tapVisible(tester, find.byKey(const Key('sign-in-failed-help')));
-        expect(find.byType(GeneralHelpScreen), findsOneWidget);
+        expect(find.byKey(const Key('sign-in-failed-help')), findsNothing);
+        await tester.drag(
+          find.byType(Scrollable).first,
+          const Offset(0, -5000),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('sign-in-failed-forgot')), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
 

@@ -1,4 +1,5 @@
 import 'package:sarthi/models/travel_route.dart';
+import 'package:sarthi/models/saved_place.dart';
 
 // TEST FIXTURES ONLY: generic practice wording with no real stops, roads or
 // timings. The app's own route mock is empty (FD38).
@@ -24,11 +25,38 @@ TravelRoute easiest(String placeId, {bool practice = false}) => TravelRoute(
   id: 'easy',
   placeId: placeId,
   kind: RouteKind.easiest,
-  steps: const [walk, board, getOff, arrive],
+  steps: const [
+    JourneyStep(
+      kind: StepKind.walkToStop,
+      instruction: 'Walk to your bus stop',
+      position: GeoPoint(27.7172, 85.3240),
+    ),
+    JourneyStep(
+      kind: StepKind.board,
+      instruction: 'Get on the blue bus',
+      position: GeoPoint(27.7178, 85.3246),
+    ),
+    JourneyStep(
+      kind: StepKind.getOff,
+      instruction: 'Get off at your stop',
+      position: GeoPoint(27.7184, 85.3252),
+    ),
+    JourneyStep(
+      kind: StepKind.walkToDestination,
+      instruction: 'Walk to the Centre',
+      position: GeoPoint(27.7190, 85.3260),
+    ),
+  ],
   durationMinutes: 35,
   busCount: 1,
   walkMinutes: 5,
   isPractice: practice,
+  geometry: const [
+    GeoPoint(27.7172, 85.3240),
+    GeoPoint(27.7178, 85.3246),
+    GeoPoint(27.7184, 85.3252),
+    GeoPoint(27.7190, 85.3260),
+  ],
 );
 
 /// Like Figma's alternative routes: it stops after the second bus (C5).

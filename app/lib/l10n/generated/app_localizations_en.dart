@@ -408,7 +408,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetTitle => 'Reset your password';
 
   @override
-  String get resetIntro => 'Enter the email or mobile number for your account.';
+  String get resetIntro => 'Enter the registered email for your account.';
 
   @override
   String get sendCodeAction => 'Send reset code';
@@ -424,13 +424,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get codeTitleEmail => 'Check your email';
 
   @override
-  String get codeIntro => 'Enter the code from your message.';
+  String get codeIntro =>
+      'If this email is registered and the message was accepted, enter the 6-digit code from the email.';
 
   @override
   String get codeLabel => 'Code';
 
   @override
   String get codeMissing => 'Please enter the code.';
+
+  @override
+  String get codeFormatInvalid => 'Enter all 6 digits from the email.';
 
   @override
   String get codeInvalid =>
@@ -441,6 +445,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codeResent => 'A new code was requested.';
+
+  @override
+  String get codeExpired =>
+      'That code has expired. Send a new code and try again.';
+
+  @override
+  String get codeAttemptsExceeded =>
+      'There were too many incorrect tries. Send a new code to continue.';
+
+  @override
+  String get resetRateLimited => 'Please wait before asking for another code.';
+
+  @override
+  String get resetAuthorizationExpired =>
+      'This reset has expired or was already used. Start again to get a new code.';
+
+  @override
+  String resendCodeCountdown(String count) {
+    return 'Send a new code in ${count}s';
+  }
 
   @override
   String get newPasswordTitle => 'Create a new password';
@@ -757,16 +781,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeKindOther => 'Other place';
 
   @override
-  String get placeNameLabel => 'Place name';
+  String get placeNameLabel => 'Short place name';
 
   @override
-  String get placeNameHint => 'Needed for Other place';
+  String get placeNameHint => 'For example, Asan Market or Office A';
 
   @override
   String get placeNameMissing => 'Give this place a name.';
 
   @override
   String get placeNameTooLong => 'Use 40 characters or fewer.';
+
+  @override
+  String get chooseSavedPlaceTitle => 'Choose a place';
+
+  @override
+  String choosePlaceInCategory(String category) {
+    return 'Choose which $category you want to visit.';
+  }
+
+  @override
+  String numberedPlaceLabel(String category, String number) {
+    return '$category $number';
+  }
 
   @override
   String placeNameTaken(String place) {
@@ -1615,7 +1652,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharingBeforeStartOn =>
-      'Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.';
+      'Journey sharing will be on: your caretaker will see your journey steps and live GPS location.';
 
   @override
   String get helpTitle => 'Help is here';
@@ -1762,7 +1799,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get openPhoneAppAction => 'Open phone app';
+  String get openPhoneAppAction => 'Call on phone';
 
   @override
   String get callOpened =>
@@ -1937,7 +1974,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caretakerHelpMessage =>
-      'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.';
+      'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen.';
 
   @override
   String get caretakerHelpSafety =>

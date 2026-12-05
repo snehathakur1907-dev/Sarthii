@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/mock/mock_auth_service.dart';
+import 'package:sarthi/models/signed_in_account.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
+import 'package:sarthi/screens/authentication/sign_in/sign_in_screen.dart';
 import 'package:sarthi/screens/caretaker/dashboard/caretaker_dashboard_screen.dart';
 import 'package:sarthi/screens/authentication/sign_in_failed/sign_in_failed_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
@@ -10,6 +12,23 @@ import 'package:sarthi/services/auth_service.dart';
 import '../helpers/fake_auth_service.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/pump_sarthi.dart';
+
+class _RetryAuthService extends FakeAuthService {
+  int attempts = 0;
+
+  @override
+  Future<SignInResult> signIn({
+    required UserRole role,
+    required String identifier,
+    required String password,
+  }) async {
+    attempts++;
+    if (password != 'correct pass 123') return const SignInRejected();
+    return SignInSuccess(
+      SignedInAccount(id: role.name, role: role, name: 'Test Person'),
+    );
+  }
+}
 
 void main() {
   const identifier = Key('sign-in-identifier');
@@ -83,6 +102,39 @@ void main() {
     expect(find.text('Try your password again'), findsOneWidget);
     expect(find.byType(CaretakerDashboardScreen), findsNothing);
   });
+
+  for (final role in UserRole.values) {
+    testWidgets('${role.name} can submit again after a rejected password', (
+      tester,
+    ) async {
+      final auth = _RetryAuthService();
+      await pumpApp(
+        tester,
+        AppRoutePaths.auth(role, AuthStep.signIn),
+        authService: auth,
+      );
+      await fill(tester, 'person@example.com', 'wrong pass');
+      await tapVisible(tester, find.byKey(submit));
+      expect(find.byType(SignInFailedScreen), findsOneWidget);
+
+      await tapVisible(tester, find.byKey(const Key('sign-in-failed-retry')));
+      expect(
+        tester.widget<TextField>(field(identifier)).controller?.text,
+        'person@example.com',
+      );
+      expect(
+        tester.widget<TextField>(field(password)).controller?.text,
+        isEmpty,
+      );
+
+      await tester.enterText(field(password), 'correct pass 123');
+      await tapVisible(tester, find.byKey(submit));
+
+      expect(auth.attempts, 2);
+      expect(find.byType(SignInFailedScreen), findsNothing);
+      expect(find.byType(SignInScreen), findsNothing);
+    });
+  }
 
   MockAuthService caretakerAccount() => MockAuthService(
     accounts: const [

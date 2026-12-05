@@ -65,9 +65,8 @@ class SavedPlace {
   final PlaceRouteConfiguration? routeConfiguration;
 }
 
-/// What a caretaker enters for a new or edited place: its picture and an
-/// optional name ("Other" places need one). Map location and the familiar
-/// route are added with the backend and 3G.
+/// What a caretaker enters for a new or edited place: its category and a
+/// short name that distinguishes it from other places in that category.
 class PlaceDraft {
   const PlaceDraft({
     required this.kind,
@@ -83,7 +82,7 @@ class PlaceDraft {
   final GeoPoint? coordinates;
   final PlaceRouteConfiguration? routeConfiguration;
 
-  /// Longest name accepted, so labels stay readable on picture cards.
+  /// Longest short name accepted, so labels stay readable on cards.
   static const maxNameLength = 40;
 
   String? get trimmedName {

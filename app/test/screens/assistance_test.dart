@@ -165,13 +165,7 @@ void main() {
     await tap(tester, 'help-button');
     expect(find.text('Help is here'), findsOneWidget);
     expect(find.text('Carer is your trusted contact.'), findsOneWidget);
-    expect(
-      find.text(
-        'Sarthi is not an emergency service. If you are in danger now, ask '
-        'a nearby adult or the police for help.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.byKey(const Key('emergency-note')), findsNothing);
     // HELP on the help screen does not open itself again.
     expect(helpButton(tester).onPressed, isNull);
     await expectAccessibleGuidelines(tester);
@@ -198,14 +192,7 @@ void main() {
     await tap(tester, 'help-button');
     await tap(tester, 'help-send');
     expect(find.text('Ask for help'), findsOneWidget);
-    expect(
-      find.text(
-        'Sending lets linked caretakers use your saved mobile number to call '
-        'you about this request for 24 hours. If you have no saved number, '
-        'they cannot call.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.byKey(const Key('alert-contact-consent')), findsNothing);
     w.alerts.hold = Completer<void>();
     await tester.tap(find.byKey(const Key('assist-send')));
     await tester.pump();
@@ -216,6 +203,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(w.alerts.raises, 1, reason: 'one request for a double tap');
     expect(find.text('Help request sent'), findsOneWidget);
+    expect(find.byKey(const Key('emergency-note')), findsNothing);
     expect(
       find.text(
         'Your caretaker can see your request in Sarthi. Stay in a safe place.',
@@ -455,7 +443,8 @@ void main() {
       await signIn(tester, w, traveller);
       await tap(tester, 'help-button');
       expect(find.text('सहयोग यहाँ छ'), findsOneWidget);
-      expect(find.textContaining('सार्थी आपतकालीन सेवा होइन'), findsOneWidget);
+      expect(find.text('Carer तपाईंको भरपर्दो सम्पर्क हुनुहुन्छ।'), findsOneWidget);
+      expect(find.byKey(const Key('emergency-note')), findsNothing);
     });
   });
 }

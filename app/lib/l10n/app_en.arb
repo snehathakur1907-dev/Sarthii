@@ -524,7 +524,7 @@
   "@resetTitle": {
     "description": "Title of T06."
   },
-  "resetIntro": "Enter the email or mobile number for your account.",
+  "resetIntro": "Enter the registered email for your account.",
   "@resetIntro": {
     "description": "Supporting text on T06."
   },
@@ -544,7 +544,7 @@
   "@codeTitleEmail": {
     "description": "Title of T07 for an email address."
   },
-  "codeIntro": "Enter the code from your message.",
+  "codeIntro": "If this email is registered and the message was accepted, enter the 6-digit code from the email.",
   "@codeIntro": {
     "description": "Supporting text on T07."
   },
@@ -556,6 +556,7 @@
   "@codeMissing": {
     "description": "Validation message."
   },
+  "codeFormatInvalid": "Enter all 6 digits from the email.",
   "codeInvalid": "That code did not match. Please check it and try again.",
   "@codeInvalid": {
     "description": "Shown when a reset code is wrong or expired."
@@ -567,6 +568,15 @@
   "codeResent": "A new code was requested.",
   "@codeResent": {
     "description": "Shown only after the service accepts a new request."
+  },
+  "codeExpired": "That code has expired. Send a new code and try again.",
+  "codeAttemptsExceeded": "There were too many incorrect tries. Send a new code to continue.",
+  "resetRateLimited": "Please wait before asking for another code.",
+  "resetAuthorizationExpired": "This reset has expired or was already used. Start again to get a new code.",
+  "resendCodeCountdown": "Send a new code in {count}s",
+  "@resendCodeCountdown": {
+    "description": "Disabled resend button during the cooldown.",
+    "placeholders": {"count": {"type": "String"}}
   },
   "newPasswordTitle": "Create a new password",
   "@newPasswordTitle": {
@@ -1033,11 +1043,11 @@
   "@placeKindOther": {
     "description": "Picture choice for a place that is not home, centre or market."
   },
-  "placeNameLabel": "Place name",
+  "placeNameLabel": "Short place name",
   "@placeNameLabel": {
     "description": "C13 name field."
   },
-  "placeNameHint": "Needed for Other place",
+  "placeNameHint": "For example, Asan Market or Office A",
   "@placeNameHint": {
     "description": "Hint under the place name field."
   },
@@ -1046,6 +1056,20 @@
     "description": "Validation: Other place without a name."
   },
   "placeNameTooLong": "Use 40 characters or fewer.",
+  "chooseSavedPlaceTitle": "Choose a place",
+  "choosePlaceInCategory": "Choose which {category} you want to visit.",
+  "@choosePlaceInCategory": {
+    "description": "Instruction above places within one category.",
+    "placeholders": {"category": {"type": "String"}}
+  },
+  "numberedPlaceLabel": "{category} {number}",
+  "@numberedPlaceLabel": {
+    "description": "Fallback for legacy places without a short name.",
+    "placeholders": {
+      "category": {"type": "String"},
+      "number": {"type": "String"}
+    }
+  },
   "@placeNameTooLong": {
     "description": "Validation: name too long."
   },
@@ -2330,7 +2354,7 @@
       }
     }
   },
-  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.",
+  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps and live GPS location.",
   "@sharingBeforeStartOn": {
     "description": "J02: sharing status before starting (FD40)."
   },
@@ -2529,7 +2553,7 @@
       }
     }
   },
-  "openPhoneAppAction": "Open phone app",
+  "openPhoneAppAction": "Call on phone",
   "@openPhoneAppAction": {
     "description": "Opens the dialler."
   },
@@ -2742,7 +2766,7 @@
   "@caretakerHelpTitle": {
     "description": "Caretaker HELP screen."
   },
-  "caretakerHelpMessage": "Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.",
+  "caretakerHelpMessage": "Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen.",
   "@caretakerHelpMessage": {
     "description": "Caretaker HELP screen."
   },

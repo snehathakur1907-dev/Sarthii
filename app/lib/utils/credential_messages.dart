@@ -16,6 +16,7 @@ String? credentialMessage(AppLocalizations l10n, CredentialIssue? issue) {
     CredentialIssue.passwordTooShort => l10n.passwordTooShort(count),
     CredentialIssue.passwordMismatch => l10n.passwordMismatch,
     CredentialIssue.codeMissing => l10n.codeMissing,
+    CredentialIssue.codeInvalid => l10n.codeFormatInvalid,
     null => null,
   };
 }
