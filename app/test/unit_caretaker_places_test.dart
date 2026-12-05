@@ -29,7 +29,7 @@ class _BrokenLinks implements LinkedTravellerService {
 
 void main() {
   group('PlaceDraftValidator', () {
-    test('other places need a name; named kinds do not', () {
+    test('every place needs a distinguishing short name', () {
       expect(
         PlaceDraftValidator.check(const PlaceDraft(kind: PlaceKind.other)),
         PlaceDraftIssue.nameMissing,
@@ -42,6 +42,12 @@ void main() {
       );
       expect(
         PlaceDraftValidator.check(const PlaceDraft(kind: PlaceKind.home)),
+        PlaceDraftIssue.nameMissing,
+      );
+      expect(
+        PlaceDraftValidator.check(
+          const PlaceDraft(kind: PlaceKind.home, name: 'Main Home'),
+        ),
         isNull,
       );
     });

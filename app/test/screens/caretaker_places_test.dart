@@ -263,7 +263,9 @@ void main() {
       expect(find.text('Library'), findsOneWidget);
     });
 
-    testWidgets('a named kind can be saved without a name', (tester) async {
+    testWidgets('a named kind requires a distinguishing short name', (
+      tester,
+    ) async {
       final w = await start(tester);
       await openPlaces(tester);
       await tapVisible(tester, find.byKey(const Key('add-place')));
@@ -273,8 +275,11 @@ void main() {
         isSemantics(label: 'Market', isButton: true, isSelected: true),
       );
       await tapVisible(tester, find.byKey(const Key('add-place-continue')));
+      expect(find.text('Give this place a name.'), findsOneWidget);
+      await tester.enterText(field('place-name'), 'Asan Market');
+      await tapVisible(tester, find.byKey(const Key('add-place-continue')));
       await tapVisible(tester, find.byKey(const Key('save-place')));
-      expect(find.text('Market saved'), findsOneWidget);
+      expect(find.text('Asan Market saved'), findsOneWidget);
       expect(
         (await w.places.savedPlaces('t-asha'))
             .where((p) => p.kind == PlaceKind.market),
@@ -393,6 +398,7 @@ void main() {
       await tapVisible(tester, find.text('Choose a starting point on the map'));
       expect(find.byKey(const Key('origin-place-dropdown')), findsNothing);
       expect(find.text('Starting point'), findsWidgets);
+      await tester.enterText(field('place-name'), 'Main Home');
       await tapVisible(tester, find.byKey(const Key('save-changes')));
       await tester.tap(find.byKey(const Key('confirm-route-preview')));
       await tester.pumpAndSettle();
@@ -499,6 +505,7 @@ void main() {
       await openPlaces(tester);
       await tapVisible(tester, find.byKey(const ValueKey('place-t-asha-home')));
       w.links.removeLink('c1', 't-asha');
+      await tester.enterText(field('place-name'), 'Main Home');
       await tapVisible(tester, find.byKey(const Key('save-changes')));
       await tapVisible(tester, find.byKey(const Key('confirm-route-preview')));
       expect(find.byKey(const Key('edit-place-notice')), findsOneWidget);
