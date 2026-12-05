@@ -1,7 +1,13 @@
 const jwt = require('jsonwebtoken');
+const crypto = require('node:crypto');
 const request = require('supertest');
 const { closePool, getPool } = require('../../src/config/database-pool');
 const { loadAuthConfig } = require('../../src/config/auth');
+
+jest.mock('../../src/services/email.service', () => ({
+  sendPasswordResetOtp: jest.fn().mockResolvedValue({ providerId: 'test-message-id' }),
+}));
+const { sendPasswordResetOtp } = require('../../src/services/email.service');
 
 if (process.env.NODE_ENV !== 'test' || process.env.DB_NAME !== 'sarthi_auth_test') {
   throw new Error('Authentication acceptance tests require sarthi_auth_test.');
@@ -53,9 +59,16 @@ beforeAll(async () => {
   const pool = getPool();
   const [database] = await pool.query('SELECT DATABASE() AS name');
   expect(database[0].name).toBe('sarthi_auth_test');
+  await pool.query('DELETE FROM password_reset_requests');
   await pool.query('DELETE FROM auth_refresh_sessions');
   await pool.query('DELETE FROM user_preferences');
   await pool.query('DELETE FROM users');
+});
+
+afterEach(() => {
+  sendPasswordResetOtp.mockReset();
+  sendPasswordResetOtp.mockResolvedValue({ providerId: 'test-message-id' });
+  jest.restoreAllMocks();
 });
 
 afterAll(async () => {
@@ -105,7 +118,7 @@ test.each([
   [{ role: 'helper' }, 'VALIDATION_ERROR'],
   [{ email: 'not-an-email' }, 'VALIDATION_ERROR'],
   [{ email: undefined, mobile: '9812345678' }, 'VALIDATION_ERROR'],
-  [{ password: 'too short' }, 'PASSWORD_TOO_SHORT'],
+  [{ password: 'short12' }, 'PASSWORD_TOO_SHORT'],
   [{ password: 'x'.repeat(73) }, 'PASSWORD_TOO_LONG'],
   [{ password: 'password123456789' }, 'PASSWORD_COMPROMISED'],
   [{ accountStatus: 'active' }, 'VALIDATION_ERROR'],
@@ -286,4 +299,161 @@ test('login rate limiting returns Retry-After after five identifier failures', a
   expect(limited.body.code).toBe('LOGIN_RATE_LIMITED');
   expect(Number(limited.headers['retry-after'])).toBeGreaterThan(0);
   expectNoStore(limited);
+});
+
+test.each(['traveller', 'caretaker'])('resets a %s password, consumes authorization, and revokes sessions', async (role) => {
+  const email = nextEmail(`reset-${role}`);
+  const created = await register({ role, email });
+  jest.spyOn(crypto, 'randomInt').mockReturnValue(123456);
+  const requested = await request(app).post('/api/auth/password-reset/request').send({
+    role,
+    email,
+    locale: role === 'traveller' ? 'en' : 'ne',
+  });
+  expect(requested.status).toBe(202);
+  expect(requested.body).not.toHaveProperty('emailDispatched');
+  expect(sendPasswordResetOtp).toHaveBeenCalledWith(expect.objectContaining({
+    toEmail: email,
+    otp: '123456',
+  }));
+
+  const verified = await request(app).post('/api/auth/password-reset/verify').send({
+    role,
+    email,
+    otp: '123456',
+  });
+  expect(verified.status).toBe(200);
+  expect(verified.body.resetAuthorization).toMatch(/^[A-Za-z0-9_-]{43}$/);
+
+  const newPassword = 'another calm secure passphrase';
+  const completed = await request(app).post('/api/auth/password-reset/complete').send({
+    resetAuthorization: verified.body.resetAuthorization,
+    newPassword,
+  });
+  expect(completed.status).toBe(200);
+  const replay = await request(app).post('/api/auth/password-reset/complete').send({
+    resetAuthorization: verified.body.resetAuthorization,
+    newPassword: 'yet another secure passphrase',
+  });
+  expect(replay.status).toBe(401);
+
+  const oldSession = await request(app).get('/api/auth/me')
+    .set('Authorization', `Bearer ${created.body.accessToken}`);
+  expect(oldSession.status).toBe(401);
+  expect((await request(app).post('/api/auth/login').send({ identifier: email, password })).status).toBe(401);
+  expect((await request(app).post('/api/auth/login').send({ identifier: email, password: newPassword })).status).toBe(200);
+});
+
+test('resend invalidates the previous OTP and enforces the cooldown', async () => {
+  const email = nextEmail('resend');
+  await register({ email });
+  jest.spyOn(crypto, 'randomInt')
+    .mockReturnValueOnce(111111)
+    .mockReturnValueOnce(999999)
+    .mockReturnValueOnce(222222);
+  const body = { role: 'traveller', email, locale: 'en' };
+  expect((await request(app).post('/api/auth/password-reset/request').send(body)).status).toBe(202);
+  const early = await request(app).post('/api/auth/password-reset/resend').send(body);
+  expect(early.status).toBe(429);
+  expect(early.body.code).toBe('PASSWORD_RESET_COOLDOWN');
+  expect(Number(early.headers['retry-after'])).toBeGreaterThan(0);
+  await getPool().execute(
+    `UPDATE password_reset_requests SET created_at = UTC_TIMESTAMP(6) - INTERVAL 61 SECOND
+      WHERE identifier_hash = (SELECT identifier_hash FROM (SELECT identifier_hash FROM password_reset_requests ORDER BY id DESC LIMIT 1) x)`,
+  );
+  expect((await request(app).post('/api/auth/password-reset/resend').send(body)).status).toBe(202);
+  expect((await request(app).post('/api/auth/password-reset/verify').send({
+    role: 'traveller', email, otp: '111111',
+  })).status).toBe(422);
+  expect((await request(app).post('/api/auth/password-reset/verify').send({
+    role: 'traveller', email, otp: '222222',
+  })).status).toBe(200);
+});
+
+test('legacy future timestamps do not cause an hours-long recovery lockout', async () => {
+  const email = nextEmail('legacy-timezone');
+  await register({ email });
+  jest.spyOn(crypto, 'randomInt')
+    .mockReturnValueOnce(123123)
+    .mockReturnValueOnce(456456);
+  const body = { role: 'traveller', email, locale: 'en' };
+  expect((await request(app).post('/api/auth/password-reset/request').send(body)).status).toBe(202);
+  await getPool().execute(
+    `UPDATE password_reset_requests SET created_at = UTC_TIMESTAMP(6) + INTERVAL 5 HOUR
+      WHERE id = (SELECT id FROM (SELECT id FROM password_reset_requests ORDER BY id DESC LIMIT 1) x)`,
+  );
+
+  const retry = await request(app).post('/api/auth/password-reset/resend').send(body);
+  expect(retry.status).toBe(202);
+});
+
+test('expires OTPs and blocks the fifth incorrect verification attempt', async () => {
+  const email = nextEmail('attempts');
+  await register({ email });
+  jest.spyOn(crypto, 'randomInt').mockReturnValue(333333);
+  await request(app).post('/api/auth/password-reset/request').send({ role: 'traveller', email, locale: 'en' });
+  for (let attempt = 1; attempt <= 5; attempt += 1) {
+    const response = await request(app).post('/api/auth/password-reset/verify').send({
+      role: 'traveller', email, otp: '000000',
+    });
+    expect(response.status).toBe(attempt === 5 ? 429 : 422);
+    if (attempt === 5) expect(response.body.code).toBe('PASSWORD_RESET_ATTEMPTS_EXCEEDED');
+  }
+
+  const expiredEmail = nextEmail('expired');
+  await register({ email: expiredEmail });
+  jest.spyOn(crypto, 'randomInt').mockReturnValue(444444);
+  await request(app).post('/api/auth/password-reset/request').send({ role: 'traveller', email: expiredEmail, locale: 'en' });
+  await getPool().execute(
+    `UPDATE password_reset_requests SET otp_expires_at = UTC_TIMESTAMP(6) - INTERVAL 1 SECOND
+      WHERE id = (SELECT id FROM (SELECT id FROM password_reset_requests ORDER BY id DESC LIMIT 1) x)`,
+  );
+  const expired = await request(app).post('/api/auth/password-reset/verify').send({
+    role: 'traveller', email: expiredEmail, otp: '444444',
+  });
+  expect(expired.status).toBe(422);
+  expect(expired.body.code).toBe('PASSWORD_RESET_CODE_EXPIRED');
+});
+
+test('keeps unknown accounts generic and makes provider failures unusable', async () => {
+  const unknown = await request(app).post('/api/auth/password-reset/request').send({
+    role: 'traveller', email: nextEmail('unknown'), locale: 'en',
+  });
+  expect(unknown.status).toBe(202);
+  expect(sendPasswordResetOtp).not.toHaveBeenCalled();
+
+  const email = nextEmail('provider-failure');
+  await register({ email });
+  jest.spyOn(crypto, 'randomInt').mockReturnValue(555555);
+  sendPasswordResetOtp.mockRejectedValueOnce(new Error('provider rejected'));
+  const failed = await request(app).post('/api/auth/password-reset/request').send({
+    role: 'traveller', email, locale: 'en',
+  });
+  expect(failed.status).toBe(202);
+  expect(failed.body.message).toContain('If the account');
+  const verify = await request(app).post('/api/auth/password-reset/verify').send({
+    role: 'traveller', email, otp: '555555',
+  });
+  expect(verify.status).toBe(422);
+  const [rows] = await getPool().execute(
+    'SELECT email_status, otp_hash FROM password_reset_requests ORDER BY id DESC LIMIT 1',
+  );
+  expect(rows[0].email_status).toBe('failed');
+  expect(rows[0].otp_hash).toBeNull();
+});
+
+test('wrong-role recovery cannot invalidate the matching account OTP', async () => {
+  const email = nextEmail('role-isolation');
+  await register({ role: 'traveller', email });
+  jest.spyOn(crypto, 'randomInt').mockReturnValueOnce(666666).mockReturnValueOnce(777777);
+  await request(app).post('/api/auth/password-reset/request').send({
+    role: 'traveller', email, locale: 'en',
+  });
+  await request(app).post('/api/auth/password-reset/request').send({
+    role: 'caretaker', email, locale: 'en',
+  });
+  const verified = await request(app).post('/api/auth/password-reset/verify').send({
+    role: 'traveller', email, otp: '666666',
+  });
+  expect(verified.status).toBe(200);
 });

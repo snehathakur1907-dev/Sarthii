@@ -16,6 +16,7 @@ test('uses safe non-sensitive defaults', () => {
     password: 'synthetic-test-password',
     connectionLimit: 10,
     connectTimeout: 10000,
+    tls: null,
   });
 });
 
@@ -36,8 +37,31 @@ test('accepts validated external database settings', () => {
     password: ' synthetic password ',
     connectionLimit: 7,
     connectTimeout: 4500,
+    tls: null,
   });
 });
+
+test('requires verified TLS for production and decodes a provider CA', () => {
+  const ca = '-----BEGIN CERTIFICATE-----\nsynthetic\n-----END CERTIFICATE-----';
+  const config = loadDatabaseConfig({
+    ...required,
+    NODE_ENV: 'production',
+    DB_SSL_MODE: 'verify_ca',
+    DB_SSL_CA_BASE64: Buffer.from(ca).toString('base64'),
+  });
+  expect(config.tls).toEqual({ rejectUnauthorized: true, ca, mode: 'verify_ca' });
+});
+
+test.each(['disabled', 'required'])(
+  'rejects %s database TLS in production',
+  (mode) => {
+    expect(() => loadDatabaseConfig({
+      ...required,
+      NODE_ENV: 'production',
+      DB_SSL_MODE: mode,
+    })).toThrow('Production database connections require certificate verification.');
+  },
+);
 
 test.each([
   [{ ...required, DB_USER: undefined }, 'DB_USER is required.'],

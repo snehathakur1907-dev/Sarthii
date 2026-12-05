@@ -1,5 +1,6 @@
 const request = require('supertest');
 const { closePool, getPool } = require('../../src/config/database-pool');
+const pedestrianRouting = require('../../src/services/pedestrian-routing.service');
 
 if (process.env.NODE_ENV !== 'test' || process.env.DB_NAME !== 'sarthi_auth_test') {
   throw new Error('Feature acceptance tests require sarthi_auth_test.');
@@ -81,7 +82,7 @@ test('link code is normalized, single-use, requested, approved and paginated', a
     '/api/links/codes',
   ).send({});
   expect(code.status).toBe(201);
-  expect(code.body.linkCode.code).toMatch(/^SAR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/);
+  expect(code.body.linkCode.code).toMatch(/^SAR-[0-9]{6}$/);
 
   const accessibleCode = code.body.linkCode.code.toLowerCase().replaceAll('-', ' ');
   const created = await authenticated(
@@ -139,6 +140,44 @@ test('link request role and ownership boundaries do not disclose records', async
     'post',
     `/api/links/${state.linkId}/unlink`,
   ).send({});
+  expect(hidden.status).toBe(404);
+  expect(hidden.body.code).toBe('LINK_NOT_FOUND');
+});
+
+test('traveller can read only an active linked caretaker phone number', async () => {
+  const unavailable = await authenticated(
+    state.traveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
+  expect(unavailable.status).toBe(200);
+  expect(unavailable.body.contact.phoneNumber).toBeNull();
+
+  await getPool().execute(
+    'UPDATE users SET phone_e164 = ? WHERE id = ?',
+    ['+9779898000000', state.caretaker.user.id],
+  );
+  const available = await authenticated(
+    state.traveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
+  expect(available.status).toBe(200);
+  expect(available.body.contact.phoneNumber).toBe('+9779898000000');
+
+  const wrongRole = await authenticated(
+    state.caretaker.accessToken,
+    'get',
+    `/api/links/${state.traveller.user.id}/contact`,
+  );
+  expect(wrongRole.status).toBe(403);
+
+  const unlinkedTraveller = await register('traveller', 'contact-boundary');
+  const hidden = await authenticated(
+    unlinkedTraveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
   expect(hidden.status).toBe(404);
   expect(hidden.body.code).toBe('LINK_NOT_FOUND');
 });
@@ -293,6 +332,156 @@ test('destinations enforce owner/link scope and persist changes', async () => {
   );
   expect(denied.status).toBe(404);
   expect(denied.body.code).toBe('TRAVELLER_SCOPE_NOT_FOUND');
+});
+
+test('configured map route persists and current-location start is resolved only for the Traveller', async () => {
+  const generate = jest.spyOn(pedestrianRouting, 'generate').mockImplementation(async (input) => ({
+    geometry: [input.origin, input.destination],
+    distanceMetres: 250,
+    estimatedMinutes: 4,
+    steps: [
+      { sequence: 1, stepType: 'walk', instructionEn: 'Walk straight for 250 metres.',
+        instructionNe: '250 मिटर सीधा हिँड्नुहोस्।',
+        latitude: input.origin.latitude, longitude: input.origin.longitude },
+      { sequence: 2, stepType: 'arrive', instructionEn: 'You have arrived.',
+        instructionNe: 'तपाईं पुग्नुभयो।',
+        latitude: input.destination.latitude, longitude: input.destination.longitude },
+    ],
+  }));
+  try {
+    const home = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id, name: 'Configured Home',
+      placeKind: 'home', latitude: 27.717245, longitude: 85.323960,
+    });
+    expect(home.status).toBe(201);
+    const destination = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id, name: 'Configured Work',
+      placeKind: 'work', latitude: 27.719, longitude: 85.326,
+      originMode: 'traveller_current', originPlaceId: home.body.destination.id,
+      routeType: 'walking', developmentDemo: true,
+    });
+    expect(destination.status).toBe(201);
+    expect(destination.body.destination).toEqual(expect.objectContaining({
+      placeKind: 'work', originMode: 'traveller_current', routeType: 'walking',
+      latitude: 27.719, longitude: 85.326, developmentDemo: true,
+    }));
+
+    const configuredHome = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id, name: 'Return Home',
+      placeKind: 'home', latitude: 27.717245, longitude: 85.323960,
+      originMode: 'map_point',
+      originPoint: { latitude: 27.7202, longitude: 85.3280 },
+      routeType: 'walking',
+    });
+    expect(configuredHome.status).toBe(201);
+    expect(configuredHome.body.destination).toEqual(expect.objectContaining({
+      placeKind: 'home', originMode: 'map_point',
+      originLatitude: 27.7202, originLongitude: 85.328,
+      routeType: 'walking', latitude: 27.717245, longitude: 85.32396,
+    }));
+    const [homeRoutes] = await getPool().execute(
+      `SELECT r.id, op.latitude, op.longitude
+         FROM routes r JOIN places op ON op.id = r.origin_place_id
+        WHERE r.destination_place_id = ? AND r.active = TRUE`,
+      [configuredHome.body.destination.id],
+    );
+    expect(homeRoutes).toHaveLength(1);
+    expect(Number(homeRoutes[0].latitude)).toBeCloseTo(27.7202);
+    expect(Number(homeRoutes[0].longitude)).toBeCloseTo(85.328);
+
+    const [routes] = await getPool().execute(
+      `SELECT id FROM routes WHERE destination_place_id = ? AND active = TRUE
+        AND route_type = 'walking'`,
+      [destination.body.destination.id],
+    );
+    const resolved = await authenticated(
+      state.traveller.accessToken, 'post',
+      `/api/routes/${routes[0].id}/current-origin`,
+    ).send({ latitude: 27.7165, longitude: 85.3225 });
+    expect(resolved.status).toBe(201);
+    expect(resolved.body.route.origin.currentLocation).toBe(true);
+    expect(resolved.body.route.geometry[0]).toEqual({
+      latitude: 27.7165, longitude: 85.3225,
+    });
+    const list = await authenticated(
+      state.traveller.accessToken, 'get', '/api/destinations?limit=50',
+    );
+    expect(list.body.items.map((place) => place.name))
+      .not.toContain('Current location start');
+  } finally {
+    generate.mockRestore();
+  }
+});
+
+test('the same short-named destination keeps walking and walking-bus routes', async () => {
+  const generate = jest.spyOn(pedestrianRouting, 'generate').mockImplementation(async (input) => ({
+    geometry: [input.origin, input.destination],
+    distanceMetres: 300,
+    estimatedMinutes: 5,
+    steps: [
+      { sequence: 1, stepType: 'walk', instructionEn: 'Walk to the destination.',
+        instructionNe: 'गन्तव्यसम्म हिँड्नुहोस्।',
+        latitude: input.origin.latitude, longitude: input.origin.longitude },
+      { sequence: 2, stepType: 'arrive', instructionEn: 'You have arrived.',
+        instructionNe: 'तपाईं पुग्नुभयो।',
+        latitude: input.destination.latitude, longitude: input.destination.longitude },
+    ],
+  }));
+  try {
+    const origin = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id,
+      name: 'Route Pair Home',
+      placeKind: 'home',
+      latitude: 27.7005,
+      longitude: 85.303,
+    });
+    expect(origin.status).toBe(201);
+    const base = {
+      travellerId: state.traveller.user.id,
+      name: 'Asan Market',
+      placeKind: 'market',
+      latitude: 27.7045,
+      longitude: 85.3077,
+      originMode: 'saved_place',
+      originPlaceId: origin.body.destination.id,
+    };
+    const walking = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({ ...base, routeType: 'walking' });
+    expect(walking.status).toBe(201);
+    const walkingBus = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      ...base,
+      routeType: 'walking_bus',
+      boardingPoint: { latitude: 27.705, longitude: 85.308 },
+      exitPoint: { latitude: 27.706, longitude: 85.309 },
+    });
+    expect(walkingBus.status).toBe(201);
+    expect(walkingBus.body.destination.id).toBe(walking.body.destination.id);
+
+    const [routes] = await getPool().execute(
+      `SELECT route_type FROM routes
+        WHERE destination_place_id = ? AND active = TRUE
+          AND verification_status = 'verified'
+        ORDER BY route_type`,
+      [walking.body.destination.id],
+    );
+    expect(routes.map((route) => route.route_type)).toEqual([
+      'walking',
+      'walking_bus',
+    ]);
+  } finally {
+    generate.mockRestore();
+  }
 });
 
 test('destination search, removal and traveller request cancellation persist', async () => {

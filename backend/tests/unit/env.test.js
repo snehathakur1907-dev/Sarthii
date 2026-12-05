@@ -3,7 +3,7 @@ const path = require('path');
 
 jest.mock('dotenv', () => ({ config: jest.fn() }));
 
-const keys = ['NODE_ENV', 'HOST', 'PORT', 'CORS_ORIGINS'];
+const keys = ['NODE_ENV', 'HOST', 'PORT', 'CORS_ORIGINS', 'ALLOW_UNVERIFIED_REGISTRATION'];
 const original = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
 
 function loadConfig(values = {}) {
@@ -22,10 +22,23 @@ afterEach(() => {
 });
 
 test('uses safe local development defaults without reading .env', () => {
-  expect(loadConfig()).toEqual({ nodeEnv: 'development', host: '127.0.0.1', port: 3000, corsOrigins: [] });
+  expect(loadConfig()).toEqual({
+    nodeEnv: 'development', host: '127.0.0.1', port: 3000, corsOrigins: [],
+    allowUnverifiedRegistration: false,
+  });
   expect(dotenv.config).toHaveBeenCalledWith({
     path: path.resolve(__dirname, '../../.env'), quiet: true, override: false,
   });
+});
+
+test('allows unverified registration only with an explicit "true" value', () => {
+  expect(loadConfig({ ALLOW_UNVERIFIED_REGISTRATION: 'true' }).allowUnverifiedRegistration).toBe(true);
+  expect(loadConfig({ ALLOW_UNVERIFIED_REGISTRATION: 'false' }).allowUnverifiedRegistration).toBe(false);
+});
+
+test.each(['TRUE', 'yes', '1', ''])('rejects invalid ALLOW_UNVERIFIED_REGISTRATION %s', (value) => {
+  expect(() => loadConfig({ ALLOW_UNVERIFIED_REGISTRATION: value }))
+    .toThrow('Invalid ALLOW_UNVERIFIED_REGISTRATION');
 });
 
 test('external values override defaults', () => {
