@@ -833,7 +833,7 @@ abstract class AppLocalizations {
   /// Supporting text on T06.
   ///
   /// In en, this message translates to:
-  /// **'Enter the email or mobile number for your account.'**
+  /// **'Enter the registered email for your account.'**
   String get resetIntro;
 
   /// Requests a reset code on T06.
@@ -863,7 +863,7 @@ abstract class AppLocalizations {
   /// Supporting text on T07.
   ///
   /// In en, this message translates to:
-  /// **'Enter the code from your message.'**
+  /// **'If this email is registered and the message was accepted, enter the 6-digit code from the email.'**
   String get codeIntro;
 
   /// Reset code field label.
@@ -877,6 +877,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter the code.'**
   String get codeMissing;
+
+  /// No description provided for @codeFormatInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter all 6 digits from the email.'**
+  String get codeFormatInvalid;
 
   /// Shown when a reset code is wrong or expired.
   ///
@@ -895,6 +901,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new code was requested.'**
   String get codeResent;
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired. Send a new code and try again.'**
+  String get codeExpired;
+
+  /// No description provided for @codeAttemptsExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'There were too many incorrect tries. Send a new code to continue.'**
+  String get codeAttemptsExceeded;
+
+  /// No description provided for @resetRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait before asking for another code.'**
+  String get resetRateLimited;
+
+  /// No description provided for @resetAuthorizationExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This reset has expired or was already used. Start again to get a new code.'**
+  String get resetAuthorizationExpired;
+
+  /// Disabled resend button during the cooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code in {count}s'**
+  String resendCodeCountdown(String count);
 
   /// Title of T09.
   ///
@@ -1439,13 +1475,13 @@ abstract class AppLocalizations {
   /// C13 name field.
   ///
   /// In en, this message translates to:
-  /// **'Place name'**
+  /// **'Short place name'**
   String get placeNameLabel;
 
   /// Hint under the place name field.
   ///
   /// In en, this message translates to:
-  /// **'Needed for Other place'**
+  /// **'For example, Asan Market or Office A'**
   String get placeNameHint;
 
   /// Validation: Other place without a name.
@@ -1459,6 +1495,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use 40 characters or fewer.'**
   String get placeNameTooLong;
+
+  /// No description provided for @chooseSavedPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place'**
+  String get chooseSavedPlaceTitle;
+
+  /// Instruction above places within one category.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which {category} you want to visit.'**
+  String choosePlaceInCategory(String category);
+
+  /// Fallback for legacy places without a short name.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} {number}'**
+  String numberedPlaceLabel(String category, String number);
 
   /// Validation: duplicate name.
   ///
@@ -2819,7 +2873,7 @@ abstract class AppLocalizations {
   /// J02: sharing status before starting (FD40).
   ///
   /// In en, this message translates to:
-  /// **'Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.'**
+  /// **'Journey sharing will be on: your caretaker will see your journey steps and live GPS location.'**
   String get sharingBeforeStartOn;
 
   /// H02 title (Figma 1:1269).
@@ -3065,7 +3119,7 @@ abstract class AppLocalizations {
   /// Opens the dialler.
   ///
   /// In en, this message translates to:
-  /// **'Open phone app'**
+  /// **'Call on phone'**
   String get openPhoneAppAction;
 
   /// After opening the dialler (traveller).
@@ -3377,7 +3431,7 @@ abstract class AppLocalizations {
   /// Caretaker HELP screen.
   ///
   /// In en, this message translates to:
-  /// **'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.'**
+  /// **'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen.'**
   String get caretakerHelpMessage;
 
   /// Caretaker HELP screen.

@@ -409,7 +409,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get resetTitle => 'आफ्नो पासवर्ड रिसेट गर्नुहोस्';
 
   @override
-  String get resetIntro => 'आफ्नो खाताको इमेल वा मोबाइल नम्बर लेख्नुहोस्।';
+  String get resetIntro => 'आफ्नो खातामा दर्ता भएको इमेल लेख्नुहोस्।';
 
   @override
   String get sendCodeAction => 'रिसेट कोड पठाउनुहोस्';
@@ -425,13 +425,17 @@ class AppLocalizationsNe extends AppLocalizations {
   String get codeTitleEmail => 'आफ्नो इमेल हेर्नुहोस्';
 
   @override
-  String get codeIntro => 'सन्देशमा आएको कोड लेख्नुहोस्।';
+  String get codeIntro =>
+      'यो इमेल दर्ता भएको छ र सन्देश स्वीकार भयो भने, इमेलमा आएको ६-अङ्कको कोड लेख्नुहोस्।';
 
   @override
   String get codeLabel => 'कोड';
 
   @override
   String get codeMissing => 'कृपया कोड लेख्नुहोस्।';
+
+  @override
+  String get codeFormatInvalid => 'इमेलमा आएका सबै ६ अङ्क लेख्नुहोस्।';
 
   @override
   String get codeInvalid =>
@@ -442,6 +446,26 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get codeResent => 'नयाँ कोड माग गरियो।';
+
+  @override
+  String get codeExpired =>
+      'यो कोडको समय सकियो। नयाँ कोड पठाएर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get codeAttemptsExceeded =>
+      'धेरै पटक गलत कोड लेखियो। जारी राख्न नयाँ कोड पठाउनुहोस्।';
+
+  @override
+  String get resetRateLimited => 'अर्को कोड माग्नुअघि केही बेर पर्खनुहोस्।';
+
+  @override
+  String get resetAuthorizationExpired =>
+      'यो रिसेटको समय सकियो वा पहिले नै प्रयोग भयो। नयाँ कोड लिन फेरि सुरु गर्नुहोस्।';
+
+  @override
+  String resendCodeCountdown(String count) {
+    return '$count सेकेन्डपछि नयाँ कोड पठाउनुहोस्';
+  }
 
   @override
   String get newPasswordTitle => 'नयाँ पासवर्ड बनाउनुहोस्';
@@ -758,16 +782,29 @@ class AppLocalizationsNe extends AppLocalizations {
   String get placeKindOther => 'अर्को ठाउँ';
 
   @override
-  String get placeNameLabel => 'ठाउँको नाम';
+  String get placeNameLabel => 'ठाउँको छोटो नाम';
 
   @override
-  String get placeNameHint => 'अर्को ठाउँका लागि चाहिन्छ';
+  String get placeNameHint => 'उदाहरण: असन बजार वा कार्यालय A';
 
   @override
   String get placeNameMissing => 'यो ठाउँलाई नाम दिनुहोस्।';
 
   @override
   String get placeNameTooLong => '४० अक्षर वा कम प्रयोग गर्नुहोस्।';
+
+  @override
+  String get chooseSavedPlaceTitle => 'ठाउँ छान्नुहोस्';
+
+  @override
+  String choosePlaceInCategory(String category) {
+    return 'कुन $category मा जाने हो छान्नुहोस्।';
+  }
+
+  @override
+  String numberedPlaceLabel(String category, String number) {
+    return '$category $number';
+  }
 
   @override
   String placeNameTaken(String place) {
@@ -1618,7 +1655,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get sharingBeforeStartOn =>
-      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले यात्राका चरण र प्रत्यक्ष GPS स्थान देख्नुहुनेछ। यात्राका बेला यसलाई बन्द गर्न सक्नुहुन्छ।';
+      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले यात्राका चरण र प्रत्यक्ष GPS स्थान देख्नुहुनेछ।';
 
   @override
   String get helpTitle => 'सहयोग यहाँ छ';
@@ -1767,7 +1804,7 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get openPhoneAppAction => 'फोन एप खोल्नुहोस्';
+  String get openPhoneAppAction => 'फोनबाट कल गर्नुहोस्';
 
   @override
   String get callOpened =>
@@ -1942,7 +1979,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get caretakerHelpMessage =>
-      'तपाईंका यात्रीका सहयोग अनुरोध र जानकारी सार्थीमा, सूचनाहरू र यात्रा स्क्रिनमा देखिन्छन्। सार्थीले SMS पठाउँदैन र तपाईंका लागि कसैलाई फोन गर्दैन।';
+      'तपाईंका यात्रीका सहयोग अनुरोध र जानकारी सार्थीमा, सूचनाहरू र यात्रा स्क्रिनमा देखिन्छन्।';
 
   @override
   String get caretakerHelpSafety =>
