@@ -264,9 +264,13 @@ void main() {
     expect(
       find.text(
         'Journey sharing will be on: your caretaker will see your journey '
-        'steps and live GPS location. You can turn it off during the trip.',
+        'steps and live GPS location.',
       ),
       findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('sharing-before-start-settings')),
+      findsNothing,
     );
   });
 
