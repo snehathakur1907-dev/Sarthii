@@ -223,13 +223,6 @@ class _CallScreenState extends State<CallScreen> {
                   style: AppTypography.fieldValue,
                 ),
               ],
-              if (widget.role == UserRole.traveller) ...[
-                const SizedBox(height: AppSpacing.medium),
-                InlineNotice(
-                  key: const Key('emergency-note'),
-                  message: l10n.emergencyNote,
-                ),
-              ],
             ],
           ),
           actions: [
