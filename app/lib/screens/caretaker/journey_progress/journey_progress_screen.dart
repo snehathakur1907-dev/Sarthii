@@ -26,6 +26,7 @@ import '../../../utils/journey_labels.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/journey_update_line.dart';
 import '../../../widgets/sarthi_button.dart';
+import '../../../widgets/sarthi_map_tile_layer.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
 
 /// C08 "Journey progress" (Figma `1:2221`) for the chosen traveller: the
@@ -457,18 +458,19 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: FlutterMap(
-                options: MapOptions(initialCenter: mapCenter, initialZoom: 16),
+                options: MapOptions(
+                  initialCenter: mapCenter,
+                  initialZoom: 16,
+                  initialCameraFit: routePoints.length > 1
+                      ? CameraFit.coordinates(
+                          coordinates: [...routePoints, ?actualPoint],
+                          padding: const EdgeInsets.all(28),
+                          maxZoom: 17,
+                        )
+                      : null,
+                ),
                 children: [
-                  TileLayer(
-                    urlTemplate:
-                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    userAgentPackageName: 'com.sarthi.sarthi',
-                    maxZoom: 19,
-                    tileProvider: NetworkTileProvider(
-                      cachingProvider: const DisabledMapCachingProvider(),
-                      silenceExceptions: true,
-                    ),
-                  ),
+                  const SarthiMapTileLayer(),
                   if (completedPoints.length > 1)
                     PolylineLayer(
                       key: const Key('completed-route-layer'),
