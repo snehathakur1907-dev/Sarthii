@@ -71,6 +71,8 @@ class MockAuthService implements AuthService {
   Future<ResetResult> requestPasswordReset({
     required UserRole role,
     required String identifier,
+    required String locale,
+    bool resend = false,
   }) async => const ResetUnavailable();
 
   @override
@@ -82,9 +84,7 @@ class MockAuthService implements AuthService {
 
   @override
   Future<ResetResult> completePasswordReset({
-    required UserRole role,
-    required String identifier,
-    required String code,
+    required String resetAuthorization,
     required String newPassword,
   }) async => const ResetUnavailable();
 
