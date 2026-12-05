@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../../constants/app_artwork.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/auth_flow_data.dart';
 import '../../../models/user_role.dart';
@@ -14,7 +13,6 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/credential_messages.dart';
 import '../../../utils/credential_validator.dart';
-import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/labelled_text_field.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -73,18 +71,18 @@ class _SignInScreenState extends State<SignInScreen> {
     // second tap cannot send it again.
     switch (result) {
       case SignInSuccess(:final account):
-      // In-memory session only (no token yet).
+        // In-memory session only (no token yet).
         context.read<SessionState>().signIn(account);
         context.go(AppRoutePaths.home(account.role));
       case SignInRejected():
-      // T03 explains the problem on its own screen; the password is
-      // cleared so "Try again" starts fresh.
+        // T03 explains the problem on its own screen; the password is
+        // cleared so "Try again" starts fresh.
         _password.clear();
+        setState(() => _submitting = false);
         await context.push(
           AppRoutePaths.auth(widget.role, AuthStep.signInFailed),
           extra: const AuthFlowOutcome(),
         );
-        if (mounted) setState(() => _submitting = false);
       case SignInUnavailable():
         setState(() {
           _submitting = false;
@@ -120,15 +118,6 @@ class _SignInScreenState extends State<SignInScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Decorative role picture: the title already names the role.
-            IllustrationPanel(
-              key: const Key('sign-in-illustration'),
-              artwork: widget.role == UserRole.traveller
-                  ? AppArtwork.bus
-                  : AppArtwork.place,
-              decorative: true,
-            ),
-            const SizedBox(height: AppSpacing.section),
             Text(l10n.signInIntro, style: AppTypography.body),
             const SizedBox(height: AppSpacing.section),
             LabelledTextField(
